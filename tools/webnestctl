@@ -52,7 +52,7 @@ OPTIONAL_PERMISSIONS = {
 }
 OPTIONS_DEFAULTS = dict.fromkeys(OPTIONAL_PERMISSIONS, False)
 FILE_GRANTS = ('allowDownloads', 'allowPictures', 'allowDocuments', 'allowMusic', 'allowVideos')
-OPTIONS_DEFAULTS.update(frameRate=-1, pageZoom=100, textZoom=100, coverMode="private", pickerCompatibility=False, allowExternalNavigation=False, hideToolbar=False)
+OPTIONS_DEFAULTS.update(frameRate=-1, pageZoom=100, textZoom=100, coverMode="private", pickerCompatibility=False, allowExternalNavigation=False, hideToolbar=False, colorScheme="auto")
 
 
 def validate_options(options, require_all=False):
@@ -77,6 +77,8 @@ def validate_options(options, require_all=False):
             value = options[key]
             if type(value) is not int or not (lo <= value <= hi or key == 'frameRate' and value == -1):
                 raise ValueError('Invalid numeric option: ' + key)
+    if 'colorScheme' in options and (not isinstance(options['colorScheme'], str) or options['colorScheme'] not in ('auto','light','dark')):
+        raise ValueError('Invalid colour scheme')
     if 'coverMode' in options and (not isinstance(options['coverMode'], str) or options['coverMode'] not in ('private','preview','minimal')):
         raise ValueError('Invalid cover mode')
     return dict(options)
