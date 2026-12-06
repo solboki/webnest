@@ -281,8 +281,8 @@
     </message>
     <message>
         <location filename="../qml/Manager.qml" line="50" />
-        <source>Private web applications · 0.3.0 RC1</source>
-        <translation>Applications web privées · 0.3.0 RC1</translation>
+        <source>Private web applications · 0.3.1</source>
+        <translation>Applications web privées · 0.3.1</translation>
     </message>
     <message>
         <location filename="../qml/Manager.qml" line="53" />

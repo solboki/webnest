@@ -17,7 +17,7 @@ class BundleTests(unittest.TestCase):
         self.root=Path(self.tmp.name)
         self.engine=self.root/'engine'; self.engine.mkdir()
         self.manifest=self.root/'approved.sha256'
-        self.app=self.root/'harbour-webnest-0.3.0-1.aarch64.rpm'
+        self.app=self.root/'harbour-webnest-0.3.1-1.aarch64.rpm'
         self.app.write_bytes(b'test app')
         self.out=self.root/'kit.zip'
         self.rows=[('harbour-webnest', b.VERSION, '1', b.ARCH)]

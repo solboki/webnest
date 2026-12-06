@@ -76,7 +76,7 @@ FR = {
     'Checking owner authorisation for this change.': "Vérification de l'autorisation du propriétaire pour cette modification.",
     'Refresh app list': 'Actualiser la liste',
     'Repair registrations': 'Réparer les enregistrements',
-    'Private web applications · 0.3.0 RC1': 'Applications web privées · 0.3.0 RC1',
+    'Private web applications · 0.3.1': 'Applications web privées · 0.3.1',
     'Add web app': 'Ajouter une application web',
     'HTTPS address': 'Adresse HTTPS',
     'App name (shown in launcher)': "Nom de l'application (affiché dans le lanceur)",

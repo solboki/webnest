@@ -1,3 +1,14 @@
+## 0.3.1 — 2026-12-06 (fork solboki/webnest)
+
+- Start addresses may include a query or fragment, stored only in the app's
+  private data; the start address of an existing app can be changed.
+- Saving settings closes the app first and shows the result inline.
+- Launcher icons and the WebNest icon in the Sailfish drop shape.
+- French translation, compiled into the executable.
+- Navigation toolbar: always visible, auto-hide or always hidden, plus a
+  Sailfish pull-down menu at the top of the page.
+- Per-app website colour scheme: automatic, light or dark.
+
 ## 0.3.0 RC1 — 2026-11-30
 
 - Refine interface text, user-facing messages and documentation.

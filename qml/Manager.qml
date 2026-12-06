@@ -47,7 +47,7 @@ ApplicationWindow {
                 }
                 Column {
                     id: col; width: parent.width; spacing: Theme.paddingMedium
-                    PageHeader { title: "WebNest"; description: qsTranslate("Manager", "Private web applications · 0.3.0 RC1") }
+                    PageHeader { title: "WebNest"; description: qsTranslate("Manager", "Private web applications · 0.3.1") }
                     Button {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: page.adding ? qsTranslate("Manager", "Cancel") : qsTranslate("Manager", "Add web app")

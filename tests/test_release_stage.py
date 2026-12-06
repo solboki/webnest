@@ -15,7 +15,7 @@ class ReleaseStageTests(unittest.TestCase):
         for bad in ('http://github.com/a/b','https://github.com/a/b\nURL: foo','https://github.com/a/b.git','https://github.com/a/..','https://other.com/a/b'):
             with self.assertRaises(ValueError): r.project_url(bad)
     def test_header(self):
-        row='harbour-webnest\t0.3.0\t1.2612060100\taarch64\t'+self.URL+'\tMIT\n'
+        row='harbour-webnest\t0.3.1\t1.2612060100\taarch64\t'+self.URL+'\tMIT\n'
         self.assertEqual(r.check_header(row,self.URL)['release'],'1.2612060100')
         for bad in (row.replace('aarch64','armv7hl'),row.replace('1.2612060100','0.2'),row.replace('1.2612060100','0.2.2611300100'),row.replace('harbour-webnest','harbour-webnest-debuginfo')):
             with self.assertRaises(ValueError): r.check_header(bad,self.URL)
@@ -35,10 +35,10 @@ class ReleaseStageTests(unittest.TestCase):
     def test_interface_text_candidate(self):
         manager=(ROOT/'qml/Manager.qml').read_text()
         registrar=(ROOT/'registrar/registrar.py').read_text()
-        self.assertIn('0.3.0 RC1',manager)
+        self.assertIn('0.3.1',manager)
         self.assertNotIn('owner authorization',manager)
         self.assertIn('owner authorisation',manager)
         self.assertIn('Active-owner authorisation was not approved',registrar)
         self.assertIn('System authorisation failed',registrar)
         self.assertIn('Release: '+r.RELEASE+'\n',(ROOT/r.SPEC).read_text())
-        self.assertEqual(r.SOURCE_NAME,'webnest-0.3.0-rc1')
+        self.assertEqual(r.SOURCE_NAME,'webnest-0.3.1')

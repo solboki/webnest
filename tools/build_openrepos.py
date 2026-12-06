@@ -14,10 +14,10 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = 'harbour-webnest'
-VERSION = '0.3.0'
+VERSION = '0.3.1'
 RELEASE = '1'
 ARCH = 'aarch64'
-SOURCE_NAME = 'webnest-0.3.0-rc1'
+SOURCE_NAME = 'webnest-0.3.1'
 SPEC = 'rpm/harbour-webnest.spec'
 REVIEW = 'PRIVATE RELEASE CANDIDATE: NOT APPROVED FOR PUBLIC BINARY DISTRIBUTION.\n'
 

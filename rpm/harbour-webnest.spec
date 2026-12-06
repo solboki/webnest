@@ -1,6 +1,6 @@
 Name: harbour-webnest
 Summary: Native website applications for Sailfish OS
-Version: 0.3.0
+Version: 0.3.1
 Release: 1
 Group: Qt/Qt
 ExclusiveArch: aarch64
@@ -94,6 +94,13 @@ fi
 %{_datadir}/icons/hicolor/*/apps/harbour-webnest.png
 
 %changelog
+* Sun Dec 06 2026 Boris Solodki <solboki@solodki.fr> - 0.3.1-1
+- Navigation toolbar: always visible, auto-hide or always hidden; the
+  auto-hiding toolbar overlays the page instead of resizing it.
+- Sailfish pull-down menu for navigation at the top of the page.
+- Per-app website colour scheme: automatic, light or dark.
+- Drop-shaped WebNest icon; fixed French translation contexts.
+
 * Sun Dec 06 2026 Boris Solodki <solboki@solodki.fr> - 0.3.0-1
 - Fork solboki/webnest.
 - Start addresses may include a query or fragment, kept in the app's private
