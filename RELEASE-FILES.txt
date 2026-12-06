@@ -48,3 +48,8 @@ tests/test_release_stage.py
 tools/assemble_bundle.py
 tools/build_openrepos.py
 tools/webnestctl
+src/iconshape.h
+src/registrartext.h
+translations/harbour-webnest-fr.ts
+translations/translations.qrc
+translations/fr.py

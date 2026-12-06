@@ -16,6 +16,7 @@ BuildRequires: pkgconfig(Qt5Network)
 BuildRequires: pkgconfig(Qt5Qml)
 BuildRequires: pkgconfig(Qt5Quick)
 BuildRequires: desktop-file-utils
+BuildRequires: qt5-qttools-linguist
 Requires: sailfishsilica-qt5
 # All six community ESR153 runtime components are required. The standalone
 # browser UI is not needed. These are compatibility floors, NOT an assertion
