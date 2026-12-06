@@ -126,11 +126,13 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(json.loads((base/'site.json').read_text()),updated)
         self.assertEqual(self.reg.lookup(b['id']),b)
         # Simulate upgrading a 0.2.9 runtime with the old diagnostic script.
-        observer=base/'qml/PickerObserver.js'
-        self.assertFalse(observer.exists())
-        observer.write_text('// retired picker diagnostic')
+        # The keyboard context hook of the 0.3.1 test builds is retired too.
+        for name in w.RETIRED_SCRIPTS:
+            (base/'qml'/name).write_text('// retired script')
         self.reg.refresh()
-        self.assertFalse(observer.exists())
+        for name in w.RETIRED_SCRIPTS:
+            self.assertFalse((base/'qml'/name).exists())
+        (base/'qml/InputContext.js').write_text('// left before removal')
         self.assertEqual(self.reg.lookup(a['id']),updated)
         revoked=self.reg.configure(a['id'],a['name'],False,False,False,True,False,dict(w.OPTIONS_DEFAULTS))
         self.assertFalse(revoked['allowExternalNavigation'])
