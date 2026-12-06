@@ -163,7 +163,7 @@ class Registrar(dbus.service.Object):
     @dbus.service.method(NAME, in_signature='sssbbbbbs', out_signature='s', sender_keyword='sender')
     def Configure(self, key, ident, name, javascript, block_all, tracking, notch, immersive, options, sender=None):
         def configure(reg):
-            w.ensure_closed(str(ident))
+            reg.lookup(str(ident))
             with w.close_request(reg,str(ident)):
                 w.wait_closed(str(ident))
                 w.run_owner_worker('_check-owner',str(ident))

@@ -36,6 +36,7 @@ ApplicationWindow {
                     if (success && page.pending === "add") { nameField.text=""; urlField.text=""; scripts.checked=false; page.adding=false }
                     if(success && (page.pending === "erase" || page.pending === "remove")) page.expanded=""
                     page.pending=""; page.confirmAction=""; page.refresh()
+                    if (!success && page.active.length>0) page.expanded=page.active
                 }
             }
             SilicaFlickable {
@@ -136,7 +137,7 @@ ApplicationWindow {
                                 TextSwitch { id: blockAll; text: "Block all cookies"; description: "Third-party cookies are blocked regardless. Blocking all cookies may prevent login."; checked: appRow.item.blockAllCookies === true; enabled: !managerBackend.busy }
                                 TextSwitch { id: tracking; text: "Enhanced tracking protection"; description: "Request Gecko's tracking protection; some sites may not work."; checked: appRow.item.trackingProtection === true; enabled: !managerBackend.busy }
                                 SectionHeader { text: "Optional device permissions" }
-                                Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.WordWrap; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeSmall; text: "Off by default. These are app-wide OS permissions, not permission to a single selected file. A compromised web runtime could use any granted access. Close this app before saving." }
+                                Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.WordWrap; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeSmall; text: "Off by default. These are app-wide OS permissions, not permission to a single selected file. A compromised web runtime could use any granted access. WebNest closes this app before saving." }
                                 TextSwitch { id: downloads; text: "Downloads"; description: "Read/write shared Downloads and use the system transfer engine (shared transfer metadata)."; checked: appRow.item.allowDownloads === true; enabled: !managerBackend.busy }
                                 TextSwitch { id: pictures; text: "Photos / Pictures"; description: "Read and write the shared Pictures directory."; checked: appRow.item.allowPictures === true; enabled: !managerBackend.busy }
                                 TextSwitch { id: mediaIndex; text: "Media library index"; description: "Allow the native picker to query indexed file names and metadata. Does not grant access to file contents; enable the relevant folder separately. Off by default."; checked: appRow.item.allowMediaIndex === true; enabled: !managerBackend.busy }
@@ -162,11 +163,12 @@ ApplicationWindow {
                                         var increases=options.pickerCompatibility && appRow.item.pickerCompatibility!==true
                                         for(var k in options) { if(k.indexOf("allow")===0 && options[k]===true && appRow.item[k]!==true) increases=true }
                                         if (!increases || page.confirm(appRow.ident,"settings","New permissions may grant shared file or hardware access; file picker compatibility weakens a browser safeguard. Allowing other websites inside the app lets them run with its existing permissions. Review your selection and tap again to confirm.")) {
-                                            page.confirmAction=""; page.pending="settings"; page.result="Saving settings. Close the web app completely before applying changes."
+                                            page.active=appRow.ident; page.confirmAction=""; page.pending="settings"; page.result="Saving settings. WebNest closes the web app first if it is open."
                                             managerBackend.configure(appRow.ident,editName.text,allowJS.checked,blockAll.checked,tracking.checked,notch.checked,immersive.checked,JSON.stringify(options))
                                         }
                                     }
                                 }
+                                Label { visible: page.active===appRow.ident && page.result.length>0 && page.lastAction==="settings"; x: Theme.horizontalPageMargin; width: parent.width-2*x; text: page.result; textFormat: Text.PlainText; wrapMode: Text.WordWrap; color: Theme.highlightColor; font.pixelSize: Theme.fontSizeSmall }
                                 Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.WordWrap; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall; text: "Settings apply on next launch. Location, contacts and accounts remain unavailable by design. Media capture and native downloads depend on the installed Gecko backend." }
                                 SectionHeader { text: "Data and removal" }
                                 Button { anchors.horizontalCenter: parent.horizontalCenter; text: page.confirmAction===appRow.ident+":clear" ? "Confirm clear browsing data" : "Clear browsing data"; enabled: managerSandboxOK && !managerBackend.busy; onClicked: { if(page.confirm(appRow.ident,"clear","Close this app. Clearing its browsing profile removes login, cookies and website storage. Tap again to confirm.")) managerBackend.clearData(appRow.ident) } }
