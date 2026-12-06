@@ -1,12 +1,12 @@
 Name: harbour-webnest
 Summary: Native website applications for Sailfish OS
 Version: 0.3.0
-Release: 0.2
+Release: 1
 Group: Qt/Qt
 ExclusiveArch: aarch64
 License: MIT
 # Set URL with tools/build_openrepos.py --project-url before staging.
-URL: https://github.com/newuser124531/webnest
+URL: https://github.com/solboki/webnest
 Source0: %{name}-%{version}.tar.gz
 BuildRequires: pkgconfig(sailfishapp)
 BuildRequires: pkgconfig(Qt5Core)
@@ -16,6 +16,7 @@ BuildRequires: pkgconfig(Qt5Network)
 BuildRequires: pkgconfig(Qt5Qml)
 BuildRequires: pkgconfig(Qt5Quick)
 BuildRequires: desktop-file-utils
+BuildRequires: qt5-qttools-linguist
 Requires: sailfishsilica-qt5
 # All six community ESR153 runtime components are required. The standalone
 # browser UI is not needed. These are compatibility floors, NOT an assertion
@@ -93,6 +94,14 @@ fi
 %{_datadir}/icons/hicolor/*/apps/harbour-webnest.png
 
 %changelog
+* Sun Dec 06 2026 Boris Solodki <solboki@solodki.fr> - 0.3.0-1
+- Fork solboki/webnest.
+- Start addresses may include a query or fragment, kept in the app's private
+  data only; new setting to change the start address of an existing app.
+- Saving settings closes the app first instead of failing silently.
+- Launcher icons in the Sailfish drop shape (square top-left corner).
+- French translation; translations are compiled into the executable.
+
 * Mon Nov 30 2026 WebNest contributors - 0.3.0-0.2
 - Refine manager text and user-facing registrar messages.
 - Update documentation and retain the initial candidate designation.

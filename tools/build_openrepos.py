@@ -15,7 +15,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 NAME = 'harbour-webnest'
 VERSION = '0.3.0'
-RELEASE = '0.2'
+RELEASE = '1'
 ARCH = 'aarch64'
 SOURCE_NAME = 'webnest-0.3.0-rc1'
 SPEC = 'rpm/harbour-webnest.spec'

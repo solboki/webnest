@@ -22,3 +22,4 @@ engine-rpms/
 .webnest-stage-*/
 release-output/
 WebNest-*-review/
+translations/*.qm

@@ -15,9 +15,9 @@ class ReleaseStageTests(unittest.TestCase):
         for bad in ('http://github.com/a/b','https://github.com/a/b\nURL: foo','https://github.com/a/b.git','https://github.com/a/..','https://other.com/a/b'):
             with self.assertRaises(ValueError): r.project_url(bad)
     def test_header(self):
-        row='harbour-webnest\t0.3.0\t0.2.2611300100\taarch64\t'+self.URL+'\tMIT\n'
-        self.assertEqual(r.check_header(row,self.URL)['release'],'0.2.2611300100')
-        for bad in (row.replace('aarch64','armv7hl'),row.replace('0.2.2611300100','1'),row.replace('0.2.2611300100','0.1.2611300100'),row.replace('harbour-webnest','harbour-webnest-debuginfo')):
+        row='harbour-webnest\t0.3.0\t1.2612060100\taarch64\t'+self.URL+'\tMIT\n'
+        self.assertEqual(r.check_header(row,self.URL)['release'],'1.2612060100')
+        for bad in (row.replace('aarch64','armv7hl'),row.replace('1.2612060100','0.2'),row.replace('1.2612060100','0.2.2611300100'),row.replace('harbour-webnest','harbour-webnest-debuginfo')):
             with self.assertRaises(ValueError): r.check_header(bad,self.URL)
     def test_requires(self):
         spec='Requires: foo >= 1.2\nRequires: bar\n'

@@ -59,7 +59,7 @@ WebViewPage {
     property bool navigationBlocked: false
     property bool restoreAfterExternal: false
     property string blockedNotice: ""
-    readonly property string initialDocument: "data:text/html;charset=utf-8," + encodeURIComponent("<!doctype html><meta charset='utf-8'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'\"><p>Opening web app...</p>")
+    readonly property string initialDocument: "data:text/html;charset=utf-8," + encodeURIComponent("<!doctype html><meta charset='utf-8'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'\"><p>" + qsTr("Opening web app...") + "</p>")
     function applyPageZoom(percent) {
         pageZoomPercent = Math.max(50,Math.min(200,percent))
         if (basePixelRatio>0) WebEngineSettings.pixelRatio = basePixelRatio*pageZoomPercent/100
@@ -77,8 +77,8 @@ WebViewPage {
         if (!page.settingsReady || !target || (!manual && page.allowedInside(target))) return
         if(page.navigationBlocked) { if(restore) {page.restoreAfterExternal=true; web.stop()} return }
         page.navigationBlocked=true; page.restoreAfterExternal=restore; page.menuOpen=false; page.pendingShare=""
-        if(browserActions.canOpenBrowser(target)) { page.pendingExternal=target; page.blockedNotice=manual ? "Open this page in the system browser?" : "This link leaves the app's website." }
-        else { page.pendingExternal=""; page.blockedNotice="Navigation outside the app's HTTPS website was stopped." }
+        if(browserActions.canOpenBrowser(target)) { page.pendingExternal=target; page.blockedNotice=manual ? qsTr("Open this page in the system browser?") : qsTr("This link leaves the app's website.") }
+        else { page.pendingExternal=""; page.blockedNotice=qsTr("Navigation outside the app's HTTPS website was stopped.") }
         if(restore) web.stop()
     }
     function checkNavigation() {
@@ -101,11 +101,11 @@ WebViewPage {
         var accepted=false
         try { accepted=Qt.openUrlExternally(target) } catch(e) { accepted=false }
         if (accepted) page.returnToSite()
-        else page.blockedNotice="System browser could not be opened. You can cancel or copy the link."
+        else page.blockedNotice=qsTr("System browser could not be opened. You can cancel or copy the link.")
     }
     function shareCurrent() {
         var target=browserActions.shareUrl(String(web.url))
-        if(!target) { page.notice="No HTTPS page to share"; noticeTimer.restart(); return }
+        if(!target) { page.notice=qsTr("No HTTPS page to share"); noticeTimer.restart(); return }
         page.menuOpen=false; page.pendingShare=target
     }
     function dispatchShare() {
@@ -114,11 +114,11 @@ WebViewPage {
             // Lazy-load the optional native share module so a missing module
             // does not prevent ordinary browsing. No page text becomes code.
             if(!page.shareAction) page.shareAction=Qt.createQmlObject('import QtQuick 2.0; import Sailfish.Share 1.0; ShareAction {}',page,"WebNestShareAction")
-            page.shareAction.title="Share page link"
+            page.shareAction.title=qsTr("Share page link")
             page.shareAction.mimeType="text/x-url"
-            page.shareAction.resources=[{"type":"text/x-url","name":"Page link","data":target,"status":target,"linkTitle":siteTitle}]
+            page.shareAction.resources=[{"type":"text/x-url","name":qsTr("Page link"),"data":target,"status":target,"linkTitle":siteTitle}]
             page.shareAction.trigger()
-        } catch(e) { page.notice="Native sharing unavailable on this device"; noticeTimer.restart() }
+        } catch(e) { page.notice=qsTr("Native sharing unavailable on this device"); noticeTimer.restart() }
     }
     Timer { id: textZoomTimer; interval: 150; onTriggered: if(web.loaded) page.applyTextZoom(page.textZoomPercent) }
     Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; height: page.safeTop; z: 5; color: "black" }
@@ -146,35 +146,35 @@ WebViewPage {
             IconButton {
                 width: parent.width/5; height: parent.height
                 icon.source: "image://theme/icon-m-left"
-                Accessible.name: "Back"
+                Accessible.name: qsTr("Back")
                 enabled: page.settingsReady && web.canGoBack && !web.loading
                 onClicked: web.goBack()
             }
             IconButton {
                 width: parent.width/5; height: parent.height
                 icon.source: "image://theme/icon-m-right"
-                Accessible.name: "Forward"
+                Accessible.name: qsTr("Forward")
                 enabled: page.settingsReady && web.canGoForward && !web.loading
                 onClicked: web.goForward()
             }
             IconButton {
                 width: parent.width/5; height: parent.height
                 icon.source: "image://theme/icon-m-home"
-                Accessible.name: "Home"
+                Accessible.name: qsTr("Home")
                 enabled: page.settingsReady
                 onClicked: web.url = siteUrl
             }
             IconButton {
                 width: parent.width/5; height: parent.height
                 icon.source: web.loading ? "image://theme/icon-m-stop" : "image://theme/icon-m-refresh"
-                Accessible.name: web.loading ? "Stop loading" : "Reload"
+                Accessible.name: web.loading ? qsTr("Stop loading") : qsTr("Reload")
                 enabled: page.settingsReady
                 onClicked: { if (web.loading) web.stop(); else web.reload() }
             }
             IconButton {
                 width: parent.width/5; height: parent.height
                 icon.source: "image://theme/icon-m-menu"
-                Accessible.name: "Menu"
+                Accessible.name: qsTr("Menu")
                 onClicked: page.menuOpen = !page.menuOpen
             }
         }
@@ -184,16 +184,16 @@ WebViewPage {
     IconButton {
         z: 4; visible: !page.showToolbar && !page.keyboardOpen; width: Theme.itemSizeSmall; height: width
         anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.bottomMargin: page.safeBottom
-        icon.source: "image://theme/icon-m-menu"; Accessible.name: "Show navigation"
+        icon.source: "image://theme/icon-m-menu"; Accessible.name: qsTr("Show navigation")
         Rectangle { z: -1; anchors.fill: parent; radius: width/2; color: "#b024292e" }
         onClicked: { web.chrome = true; page.menuOpen = true }
     }
     Rectangle {
         z: 4; visible: page.failed; anchors.centerIn: viewHost; width: Math.min(web.width-2*Theme.paddingLarge,Theme.itemSizeLarge*4); height: failureCol.height+2*Theme.paddingMedium; radius: Theme.paddingSmall; color: "#24292e"
         Column { id: failureCol; x: Theme.paddingMedium; y: Theme.paddingMedium; width: parent.width-2*x; spacing: Theme.paddingSmall
-            Label { width: parent.width; color: "white"; wrapMode: Text.WordWrap; text: "Page did not finish loading. Check your connection and retry." }
-            Button { width: parent.width; text: "Retry"; onClicked: { page.failed=false; web.reload() } }
-            Button { width: parent.width; text: "Dismiss"; onClicked: page.failed=false }
+            Label { width: parent.width; color: "white"; wrapMode: Text.WordWrap; text: qsTr("Page did not finish loading. Check your connection and retry.") }
+            Button { width: parent.width; text: qsTr("Retry"); onClicked: { page.failed=false; web.reload() } }
+            Button { width: parent.width; text: qsTr("Dismiss"); onClicked: page.failed=false }
         }
     }
     Rectangle {
@@ -215,12 +215,12 @@ WebViewPage {
             anchors.fill: parent; contentHeight: confirmCol.y + confirmCol.height + Theme.paddingLarge + page.safeBottom; clip: true
             Column {
                 id: confirmCol; x: Theme.horizontalPageMargin; y: Math.max(Theme.paddingLarge,page.safeTop+Theme.paddingMedium); width: parent.width-2*x; spacing: Theme.paddingMedium
-                Label { width: parent.width; color: "white"; wrapMode: Text.WordWrap; text: page.navigationBlocked ? page.blockedNotice : "Share this page link?"; font.pixelSize: Theme.fontSizeLarge }
+                Label { width: parent.width; color: "white"; wrapMode: Text.WordWrap; text: page.navigationBlocked ? page.blockedNotice : qsTr("Share this page link?"); font.pixelSize: Theme.fontSizeLarge }
                 Label { width: parent.width; color: "#d9e1e6"; wrapMode: Text.WrapAnywhere; textFormat: Text.PlainText; text: page.navigationBlocked ? page.pendingExternal : page.pendingShare; font.pixelSize: Theme.fontSizeSmall }
-                Label { width: parent.width; color: "#bcc6cd"; wrapMode: Text.WordWrap; text: page.navigationBlocked ? "The destination will open in your system browser, with its own cookies and permissions." : "The full URL may include private query parameters. Only share it with an intended recipient." }
-                Button { anchors.horizontalCenter: parent.horizontalCenter; visible: !page.navigationBlocked || page.pendingExternal.length>0; text: page.navigationBlocked ? "Open in browser" : "Share"; onClicked: { if(page.navigationBlocked) page.dispatchExternal(); else page.dispatchShare() } }
-                Button { anchors.horizontalCenter: parent.horizontalCenter; visible: page.navigationBlocked && page.pendingExternal.indexOf("https://") === 0; text: "Copy HTTPS link (no query)"; onClicked: { if (browserActions.copyUrl(page.pendingExternal)) page.blockedNotice="Link copied without query or fragment. Open it manually in your browser." } }
-                Button { anchors.horizontalCenter: parent.horizontalCenter; text: "Cancel"; onClicked: { if(page.navigationBlocked) page.returnToSite(); else page.pendingShare="" } }
+                Label { width: parent.width; color: "#bcc6cd"; wrapMode: Text.WordWrap; text: page.navigationBlocked ? qsTr("The destination will open in your system browser, with its own cookies and permissions.") : qsTr("The full URL may include private query parameters. Only share it with an intended recipient.") }
+                Button { anchors.horizontalCenter: parent.horizontalCenter; visible: !page.navigationBlocked || page.pendingExternal.length>0; text: page.navigationBlocked ? qsTr("Open in browser") : qsTr("Share"); onClicked: { if(page.navigationBlocked) page.dispatchExternal(); else page.dispatchShare() } }
+                Button { anchors.horizontalCenter: parent.horizontalCenter; visible: page.navigationBlocked && page.pendingExternal.indexOf("https://") === 0; text: qsTr("Copy HTTPS link (no query)"); onClicked: { if (browserActions.copyUrl(page.pendingExternal)) page.blockedNotice=qsTr("Link copied without query or fragment. Open it manually in your browser.") } }
+                Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Cancel"); onClicked: { if(page.navigationBlocked) page.returnToSite(); else page.pendingShare="" } }
             }
         }
     }
@@ -246,27 +246,27 @@ WebViewPage {
                     spacing: Theme.paddingSmall
                     Label { width: parent.width; color: "white"; text: siteTitle; textFormat: Text.PlainText; elide: Text.ElideRight; font.pixelSize: Theme.fontSizeMedium }
                     Label { width: parent.width; color: "#bcc6cd"; text: String(web.url).split(/[?#]/)[0]; textFormat: Text.PlainText; elide: Text.ElideRight; font.pixelSize: Theme.fontSizeExtraSmall }
-                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: page.autoHide ? "Keep toolbar visible" : "Auto-hide toolbar"; onClicked: page.toggleReading() }
-                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: "Copy page link"; onClicked: { page.menuOpen=false; page.notice=browserActions.copyUrl(String(web.url)) ? "Link copied (without query or fragment)" : "No HTTPS link to copy"; noticeTimer.restart() } }
-                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: web.desktopMode ? "Request mobile site" : "Request desktop site"; onClicked: { page.menuOpen=false; web.desktopMode=!web.desktopMode; web.reload() } }
-                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: "Open current page in browser"; enabled: browserActions.canOpenBrowser(String(web.url)); onClicked: page.confirmExternal(String(web.url),false,true) }
-                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: "Share page link"; onClicked: page.shareCurrent() }
-                    Label { width: parent.width; color: "#bcc6cd"; wrapMode: Text.WordWrap; font.pixelSize: Theme.fontSizeExtraSmall; text: "Rendering rate: " + (siteFrameRate<0 ? "Max (display default)" : siteFrameRate+" FPS") + " · Set in WebNest" }
-                    Label { width: parent.width; color: "#bcc6cd"; text: "Page scale: "+page.pageZoomPercent+"%"+(page.basePixelRatio<=0?" (unavailable)":"") }
+                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: page.autoHide ? qsTr("Keep toolbar visible") : qsTr("Auto-hide toolbar"); onClicked: page.toggleReading() }
+                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: qsTr("Copy page link"); onClicked: { page.menuOpen=false; page.notice=browserActions.copyUrl(String(web.url)) ? qsTr("Link copied (without query or fragment)") : qsTr("No HTTPS link to copy"); noticeTimer.restart() } }
+                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: web.desktopMode ? qsTr("Request mobile site") : qsTr("Request desktop site"); onClicked: { page.menuOpen=false; web.desktopMode=!web.desktopMode; web.reload() } }
+                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: qsTr("Open current page in browser"); enabled: browserActions.canOpenBrowser(String(web.url)); onClicked: page.confirmExternal(String(web.url),false,true) }
+                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: qsTr("Share page link"); onClicked: page.shareCurrent() }
+                    Label { width: parent.width; color: "#bcc6cd"; wrapMode: Text.WordWrap; font.pixelSize: Theme.fontSizeExtraSmall; text: qsTr("Rendering rate: %1 · Set in WebNest").arg(siteFrameRate<0 ? qsTr("Max (display default)") : qsTr("%1 FPS").arg(siteFrameRate)) }
+                    Label { width: parent.width; color: "#bcc6cd"; text: (page.basePixelRatio<=0 ? qsTr("Page scale: %1% (unavailable)") : qsTr("Page scale: %1%")).arg(page.pageZoomPercent) }
                     Row { width: parent.width; spacing: Theme.paddingSmall
                         Button { width: (parent.width-2*parent.spacing)/3; text: "−"; enabled: page.basePixelRatio>0; onClicked: page.applyPageZoom(page.pageZoomPercent-10) }
                         Button { width: (parent.width-2*parent.spacing)/3; text: "100%"; enabled: page.basePixelRatio>0; onClicked: page.applyPageZoom(100) }
                         Button { width: (parent.width-2*parent.spacing)/3; text: "+"; enabled: page.basePixelRatio>0; onClicked: page.applyPageZoom(page.pageZoomPercent+10) }
                     }
-                    Label { width: parent.width; color: "#bcc6cd"; text: "Text size: "+page.textZoomPercent+"%" }
+                    Label { width: parent.width; color: "#bcc6cd"; text: qsTr("Text size: %1%").arg(page.textZoomPercent) }
                     Row { width: parent.width; spacing: Theme.paddingSmall
                         Button { width: (parent.width-2*parent.spacing)/3; text: "−"; onClicked: page.applyTextZoom(page.textZoomPercent-10) }
                         Button { width: (parent.width-2*parent.spacing)/3; text: "100%"; onClicked: page.applyTextZoom(100) }
                         Button { width: (parent.width-2*parent.spacing)/3; text: "+"; onClicked: page.applyTextZoom(page.textZoomPercent+10) }
                     }
-                    Label { width: parent.width; color: "#bcc6cd"; font.pixelSize: Theme.fontSizeExtraSmall; wrapMode: Text.WordWrap; text: "Zoom changes here are for this session. Save defaults in WebNest." }
-                    Label { width: parent.width; color: "#bcc6cd"; font.pixelSize: Theme.fontSizeExtraSmall; wrapMode: Text.WordWrap; text: siteDownloads ? "Downloads enabled. Use the website's download action or long-press a link/image." : "Downloads disabled. Enable in WebNest's app settings." }
-                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: "Close menu"; onClicked: page.menuOpen = false }
+                    Label { width: parent.width; color: "#bcc6cd"; font.pixelSize: Theme.fontSizeExtraSmall; wrapMode: Text.WordWrap; text: qsTr("Zoom changes here are for this session. Save defaults in WebNest.") }
+                    Label { width: parent.width; color: "#bcc6cd"; font.pixelSize: Theme.fontSizeExtraSmall; wrapMode: Text.WordWrap; text: siteDownloads ? qsTr("Downloads enabled. Use the website's download action or long-press a link/image.") : qsTr("Downloads disabled. Enable in WebNest's app settings.") }
+                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: qsTr("Close menu"); onClicked: page.menuOpen = false }
                 }
             }
         }
@@ -285,7 +285,7 @@ WebViewPage {
             x: Theme.paddingMedium; width: parent.width-2*x
             color: "white"; textFormat: Text.PlainText
             font.pixelSize: Theme.fontSizeExtraSmall; wrapMode: Text.WrapAnywhere
-            text: "Other website: " + page.foreignHost
+            text: qsTr("Other website: %1").arg(page.foreignHost)
         }
     }
     Item {

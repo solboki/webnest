@@ -34,7 +34,10 @@
 #include <QClipboard>
 #include <QTimer>
 #include <QDesktopServices>
+#include <QLocale>
+#include <QTranslator>
 #include "icondiscovery.h"
+#include "registrartext.h"
 
 namespace {
 const QString fixture = QStringLiteral(".webnest-generator-011-probe");
@@ -199,26 +202,26 @@ int sessionLock(const QString &id) {
 // owner worker migrates the existing profile outside Firejail bind mounts.
 bool persistentProfile(const QString &id, QString *error) {
     const QString old=expectedDir(QStringLiteral(".cache"),id);
-    if(QStandardPaths::writableLocation(QStandardPaths::CacheLocation)!=old){*error=QStringLiteral("Unexpected original cache location.");return false;}
+    if(QStandardPaths::writableLocation(QStandardPaths::CacheLocation)!=old){*error=QCoreApplication::translate("WebNest","Unexpected original cache location.");return false;}
     const QString root=dataPath(id)+QStringLiteral("/engine-cache");
     const QString target=root+QStringLiteral("/org.webnest/")+id;
     const QStringList dirs={root,root+QStringLiteral("/org.webnest"),target};
     for(const QString &dir:dirs){
-        if(QFileInfo(dir).isSymLink() || !QDir().mkpath(dir)){*error=QStringLiteral("Cannot prepare private engine data directory.");return false;}
+        if(QFileInfo(dir).isSymLink() || !QDir().mkpath(dir)){*error=QCoreApplication::translate("WebNest","Cannot prepare private engine data directory.");return false;}
     }
     const QByteArray previous=qgetenv("XDG_CACHE_HOME"); const bool had=qEnvironmentVariableIsSet("XDG_CACHE_HOME");
     qputenv("XDG_CACHE_HOME",QFile::encodeName(root));
     if(QStandardPaths::writableLocation(QStandardPaths::CacheLocation)!=target){
         if(had) qputenv("XDG_CACHE_HOME",previous); else qunsetenv("XDG_CACHE_HOME");
-        *error=QStringLiteral("Qt rejected persistent profile location; no profile has been deleted. Contact support.");return false;
+        *error=QCoreApplication::translate("WebNest","Qt rejected persistent profile location; no profile has been deleted. Contact support.");return false;
     }
     const QString a=old+QStringLiteral("/.mozilla"), b=target+QStringLiteral("/.mozilla");
     QFileInfo ai(a), bi(b);
     if(ai.isSymLink() || bi.isSymLink() || (ai.exists()&&!ai.isDir()) || (bi.exists()&&!bi.isDir()) || (ai.exists()&&bi.exists())){
-        *error=QStringLiteral("Conflicting profile directories; no data moved. Contact support before deleting anything.");return false;
+        *error=QCoreApplication::translate("WebNest","Conflicting profile directories; no data moved. Contact support before deleting anything.");return false;
     }
     if(ai.exists()){
-        *error=QStringLiteral("Existing profile needs migration. Close this app, open WebNest and choose Repair registrations. No data moved.");return false;
+        *error=QCoreApplication::translate("WebNest","Existing profile needs migration. Close this app, open WebNest and choose Repair registrations. No data moved.");return false;
     }
     return true;
 }
@@ -280,11 +283,11 @@ public:
         call(QStringLiteral("Add"),QVariantList()<<n<<u<<javascript);
     }
     Q_INVOKABLE void remove(const QString &id) {
-        if (!validId(id)) { emit finished(false,QStringLiteral("Invalid application identity.")); return; }
+        if (!validId(id)) { emit finished(false,tr("Invalid application identity.")); return; }
         call(QStringLiteral("Remove"),QVariantList()<<id);
     }
     Q_INVOKABLE void configure(const QString &id,const QString &name,bool js,bool blockAll,bool tracking,bool notch,bool immersive,const QString &options) {
-        if(!validId(id)||name.trimmed().isEmpty()||name.trimmed().size()>64){emit finished(false,QStringLiteral("Invalid app name or identity."));return;}
+        if(!validId(id)||name.trimmed().isEmpty()||name.trimmed().size()>64){emit finished(false,tr("Invalid app name or identity."));return;}
         call(QStringLiteral("Configure"),QVariantList()<<id<<name.trimmed()<<js<<blockAll<<tracking<<notch<<immersive<<options);
     }
     Q_INVOKABLE void setStartUrl(const QString &id,const QString &url) {
@@ -298,12 +301,12 @@ public:
     Q_INVOKABLE void fetchIcon(const QString &id) { fetch(id,false); }
     Q_INVOKABLE void sync() { call(QStringLiteral("Sync"),QVariantList()); }
     Q_INVOKABLE QString verifyIsolation() const {
-        if (!jailSanity()) return QStringLiteral("Sandbox sanity check failed.");
+        if (!jailSanity()) return tr("Sandbox sanity check failed.");
         QStringList peers, dirs;
-        if (!readManifest(QStringLiteral("Manager"),&peers,&dirs)) return QStringLiteral("Isolation fixtures not ready. Use Repair registrations.");
+        if (!readManifest(QStringLiteral("Manager"),&peers,&dirs)) return tr("Isolation fixtures not ready. Use Repair registrations.");
         bool passed=false;
         runTests(QStringLiteral("Manager"),peers,dirs,&passed);
-        return passed?QStringLiteral("Synthetic manager isolation checks passed."):QStringLiteral("Isolation checks failed; inspect manager report.");
+        return passed?tr("Synthetic manager isolation checks passed."):tr("Isolation checks failed; inspect manager report.");
     }
 signals:
     void busyChanged();
@@ -316,24 +319,24 @@ private:
     void fetch(const QString &id,bool afterAdd) {
         if(m_busy || !validId(id)) return;
         QJsonObject item=readObject(QDir(regPath).filePath(id+QStringLiteral(".json")));
-        if(item.value(QStringLiteral("id")).toString()!=id){emit finished(afterAdd,QStringLiteral("App registered; no website icon discovered."));return;}
+        if(item.value(QStringLiteral("id")).toString()!=id){emit finished(afterAdd,tr("App registered; no website icon discovered."));return;}
         m_busy=true; emit busyChanged();
         if(!discovery) discovery=new IconDiscovery(this);
         discovery->start(QUrl(item.value(QStringLiteral("url")).toString()),[this,id,afterAdd](QByteArray pixels){
             m_busy=false; emit busyChanged();
-            if(pixels.isEmpty()){emit finished(afterAdd,afterAdd?QStringLiteral("App added with letter icon; website icon unavailable."):QStringLiteral("No supported same-origin website icon found; existing icon retained."));return;}
+            if(pixels.isEmpty()){emit finished(afterAdd,afterAdd?tr("App added with letter icon; website icon unavailable."):tr("No supported same-origin website icon found; existing icon retained."));return;}
             m_addingIcon=afterAdd;
             call(QStringLiteral("SetIcon"),QVariantList()<<id<<pixels);
         });
     }
     void call(const QString &method,const QVariantList &args) {
         if (m_busy) return;
-        if (!jailSanity()) { emit finished(false,QStringLiteral("Manager sandbox sanity check failed.")); return; }
+        if (!jailSanity()) { emit finished(false,tr("Manager sandbox sanity check failed.")); return; }
         QFile file(registrarKey);
-        if (!file.open(QIODevice::ReadOnly)) { emit finished(false,QStringLiteral("Registrar capability is unavailable. Reinstall the package.")); return; }
+        if (!file.open(QIODevice::ReadOnly)) { emit finished(false,tr("Registrar capability is unavailable. Reinstall the package.")); return; }
         const QString key=QString::fromLatin1(file.read(66)).trimmed();
         if (!QRegularExpression(QStringLiteral("^[0-9a-f]{64}$")).match(key).hasMatch()) {
-            emit finished(false,QStringLiteral("Invalid registrar capability.")); return;
+            emit finished(false,tr("Invalid registrar capability.")); return;
         }
         QDBusMessage message=QDBusMessage::createMethodCall(registrarService,QStringLiteral("/org/webnest/Registrar1"),registrarService,method);
         QVariantList params; params<<key; params+=args; message.setArguments(params);
@@ -345,13 +348,17 @@ private:
             if (reply.isError()) {
                 bool added=method==QStringLiteral("SetIcon") && m_addingIcon;
                 m_addingIcon=false;
-                emit finished(added,(added?QStringLiteral("App added; icon update failed: "):QString())+reply.error().name()+QStringLiteral(": ")+reply.error().message().left(400));
+                // Show the registrar's own message, translated when known; keep
+                // the D-Bus error name only for unexpected failures.
+                const QString name=reply.error().name();
+                const QString text=registrarText(reply.error().message().left(400));
+                emit finished(added,(added?tr("App added; icon update failed: "):QString())+(name.startsWith(registrarService)?text:name+QStringLiteral(": ")+text));
             } else if(method==QStringLiteral("Add")) {
                 if(m_autoIcon && validId(reply.value())) fetch(reply.value(),true);
-                else emit finished(true,QStringLiteral("App added. Open it from the app grid."));
+                else emit finished(true,tr("App added. Open it from the app grid."));
             } else if(method==QStringLiteral("SetIcon") && m_addingIcon) {
-                m_addingIcon=false; emit finished(true,QStringLiteral("App added with website icon."));
-            } else emit finished(true,reply.value());
+                m_addingIcon=false; emit finished(true,tr("App added with website icon."));
+            } else emit finished(true,registrarText(reply.value()));
             w->deleteLater();
         });
     }
@@ -440,6 +447,11 @@ public:
 
 int main(int argc,char **argv) {
     QScopedPointer<QGuiApplication> app(SailfishApp::application(argc,argv));
+    // Translations are compiled into the executable: each generated app runs
+    // a copy of it and its sandbox only sees its own system directory.
+    QTranslator translator;
+    if (translator.load(QLocale(),QStringLiteral("harbour-webnest"),QStringLiteral("-"),QStringLiteral(":/translations")))
+        app->installTranslator(&translator);
     const QString exe=QFileInfo(QCoreApplication::applicationFilePath()).fileName();
     const QString id=QCoreApplication::applicationName();
     const bool manager=exe==QStringLiteral("harbour-webnest") && id==QStringLiteral("Manager");
@@ -488,17 +500,17 @@ int main(int argc,char **argv) {
         bool passed=false;
         QVariantList rows;
         QString failure;
-        if (!siteOk) failure=QStringLiteral("Invalid root-owned site registration.");
-        else if (!jailSanity()) failure=QStringLiteral("Sandbox sanity check failed: NoNewPrivs=%1, Seccomp=%2. No website opened.")
+        if (!siteOk) failure=QCoreApplication::translate("WebNest","Invalid root-owned site registration.");
+        else if (!jailSanity()) failure=QCoreApplication::translate("WebNest","Sandbox sanity check failed: NoNewPrivs=%1, Seccomp=%2. No website opened.")
             .arg(::prctl(PR_GET_NO_NEW_PRIVS,0L,0L,0L,0L)).arg(::prctl(PR_GET_SECCOMP,0L,0L,0L,0L));
-        else if (sessionLock(id)<0) failure=QStringLiteral("App profile is already in use or the private session lock could not be acquired.");
+        else if (sessionLock(id)<0) failure=QCoreApplication::translate("WebNest","App profile is already in use or the private session lock could not be acquired.");
         else if (QFileInfo::exists(closeRequest) || !QFileInfo::exists(siteRecord)) return 0;
-        else if (!peersOk) failure=QStringLiteral("Isolation fixtures are missing or invalid. Open WebNest and select Repair registrations.");
+        else if (!peersOk) failure=QCoreApplication::translate("WebNest","Isolation fixtures are missing or invalid. Open WebNest and select Repair registrations.");
         else {
             rows=runTests(id,peers,dirs,&passed,permittedDirs(site));
-            if (!passed) failure=QStringLiteral("One or more isolation checks failed. No website opened. See results below.");
+            if (!passed) failure=QCoreApplication::translate("WebNest","One or more isolation checks failed. No website opened. See results below.");
             else if (!persistentProfile(id,&failure)) { passed=false; }
-            else if (!preparePrefs(id,scripts,blockAll,tracking,frameRate,capture,pickerCompatibility)) { passed=false; failure=QStringLiteral("Private Gecko profile could not be prepared."); }
+            else if (!preparePrefs(id,scripts,blockAll,tracking,frameRate,capture,pickerCompatibility)) { passed=false; failure=QCoreApplication::translate("WebNest","Private Gecko profile could not be prepared."); }
         }
         view->rootContext()->setContextProperty(QStringLiteral("siteFailure"),failure);
         view->rootContext()->setContextProperty(QStringLiteral("siteTitle"),name);
