@@ -534,6 +534,9 @@ int main(int argc,char **argv) {
         view->rootContext()->setContextProperty(QStringLiteral("siteFileAccess"),!permittedDirs(site).isEmpty());
         view->rootContext()->setContextProperty(QStringLiteral("siteNotch"),site.value(QStringLiteral("notchCrop")).toBool(true));
         view->rootContext()->setContextProperty(QStringLiteral("siteImmersive"),site.value(QStringLiteral("immersive")).toBool(false));
+        view->rootContext()->setContextProperty(QStringLiteral("siteToolbarMode"),
+            site.value(QStringLiteral("hideToolbar")).toBool(false) ? QStringLiteral("hidden")
+            : site.value(QStringLiteral("immersive")).toBool(false) ? QStringLiteral("auto") : QStringLiteral("visible"));
         view->rootContext()->setContextProperty(QStringLiteral("browserActions"),&actions);
         view->rootContext()->setContextProperty(QStringLiteral("siteIdentity"),id);
         view->rootContext()->setContextProperty(QStringLiteral("siteReady"),passed);

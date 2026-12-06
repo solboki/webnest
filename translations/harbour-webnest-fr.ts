@@ -3,235 +3,251 @@
 <context>
     <name>Browser</name>
     <message>
-        <location filename="../qml/Browser.qml" line="62" />
+        <location filename="../qml/Browser.qml" line="69" />
         <source>Opening web app...</source>
         <translation>Ouverture de l'application web…</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="80" />
+        <location filename="../qml/Browser.qml" line="87" />
         <source>Open this page in the system browser?</source>
         <translation>Ouvrir cette page dans le navigateur du système ?</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="80" />
+        <location filename="../qml/Browser.qml" line="87" />
         <source>This link leaves the app's website.</source>
         <translation>Ce lien quitte le site de l'application.</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="81" />
+        <location filename="../qml/Browser.qml" line="88" />
         <source>Navigation outside the app's HTTPS website was stopped.</source>
         <translation>La navigation hors du site HTTPS de l'application a été arrêtée.</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="104" />
+        <location filename="../qml/Browser.qml" line="111" />
         <source>System browser could not be opened. You can cancel or copy the link.</source>
         <translation>Impossible d'ouvrir le navigateur du système. Vous pouvez annuler ou copier le lien.</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="108" />
+        <location filename="../qml/Browser.qml" line="115" />
         <source>No HTTPS page to share</source>
         <translation>Aucune page HTTPS à partager</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="117" />
-        <location filename="../qml/Browser.qml" line="253" />
+        <location filename="../qml/Browser.qml" line="124" />
+        <location filename="../qml/Browser.qml" line="261" />
         <source>Share page link</source>
         <translation>Partager le lien de la page</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="119" />
+        <location filename="../qml/Browser.qml" line="126" />
         <source>Page link</source>
         <translation>Lien de la page</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="121" />
+        <location filename="../qml/Browser.qml" line="128" />
         <source>Native sharing unavailable on this device</source>
         <translation>Partage natif indisponible sur cet appareil</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="149" />
+        <location filename="../qml/Browser.qml" line="155" />
+        <location filename="../qml/Browser.qml" line="319" />
         <source>Back</source>
         <translation>Précédent</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="156" />
+        <location filename="../qml/Browser.qml" line="162" />
+        <location filename="../qml/Browser.qml" line="318" />
         <source>Forward</source>
         <translation>Suivant</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="163" />
+        <location filename="../qml/Browser.qml" line="169" />
+        <location filename="../qml/Browser.qml" line="316" />
         <source>Home</source>
         <translation>Accueil</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="170" />
+        <location filename="../qml/Browser.qml" line="176" />
+        <location filename="../qml/Browser.qml" line="317" />
         <source>Stop loading</source>
         <translation>Arrêter le chargement</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="170" />
+        <location filename="../qml/Browser.qml" line="176" />
+        <location filename="../qml/Browser.qml" line="317" />
         <source>Reload</source>
         <translation>Recharger</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="177" />
+        <location filename="../qml/Browser.qml" line="183" />
         <source>Menu</source>
         <translation>Menu</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="187" />
+        <location filename="../qml/Browser.qml" line="193" />
         <source>Show navigation</source>
         <translation>Afficher la navigation</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="194" />
+        <location filename="../qml/Browser.qml" line="200" />
         <source>Page did not finish loading. Check your connection and retry.</source>
         <translation>La page n'a pas fini de se charger. Vérifiez votre connexion et réessayez.</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="195" />
+        <location filename="../qml/Browser.qml" line="201" />
         <source>Retry</source>
         <translation>Réessayer</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="196" />
+        <location filename="../qml/Browser.qml" line="202" />
         <source>Dismiss</source>
         <translation>Fermer</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="218" />
+        <location filename="../qml/Browser.qml" line="224" />
         <source>Share this page link?</source>
         <translation>Partager le lien de cette page ?</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="220" />
+        <location filename="../qml/Browser.qml" line="226" />
         <source>The destination will open in your system browser, with its own cookies and permissions.</source>
         <translation>La destination s'ouvrira dans le navigateur du système, avec ses propres cookies et autorisations.</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="220" />
+        <location filename="../qml/Browser.qml" line="226" />
         <source>The full URL may include private query parameters. Only share it with an intended recipient.</source>
         <translation>L'adresse complète peut contenir des paramètres privés. Ne la partagez qu'avec le destinataire voulu.</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="221" />
+        <location filename="../qml/Browser.qml" line="227" />
         <source>Open in browser</source>
         <translation>Ouvrir dans le navigateur</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="221" />
+        <location filename="../qml/Browser.qml" line="227" />
         <source>Share</source>
         <translation>Partager</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="222" />
+        <location filename="../qml/Browser.qml" line="228" />
         <source>Copy HTTPS link (no query)</source>
         <translation>Copier le lien HTTPS (sans paramètres)</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="222" />
+        <location filename="../qml/Browser.qml" line="228" />
         <source>Link copied without query or fragment. Open it manually in your browser.</source>
         <translation>Lien copié sans paramètres ni ancre. Ouvrez-le vous-même dans votre navigateur.</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="223" />
+        <location filename="../qml/Browser.qml" line="229" />
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="249" />
+        <location filename="../qml/Browser.qml" line="256" />
         <source>Keep toolbar visible</source>
         <translation>Garder la barre d'outils visible</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="249" />
+        <location filename="../qml/Browser.qml" line="256" />
         <source>Auto-hide toolbar</source>
         <translation>Masquer automatiquement la barre d'outils</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="250" />
+        <location filename="../qml/Browser.qml" line="257" />
+        <source>Always hide toolbar (use the pull-down menu)</source>
+        <translation>Toujours masquer la barre (utiliser le menu déroulant)</translation>
+    </message>
+    <message>
+        <location filename="../qml/Browser.qml" line="258" />
         <source>Copy page link</source>
         <translation>Copier le lien de la page</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="250" />
+        <location filename="../qml/Browser.qml" line="258" />
         <source>Link copied (without query or fragment)</source>
         <translation>Lien copié (sans paramètres ni ancre)</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="250" />
+        <location filename="../qml/Browser.qml" line="258" />
         <source>No HTTPS link to copy</source>
         <translation>Aucun lien HTTPS à copier</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="251" />
+        <location filename="../qml/Browser.qml" line="259" />
         <source>Request mobile site</source>
         <translation>Demander le site mobile</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="251" />
+        <location filename="../qml/Browser.qml" line="259" />
         <source>Request desktop site</source>
         <translation>Demander le site pour ordinateur</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="252" />
+        <location filename="../qml/Browser.qml" line="260" />
+        <location filename="../qml/Browser.qml" line="315" />
         <source>Open current page in browser</source>
         <translation>Ouvrir la page dans le navigateur</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="254" />
+        <location filename="../qml/Browser.qml" line="262" />
         <source>Rendering rate: %1 · Set in WebNest</source>
         <translation>Fréquence d'affichage : %1 · Réglable dans WebNest</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="254" />
+        <location filename="../qml/Browser.qml" line="262" />
         <source>Max (display default)</source>
         <translation>Maximale (celle de l'écran)</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="254" />
+        <location filename="../qml/Browser.qml" line="262" />
         <source>%1 FPS</source>
         <translation>%1 i/s</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="255" />
+        <location filename="../qml/Browser.qml" line="263" />
         <source>Page scale: %1% (unavailable)</source>
         <translation>Échelle de la page : %1 % (indisponible)</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="255" />
+        <location filename="../qml/Browser.qml" line="263" />
         <source>Page scale: %1%</source>
         <translation>Échelle de la page : %1 %</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="261" />
+        <location filename="../qml/Browser.qml" line="269" />
         <source>Text size: %1%</source>
         <translation>Taille du texte : %1 %</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="267" />
+        <location filename="../qml/Browser.qml" line="275" />
         <source>Zoom changes here are for this session. Save defaults in WebNest.</source>
         <translation>Ces réglages de zoom valent pour cette session. Enregistrez les valeurs par défaut dans WebNest.</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="268" />
+        <location filename="../qml/Browser.qml" line="276" />
         <source>Downloads enabled. Use the website's download action or long-press a link/image.</source>
         <translation>Téléchargements activés. Utilisez le bouton de téléchargement du site ou un appui long sur un lien ou une image.</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="268" />
+        <location filename="../qml/Browser.qml" line="276" />
         <source>Downloads disabled. Enable in WebNest's app settings.</source>
         <translation>Téléchargements désactivés. Activez-les dans les réglages de l'application dans WebNest.</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="269" />
+        <location filename="../qml/Browser.qml" line="277" />
         <source>Close menu</source>
         <translation>Fermer le menu</translation>
     </message>
     <message>
-        <location filename="../qml/Browser.qml" line="288" />
+        <location filename="../qml/Browser.qml" line="296" />
         <source>Other website: %1</source>
         <translation>Autre site : %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Browser.qml" line="314" />
+        <source>More options</source>
+        <translation>Plus d'options</translation>
     </message>
 </context>
 <context>
@@ -253,13 +269,13 @@
     </message>
     <message>
         <location filename="../qml/Manager.qml" line="45" />
-        <location filename="../qml/Manager.qml" line="183" />
+        <location filename="../qml/Manager.qml" line="195" />
         <source>Refresh app list</source>
         <translation>Actualiser la liste</translation>
     </message>
     <message>
         <location filename="../qml/Manager.qml" line="46" />
-        <location filename="../qml/Manager.qml" line="184" />
+        <location filename="../qml/Manager.qml" line="196" />
         <source>Repair registrations</source>
         <translation>Réparer les enregistrements</translation>
     </message>
@@ -270,7 +286,7 @@
     </message>
     <message>
         <location filename="../qml/Manager.qml" line="53" />
-        <location filename="../qml/Manager.qml" line="178" />
+        <location filename="../qml/Manager.qml" line="190" />
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
@@ -436,307 +452,332 @@
         <translation>Garde le contenu sous l'encoche.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="114" />
-        <source>Auto-hide navigation</source>
-        <translation>Masquer automatiquement la navigation</translation>
-    </message>
-    <message>
-        <location filename="../qml/Manager.qml" line="114" />
-        <source>Reveal with an opposite scroll or the floating menu.</source>
-        <translation>Réapparaît en faisant défiler dans l'autre sens ou avec le menu flottant.</translation>
-    </message>
-    <message>
         <location filename="../qml/Manager.qml" line="115" />
+        <source>Navigation toolbar</source>
+        <translation>Barre de navigation</translation>
+    </message>
+    <message>
+        <location filename="../qml/Manager.qml" line="117" />
+        <source>Always visible. The pull-down menu at the top of the page is also available.</source>
+        <translation>Toujours visible. Le menu déroulant en haut de la page reste disponible.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Manager.qml" line="118" />
+        <source>Hidden while scrolling; reveal it with an opposite scroll or the floating button.</source>
+        <translation>Masquée pendant le défilement ; elle réapparaît en faisant défiler dans l'autre sens ou avec le bouton flottant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Manager.qml" line="119" />
+        <source>Never shown. Pull down at the top of the page for navigation and options.</source>
+        <translation>Jamais affichée. Tirez vers le bas en haut de la page pour la navigation et les options.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Manager.qml" line="121" />
+        <source>Always visible</source>
+        <translation>Toujours visible</translation>
+    </message>
+    <message>
+        <location filename="../qml/Manager.qml" line="122" />
+        <source>Auto-hide</source>
+        <translation>Masquée automatiquement</translation>
+    </message>
+    <message>
+        <location filename="../qml/Manager.qml" line="123" />
+        <source>Always hidden</source>
+        <translation>Toujours masquée</translation>
+    </message>
+    <message>
+        <location filename="../qml/Manager.qml" line="127" />
         <source>Fetch website icon</source>
         <translation>Récupérer l'icône du site</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="115" />
+        <location filename="../qml/Manager.qml" line="127" />
         <source>Discovering website icons...</source>
         <translation>Recherche des icônes du site…</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="116" />
+        <location filename="../qml/Manager.qml" line="128" />
         <source>Use letter icon</source>
         <translation>Utiliser une icône à lettres</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="118" />
+        <location filename="../qml/Manager.qml" line="130" />
         <source>Multitasking cover</source>
         <translation>Vignette multitâche</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="121" />
+        <location filename="../qml/Manager.qml" line="133" />
         <source>Private (icon and name)</source>
         <translation>Privée (icône et nom)</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="122" />
+        <location filename="../qml/Manager.qml" line="134" />
         <source>Page preview</source>
         <translation>Aperçu de la page</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="123" />
+        <location filename="../qml/Manager.qml" line="135" />
         <source>Minimal (name and domain)</source>
         <translation>Minimale (nom et domaine)</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="126" />
+        <location filename="../qml/Manager.qml" line="138" />
         <source>Page preview may show private page content on the Home screen. Private mode never intentionally displays website content. Restart the app to apply.</source>
         <translation>L'aperçu peut montrer un contenu privé sur l'écran d'accueil. Le mode privé n'affiche jamais volontairement le contenu du site. Relancez l'application pour appliquer.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="127" />
+        <location filename="../qml/Manager.qml" line="139" />
         <source>Rendering and text</source>
         <translation>Affichage et texte</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="128" />
+        <location filename="../qml/Manager.qml" line="140" />
         <source>Max frame rate</source>
         <translation>Fréquence d'images maximale</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="128" />
+        <location filename="../qml/Manager.qml" line="140" />
         <source>Use Gecko's normal display-driven timing. Turn off to enter a custom rate.</source>
         <translation>Suit la fréquence normale de l'écran dans Gecko. Désactivez pour saisir une fréquence personnalisée.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="129" />
+        <location filename="../qml/Manager.qml" line="141" />
         <source>Custom frame rate (15–240 FPS)</source>
         <translation>Fréquence personnalisée (15–240 i/s)</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="130" />
+        <location filename="../qml/Manager.qml" line="142" />
         <source>Page scale (%)</source>
         <translation>Échelle de la page (%)</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="131" />
+        <location filename="../qml/Manager.qml" line="143" />
         <source>Text size (%)</source>
         <translation>Taille du texte (%)</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="133" />
+        <location filename="../qml/Manager.qml" line="145" />
         <source>Navigation</source>
         <translation>Navigation</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="134" />
+        <location filename="../qml/Manager.qml" line="146" />
         <source>Open other websites inside this app</source>
         <translation>Ouvrir les autres sites dans l'application</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="134" />
+        <location filename="../qml/Manager.qml" line="146" />
         <source>Allow HTTPS links and sign-in redirects to other domains in this app's private browser profile. Those sites run with this app's existing permissions. Off: ask before opening links in the system browser. Restart to apply.</source>
         <translation>Autorise les liens HTTPS et les redirections de connexion vers d'autres domaines dans le profil privé de l'application. Ces sites disposent des autorisations de l'application. Désactivé : demande avant d'ouvrir les liens dans le navigateur du système. Relancez pour appliquer.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="135" />
+        <location filename="../qml/Manager.qml" line="147" />
         <source>Privacy</source>
         <translation>Confidentialité</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="136" />
+        <location filename="../qml/Manager.qml" line="148" />
         <source>Allow JavaScript</source>
         <translation>Autoriser JavaScript</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="137" />
+        <location filename="../qml/Manager.qml" line="149" />
         <source>Block all cookies</source>
         <translation>Bloquer tous les cookies</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="137" />
+        <location filename="../qml/Manager.qml" line="149" />
         <source>Third-party cookies are blocked regardless. Blocking all cookies may prevent login.</source>
         <translation>Les cookies tiers sont toujours bloqués. Bloquer tous les cookies peut empêcher la connexion.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="138" />
+        <location filename="../qml/Manager.qml" line="150" />
         <source>Enhanced tracking protection</source>
         <translation>Protection renforcée contre le pistage</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="138" />
+        <location filename="../qml/Manager.qml" line="150" />
         <source>Request Gecko's tracking protection; some sites may not work.</source>
         <translation>Active la protection contre le pistage de Gecko ; certains sites peuvent ne plus fonctionner.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="139" />
+        <location filename="../qml/Manager.qml" line="151" />
         <source>Optional device permissions</source>
         <translation>Autorisations facultatives de l'appareil</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="140" />
+        <location filename="../qml/Manager.qml" line="152" />
         <source>Off by default. These are app-wide OS permissions, not permission to a single selected file. A compromised web runtime could use any granted access. WebNest closes this app before saving.</source>
         <translation>Désactivées par défaut. Ce sont des autorisations système pour toute l'application, pas pour un seul fichier choisi. Un moteur web compromis pourrait utiliser tout accès accordé. WebNest ferme l'application avant d'enregistrer.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="141" />
+        <location filename="../qml/Manager.qml" line="153" />
         <source>Downloads</source>
         <translation>Téléchargements</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="141" />
+        <location filename="../qml/Manager.qml" line="153" />
         <source>Read/write shared Downloads and use the system transfer engine (shared transfer metadata).</source>
         <translation>Lecture et écriture dans le dossier Téléchargements partagé, et utilisation du service de transfert du système (métadonnées de transfert partagées).</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="142" />
+        <location filename="../qml/Manager.qml" line="154" />
         <source>Photos / Pictures</source>
         <translation>Photos / Images</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="142" />
+        <location filename="../qml/Manager.qml" line="154" />
         <source>Read and write the shared Pictures directory.</source>
         <translation>Lecture et écriture dans le dossier Images partagé.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="143" />
+        <location filename="../qml/Manager.qml" line="155" />
         <source>Media library index</source>
         <translation>Index de la médiathèque</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="143" />
+        <location filename="../qml/Manager.qml" line="155" />
         <source>Allow the native picker to query indexed file names and metadata. Does not grant access to file contents; enable the relevant folder separately. Off by default.</source>
         <translation>Permet au sélecteur natif de consulter les noms et métadonnées des fichiers indexés. Ne donne pas accès au contenu des fichiers ; activez le dossier voulu séparément. Désactivé par défaut.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="144" />
+        <location filename="../qml/Manager.qml" line="156" />
         <source>Documents</source>
         <translation>Documents</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="145" />
+        <location filename="../qml/Manager.qml" line="157" />
         <source>Video files</source>
         <translation>Fichiers vidéo</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="146" />
+        <location filename="../qml/Manager.qml" line="158" />
         <source>Music files</source>
         <translation>Fichiers musicaux</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="150" />
+        <location filename="../qml/Manager.qml" line="162" />
         <source>File picker compatibility</source>
         <translation>Compatibilité du sélecteur de fichiers</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="151" />
+        <location filename="../qml/Manager.qml" line="163" />
         <source>Enable only if file selection does not open. Allows file selection dialogues from pages Gecko treats as background pages. This relaxes a browser safeguard, not file permissions. Off by default.</source>
         <translation>À activer seulement si le choix de fichier ne s'ouvre pas. Autorise les fenêtres de choix de fichier depuis des pages que Gecko considère en arrière-plan. Cela assouplit une protection du navigateur, pas les autorisations de fichiers. Désactivé par défaut.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="155" />
+        <location filename="../qml/Manager.qml" line="167" />
         <source>Audio playback</source>
         <translation>Lecture audio</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="155" />
+        <location filename="../qml/Manager.qml" line="167" />
         <source>Sailjail's Audio permission may also expose recording at the OS level.</source>
         <translation>L'autorisation Audio de Sailjail peut aussi permettre l'enregistrement au niveau du système.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="156" />
+        <location filename="../qml/Manager.qml" line="168" />
         <source>Microphone</source>
         <translation>Microphone</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="156" />
+        <location filename="../qml/Manager.qml" line="168" />
         <source>Allow microphone/audio access and request Gecko media capture. Confirm individual website prompts.</source>
         <translation>Autorise l'accès au microphone et demande la capture média à Gecko. Confirmez chaque demande du site.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="157" />
+        <location filename="../qml/Manager.qml" line="169" />
         <source>Camera</source>
         <translation>Appareil photo</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="157" />
+        <location filename="../qml/Manager.qml" line="169" />
         <source>Allow camera access and request Gecko media capture. Confirm individual website prompts.</source>
         <translation>Autorise l'accès à l'appareil photo et demande la capture média à Gecko. Confirmez chaque demande du site.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="159" />
+        <location filename="../qml/Manager.qml" line="171" />
         <source>Confirm settings changes</source>
         <translation>Confirmer les modifications</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="159" />
+        <location filename="../qml/Manager.qml" line="171" />
         <source>Save settings</source>
         <translation>Enregistrer les réglages</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="165" />
+        <location filename="../qml/Manager.qml" line="177" />
         <source>New permissions may grant shared file or hardware access; file picker compatibility weakens a browser safeguard. Allowing other websites inside the app lets them run with its existing permissions. Review your selection and tap again to confirm.</source>
         <translation>Les nouvelles autorisations peuvent donner accès à des fichiers partagés ou au matériel ; la compatibilité du sélecteur affaiblit une protection du navigateur. Les autres sites ouverts dans l'application disposent de ses autorisations. Vérifiez votre choix et touchez à nouveau pour confirmer.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="166" />
+        <location filename="../qml/Manager.qml" line="178" />
         <source>Saving settings. WebNest closes the web app first if it is open.</source>
         <translation>Enregistrement des réglages. WebNest ferme d'abord l'application web si elle est ouverte.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="172" />
+        <location filename="../qml/Manager.qml" line="184" />
         <source>Settings apply on next launch. Location, contacts and accounts remain unavailable by design. Media capture and native downloads depend on the installed Gecko backend.</source>
         <translation>Les réglages s'appliquent au prochain lancement. La localisation, les contacts et les comptes restent inaccessibles par conception. La capture média et les téléchargements natifs dépendent du moteur Gecko installé.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="173" />
+        <location filename="../qml/Manager.qml" line="185" />
         <source>Data and removal</source>
         <translation>Données et suppression</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="174" />
+        <location filename="../qml/Manager.qml" line="186" />
         <source>Confirm clear browsing data</source>
         <translation>Confirmer l'effacement des données</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="174" />
+        <location filename="../qml/Manager.qml" line="186" />
         <source>Clear browsing data</source>
         <translation>Effacer les données de navigation</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="174" />
+        <location filename="../qml/Manager.qml" line="186" />
         <source>Close this app. Clearing its browsing profile removes login, cookies and website storage. Tap again to confirm.</source>
         <translation>Fermez l'application. Effacer son profil de navigation supprime connexion, cookies et stockage du site. Touchez à nouveau pour confirmer.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="175" />
+        <location filename="../qml/Manager.qml" line="187" />
         <source>Confirm erase and remove</source>
         <translation>Confirmer la suppression complète</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="175" />
+        <location filename="../qml/Manager.qml" line="187" />
         <source>Remove app and erase data</source>
         <translation>Supprimer l'application et ses données</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="175" />
+        <location filename="../qml/Manager.qml" line="187" />
         <source>WebNest will close this app automatically, then permanently remove its launcher and private data. Tap again to confirm.</source>
         <translation>WebNest va fermer l'application, puis supprimer définitivement son lanceur et ses données privées. Touchez à nouveau pour confirmer.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="176" />
+        <location filename="../qml/Manager.qml" line="188" />
         <source>Confirm launcher removal</source>
         <translation>Confirmer la suppression du lanceur</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="176" />
+        <location filename="../qml/Manager.qml" line="188" />
         <source>Remove launcher only</source>
         <translation>Supprimer seulement le lanceur</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="176" />
+        <location filename="../qml/Manager.qml" line="188" />
         <source>WebNest will close this app automatically and remove its launcher, keeping private files on disk. Tap again to confirm.</source>
         <translation>WebNest va fermer l'application et supprimer son lanceur, en gardant ses fichiers privés. Touchez à nouveau pour confirmer.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="178" />
+        <location filename="../qml/Manager.qml" line="190" />
         <source>Cancelled.</source>
         <translation>Annulé.</translation>
     </message>
     <message>
-        <location filename="../qml/Manager.qml" line="185" />
+        <location filename="../qml/Manager.qml" line="197" />
         <source>Launch your web apps from the Sailfish app grid. Each has its own restricted process and browsing profile.</source>
         <translation>Lancez vos applications web depuis la grille d'applications. Chacune a son propre processus restreint et son propre profil de navigation.</translation>
     </message>

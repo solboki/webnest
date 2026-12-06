@@ -52,7 +52,7 @@ OPTIONAL_PERMISSIONS = {
 }
 OPTIONS_DEFAULTS = dict.fromkeys(OPTIONAL_PERMISSIONS, False)
 FILE_GRANTS = ('allowDownloads', 'allowPictures', 'allowDocuments', 'allowMusic', 'allowVideos')
-OPTIONS_DEFAULTS.update(frameRate=-1, pageZoom=100, textZoom=100, coverMode="private", pickerCompatibility=False, allowExternalNavigation=False)
+OPTIONS_DEFAULTS.update(frameRate=-1, pageZoom=100, textZoom=100, coverMode="private", pickerCompatibility=False, allowExternalNavigation=False, hideToolbar=False)
 
 
 def validate_options(options, require_all=False):
@@ -62,6 +62,8 @@ def validate_options(options, require_all=False):
         raise ValueError('Incomplete application options')
     if 'allowExternalNavigation' in options and type(options['allowExternalNavigation']) is not bool:
         raise ValueError('Invalid external navigation option')
+    if 'hideToolbar' in options and type(options['hideToolbar']) is not bool:
+        raise ValueError('Invalid toolbar option')
     if 'pickerCompatibility' in options:
         if type(options['pickerCompatibility']) is not bool:
             raise ValueError('Invalid picker compatibility option')
