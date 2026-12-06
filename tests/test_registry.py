@@ -465,6 +465,13 @@ class RegistryTests(unittest.TestCase):
             self.assertTrue(self.reg.lookup(item['id'])['startQuery'])
             with self.assertRaises(ValueError): w.set_start(self.reg,item['id'],'https://example.org/?x=1')
 
+    def test_letter_icon_is_launcher_drop(self):
+        self.assertTrue(w.in_drop(1,1,172))          # square top-left corner
+        self.assertFalse(w.in_drop(171,1,172))       # rounded top-right
+        self.assertFalse(w.in_drop(1,171,172))       # rounded bottom-left
+        self.assertFalse(w.in_drop(171,171,172))     # rounded bottom-right
+        self.assertTrue(w.in_drop(86,171,172))
+
     def test_registrar_scope(self):
         import xml.etree.ElementTree as ET
         runtime=(src/'permissions/runtime.profile').read_text()

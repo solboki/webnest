@@ -217,6 +217,13 @@ def monogram(name, url):
     return ''.join(w[0].upper() for w in chosen[:2])
 
 
+def in_drop(x, y, side):
+    # Launcher shape used by Android App Support and Flatpak icons on Sailfish:
+    # a circle whose top-left quarter is a square corner.
+    r = side / 2
+    return (x <= r and y <= r) or (x-r)**2 + (y-r)**2 <= r*r
+
+
 def icon_png(name, url):
     size, scale = 172, 2
     side = size * scale
@@ -224,17 +231,13 @@ def icon_png(name, url):
     hue = int.from_bytes(hashlib.sha256(host.encode('ascii')).digest()[:4], 'big') / (2**32)
     color = tuple(round(c*255) for c in colorsys.hls_to_rgb(hue, 0.30, 0.37))
     rgba = bytearray(side * side * 4)
-    # Rounded square; reserve a narrow transparent border. A gentle vertical
-    # tonal change and white, antialiased lettering are stable across ambiences.
-    pad, radius = 6 * scale, 38 * scale
-    low, high = pad + radius, side - 1 - pad - radius
-    for y in range(pad, side-pad):
+    # Sailfish launcher drop (see in_drop). A gentle vertical tonal change and
+    # white, antialiased lettering are stable across ambiences.
+    for y in range(side):
         tint = int(8 - 16*y/(side-1))
         pixel = bytes([max(0,min(255,c+tint)) for c in color] + [255])
-        dy = max(low-y, y-high, 0)
-        for x in range(pad, side-pad):
-            dx = max(low-x, x-high, 0)
-            if dx*dx+dy*dy <= radius*radius:
+        for x in range(side):
+            if in_drop(x+0.5, y+0.5, side):
                 k = (y*side+x)*4
                 rgba[k:k+4] = pixel
     letters = monogram(name,url)

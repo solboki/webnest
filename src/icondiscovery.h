@@ -21,6 +21,7 @@
 #include <QStringList>
 #include <QHostAddress>
 #include <functional>
+#include "iconshape.h"
 
 // No WebView, script, cookie jar, local-file URL, or remote image decoder in
 // the root registrar. Discovery is a bounded, cookie-free HTTPS operation
@@ -163,9 +164,8 @@ private:
         if(!size.isValid() || size.width()<16 || size.height()<16 || size.width()>1024 || size.height()>1024) return {};
         QImage image=reader.read();
         if(image.isNull() || image.width()>1024 || image.height()>1024) return {};
-        QImage canvas(172,172,QImage::Format_RGBA8888); canvas.fill(Qt::transparent);
-        image=image.scaled(148,148,Qt::KeepAspectRatio,Qt::SmoothTransformation);
-        QPainter p(&canvas); p.drawImage((172-image.width())/2,(172-image.height())/2,image); p.end();
+        // Launcher drop shape; the registrar expects straight (non-premultiplied) RGBA.
+        const QImage canvas=IconShape::shape(image,172).convertToFormat(QImage::Format_RGBA8888);
         QByteArray pixels; pixels.reserve(172*172*4);
         for(int y=0;y<172;++y) pixels.append(reinterpret_cast<const char*>(canvas.constScanLine(y)),172*4);
         return pixels;
