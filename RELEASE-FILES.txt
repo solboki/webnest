@@ -31,7 +31,6 @@ permissions/harbour-webnest.profile
 permissions/runtime.profile
 qml/Browser.qml
 qml/ExternalLinks.js
-qml/InputContext.js
 qml/Manager.qml
 qml/Runtime.qml
 registrar/org.webnest.Registrar1.conf
@@ -44,7 +43,6 @@ src/main.cpp
 tests/test_authorization.py
 tests/test_bundle.py
 tests/test_external_links.js
-tests/test_input_context.js
 tests/test_registry.py
 tests/test_release_stage.py
 tools/assemble_bundle.py

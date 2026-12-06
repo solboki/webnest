@@ -54,7 +54,6 @@ install -Dm0644 permissions/runtime.profile %{buildroot}%{_datadir}/webnest-payl
 install -Dm0644 qml/Runtime.qml %{buildroot}%{_datadir}/webnest-payload/Runtime.qml
 install -Dm0644 qml/Browser.qml %{buildroot}%{_datadir}/webnest-payload/Browser.qml
 install -Dm0644 qml/ExternalLinks.js %{buildroot}%{_datadir}/webnest-payload/ExternalLinks.js
-install -Dm0644 qml/InputContext.js %{buildroot}%{_datadir}/webnest-payload/InputContext.js
 install -Dm0755 tools/webnestctl %{buildroot}%{_bindir}/webnestctl
 install -d -m0755 %{buildroot}%{_datadir}/webnest-registry
 install -Dm0755 registrar/registrar.py %{buildroot}%{_datadir}/webnest-registrar/registrar.py

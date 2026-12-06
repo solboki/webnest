@@ -23,7 +23,7 @@ class RegistryTests(unittest.TestCase):
         for p in (self.reg.bin, self.reg.reg, self.reg.payload, self.reg.profiles, self.reg.share / 'applications'):
             p.mkdir(parents=True, exist_ok=True)
         (self.reg.bin/'harbour-webnest').write_bytes(b'fake binary')
-        for fname, source in [('runtime.profile','permissions/runtime.profile'),('Runtime.qml','qml/Runtime.qml'),('Browser.qml','qml/Browser.qml'),('ExternalLinks.js','qml/ExternalLinks.js'),('InputContext.js','qml/InputContext.js')]:
+        for fname, source in [('runtime.profile','permissions/runtime.profile'),('Runtime.qml','qml/Runtime.qml'),('Browser.qml','qml/Browser.qml'),('ExternalLinks.js','qml/ExternalLinks.js')]:
             (self.reg.payload/fname).write_bytes((src/source).read_bytes())
 
     def test_two_unique_identities_and_exact_permissions(self):
