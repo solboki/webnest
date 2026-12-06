@@ -70,7 +70,7 @@ class RegistryTests(unittest.TestCase):
 
     def test_options_validation_and_no_injected_permissions(self):
         self.assertEqual(w.parse_options(json.dumps(w.OPTIONS_DEFAULTS)),w.OPTIONS_DEFAULTS)
-        for updates in ({'allowDownloads':'true'},{'allowCamera':1},{'allowRoot':True},{'frameRate':0},{'frameRate':241},{'frameRate':True},{'pageZoom':49},{'textZoom':201},{'textZoom':100.5},{'allowPictures':'Pictures;Contacts'},{'hideToolbar':'yes'}):
+        for updates in ({'allowDownloads':'true'},{'allowCamera':1},{'allowRoot':True},{'frameRate':0},{'frameRate':241},{'frameRate':True},{'pageZoom':49},{'textZoom':201},{'textZoom':100.5},{'allowPictures':'Pictures;Contacts'},{'hideToolbar':'yes'},{'colorScheme':'blue'}):
             with self.subTest(updates=updates),self.assertRaises(ValueError):
                 w.parse_options(json.dumps(dict(w.OPTIONS_DEFAULTS,**updates)))
         for raw in ('[]','null','{}','invalid','x'*2049):

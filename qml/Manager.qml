@@ -135,6 +135,16 @@ ApplicationWindow {
                                         MenuItem { text: qsTranslate("Manager", "Minimal (name and domain)") }
                                     }
                                 }
+                                ComboBox {
+                                    id: colorScheme; width: parent.width; label: qsTranslate("Manager", "Website colours"); enabled: !managerBackend.busy
+                                    currentIndex: appRow.item.colorScheme === "light" ? 1 : appRow.item.colorScheme === "dark" ? 2 : 0
+                                    description: qsTranslate("Manager", "Light or dark version of sites that offer both. Restart the app to apply.")
+                                    menu: ContextMenu {
+                                        MenuItem { text: qsTranslate("Manager", "Automatic (follow the ambience)") }
+                                        MenuItem { text: qsTranslate("Manager", "Light") }
+                                        MenuItem { text: qsTranslate("Manager", "Dark") }
+                                    }
+                                }
                                 Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.WordWrap; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall; text: qsTranslate("Manager", "Page preview may show private page content on the Home screen. Private mode never intentionally displays website content. Restart the app to apply.") }
                                 SectionHeader { text: qsTranslate("Manager", "Rendering and text") }
                                 TextSwitch { id: maxRate; text: qsTranslate("Manager", "Max frame rate"); description: qsTranslate("Manager", "Use Gecko's normal display-driven timing. Turn off to enter a custom rate."); checked: !appRow.item.frameRate || appRow.item.frameRate === -1; enabled: !managerBackend.busy }
@@ -171,7 +181,7 @@ ApplicationWindow {
                                     anchors.horizontalCenter: parent.horizontalCenter; text: page.confirmAction===appRow.ident+":settings" ? qsTranslate("Manager", "Confirm settings changes") : qsTranslate("Manager", "Save settings")
                                     enabled: managerSandboxOK && !managerBackend.busy && editName.text.trim().length>0 && (maxRate.checked || page.validNumber(customRate.text,15,240)) && page.validNumber(pageZoom.text,50,200) && page.validNumber(textZoom.text,50,200)
                                     onClicked: {
-                                        var options={allowExternalNavigation:externalNavigation.checked,frameRate:maxRate.checked ? -1 : Number(customRate.text),pageZoom:Number(pageZoom.text),textZoom:Number(textZoom.text),allowDownloads:downloads.checked,allowPictures:pictures.checked,allowDocuments:documents.checked,allowVideos:videos.checked,allowMusic:music.checked,allowAudio:audio.checked,allowMicrophone:mic.checked,allowCamera:camera.checked,allowMediaIndex:mediaIndex.checked,pickerCompatibility:pickerCompat.fileAccess && pickerCompat.checked,coverMode:["private","preview","minimal"][coverMode.currentIndex],hideToolbar:toolbarMode.currentIndex===2}
+                                        var options={allowExternalNavigation:externalNavigation.checked,frameRate:maxRate.checked ? -1 : Number(customRate.text),pageZoom:Number(pageZoom.text),textZoom:Number(textZoom.text),allowDownloads:downloads.checked,allowPictures:pictures.checked,allowDocuments:documents.checked,allowVideos:videos.checked,allowMusic:music.checked,allowAudio:audio.checked,allowMicrophone:mic.checked,allowCamera:camera.checked,allowMediaIndex:mediaIndex.checked,pickerCompatibility:pickerCompat.fileAccess && pickerCompat.checked,coverMode:["private","preview","minimal"][coverMode.currentIndex],hideToolbar:toolbarMode.currentIndex===2,colorScheme:["auto","light","dark"][colorScheme.currentIndex]}
                                         var increases=options.pickerCompatibility && appRow.item.pickerCompatibility!==true
                                         for(var k in options) { if(k.indexOf("allow")===0 && options[k]===true && appRow.item[k]!==true) increases=true }
                                         if (!increases || page.confirm(appRow.ident,"settings",qsTranslate("Manager", "New permissions may grant shared file or hardware access; file picker compatibility weakens a browser safeguard. Allowing other websites inside the app lets them run with its existing permissions. Review your selection and tap again to confirm."))) {

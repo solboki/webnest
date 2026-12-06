@@ -534,6 +534,10 @@ int main(int argc,char **argv) {
         view->rootContext()->setContextProperty(QStringLiteral("siteFileAccess"),!permittedDirs(site).isEmpty());
         view->rootContext()->setContextProperty(QStringLiteral("siteNotch"),site.value(QStringLiteral("notchCrop")).toBool(true));
         view->rootContext()->setContextProperty(QStringLiteral("siteImmersive"),site.value(QStringLiteral("immersive")).toBool(false));
+        // Page colour scheme (prefers-color-scheme): 0 light, 1 dark, 2 follow the ambience.
+        const QString scheme=site.value(QStringLiteral("colorScheme")).toString(QStringLiteral("auto"));
+        view->rootContext()->setContextProperty(QStringLiteral("siteColorScheme"),
+            scheme==QStringLiteral("light") ? 0 : scheme==QStringLiteral("dark") ? 1 : 2);
         view->rootContext()->setContextProperty(QStringLiteral("siteToolbarMode"),
             site.value(QStringLiteral("hideToolbar")).toBool(false) ? QStringLiteral("hidden")
             : site.value(QStringLiteral("immersive")).toBool(false) ? QStringLiteral("auto") : QStringLiteral("visible"));

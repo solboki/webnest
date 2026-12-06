@@ -358,6 +358,7 @@ WebViewPage {
                 WebEngineSettings.setPreference("privacy.trackingprotection.enabled", siteTracking, WebEngineSettings.BoolPref)
                 WebEngineSettings.popupEnabled = false
                 WebEngineSettings.doNotTrack = true
+                WebEngineSettings.colorScheme = siteColorScheme
                 WebEngineSettings.setPreference("geo.enabled", false, WebEngineSettings.BoolPref)
                 WebEngineSettings.setPreference("media.navigator.permission.disabled", false, WebEngineSettings.BoolPref)
                 WebEngineSettings.setPreference("media.navigator.enabled", siteCapture, WebEngineSettings.BoolPref)

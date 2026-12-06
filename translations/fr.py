@@ -57,6 +57,11 @@ FR = {
     'Opening web app...': "Ouverture de l'application web…",
     'Other website: %1': 'Autre site : %1',
     # Manager
+    'Website colours': 'Couleurs du site',
+    'Light or dark version of sites that offer both. Restart the app to apply.': "Version claire ou sombre des sites qui proposent les deux. Relancez l'application pour appliquer.",
+    'Automatic (follow the ambience)': "Automatique (selon l'ambiance)",
+    'Light': 'Clair',
+    'Dark': 'Sombre',
     'Always hidden': 'Toujours masquée',
     'Always hide toolbar (use the pull-down menu)': "Toujours masquer la barre (utiliser le menu déroulant)",
     'Always visible': 'Toujours visible',
