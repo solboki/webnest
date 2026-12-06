@@ -59,7 +59,7 @@ assert(qml.includes('webViewPage: page'));
 assert(qml.includes('property var pageStack: page.nativeStack'));
 assert(qml.includes('if (!siteAllowExternal)'));
 function routing(allow) {
-    const context = {siteAllowExternal:allow, siteUrl:'https://example.org/',
+    const context = {qsTr:s=>s, siteAllowExternal:allow, siteUrl:'https://example.org/',
         page:{settingsReady:true, initialDocument:'data:initial', lastLocalUrl:'https://example.org/previous', navigationBlocked:false},
         web:{url:'https://example.org/', stop(){this.stops=(this.stops||0)+1;}},
         browserActions:{canNavigateInside(target,start,allowExternal){
