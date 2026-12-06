@@ -13,6 +13,11 @@ ApplicationWindow {
             property string expanded: ""
             property string confirmAction: ""
             property bool adding: false
+            // App whose settings started the last operation: its result is
+            // shown next to its buttons, not only at the top of the page.
+            property string active: ""
+            property string lastAction: ""
+            onPendingChanged: if (pending.length>0) lastAction=pending
             function validNumber(value,lo,hi) { return /^[0-9]+$/.test(value) && Number(value)>=lo && Number(value)<=hi }
             function refresh() { entries = managerBackend.apps() }
             function reloadList() { refresh(); result = "App list refreshed. No system changes made." }
@@ -52,13 +57,13 @@ ApplicationWindow {
                         width: parent.width; visible: page.adding; spacing: Theme.paddingSmall
                         TextField { id: urlField; width: parent.width; label: "HTTPS address"; placeholderText: "https://theartsdesk.com/"; inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase; enabled: !managerBackend.busy }
                         TextField { id: nameField; width: parent.width; label: "App name (shown in launcher)"; placeholderText: "App name, e.g. The Arts Desk"; enabled: !managerBackend.busy }
-                        Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall; wrapMode: Text.WordWrap; text: "App name is optional. If blank, use the website hostname." }
+                        Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall; wrapMode: Text.WordWrap; text: "App name is optional. If blank, use the website hostname. Search parameters after ? or # are kept in the app's private data only." }
                         TextSwitch { id: scripts; text: "Allow website JavaScript"; description: "Enable for interactive sites; off by default."; checked: false; enabled: !managerBackend.busy }
                         TextSwitch { id: discover; text: "Find website icon"; description: "Fetch public HTTPS icon files; use letters if unavailable."; checked: true; enabled: !managerBackend.busy }
                         Button {
                             anchors.horizontalCenter: parent.horizontalCenter; text: managerBackend.busy ? "Working..." : "Add app"
                             enabled: managerSandboxOK && !managerBackend.busy && urlField.text.trim().length>0
-                            onClicked: { page.pending="add"; page.result="Checking owner authorisation and registering this app."; managerBackend.add(nameField.text,urlField.text,scripts.checked,discover.checked) }
+                            onClicked: { page.active=""; page.pending="add"; page.result="Checking owner authorisation and registering this app."; managerBackend.add(nameField.text,urlField.text,scripts.checked,discover.checked) }
                         }
                     }
                     BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: managerBackend.busy; visible: running; size: BusyIndicatorSize.Small }
@@ -77,7 +82,7 @@ ApplicationWindow {
                             width: parent.width; spacing: Theme.paddingSmall
                             BackgroundItem {
                                 width: parent.width; height: Math.max(Theme.itemSizeLarge,summary.height+2*Theme.paddingSmall)
-                                onClicked: { page.expanded=page.expanded===appRow.ident ? "" : appRow.ident; page.confirmAction="" }
+                                onClicked: { page.expanded=page.expanded===appRow.ident ? "" : appRow.ident; page.confirmAction=""; page.active=page.expanded }
                                 Row {
                                     id: summary; x: Theme.horizontalPageMargin; width: parent.width-2*x; anchors.verticalCenter: parent.verticalCenter; spacing: Theme.paddingMedium
                                     Image {
@@ -89,7 +94,7 @@ ApplicationWindow {
                                     Column {
                                         width: parent.width-appIcon.width-parent.spacing*2-arrow.width; spacing: Theme.paddingSmall
                                         Label { width: parent.width; text: appRow.item.name; textFormat: Text.PlainText; wrapMode: Text.WordWrap; font.pixelSize: Theme.fontSizeMedium }
-                                        Label { width: parent.width; text: appRow.item.url; textFormat: Text.PlainText; elide: Text.ElideRight; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall }
+                                        Label { width: parent.width; text: appRow.item.url + (appRow.item.startQuery ? " (+ private parameters)" : ""); textFormat: Text.PlainText; elide: Text.ElideRight; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall }
                                         Label { width: parent.width; text: "JavaScript "+(appRow.item.javascript?"on":"off")+" · "+(appRow.item.blockAllCookies?"No cookies":"Private cookies"); color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall }
                                     }
                                     Label { id: arrow; anchors.verticalCenter: parent.verticalCenter; text: page.expanded===appRow.ident ? "−" : "+"; color: Theme.secondaryColor }
@@ -98,6 +103,11 @@ ApplicationWindow {
                             Column {
                                 width: parent.width; visible: page.expanded===appRow.ident; spacing: Theme.paddingSmall
                                 TextField { id: editName; width: parent.width; label: "App name (shown in launcher)"; placeholderText: "App name"; text: appRow.item.name; enabled: !managerBackend.busy }
+                                SectionHeader { text: "Start address" }
+                                TextField { id: startUrl; width: parent.width; label: "Address opened at launch"; placeholderText: appRow.item.url; text: appRow.item.url; inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase; enabled: !managerBackend.busy }
+                                Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.WordWrap; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall; text: appRow.item.startQuery ? "A private start address is saved; it is not shown here. Enter a full address on the same website to replace it, or the address above to reset it." : "Any page of the same website, with search parameters if needed. Parameters are kept in the app's private data only." }
+                                Button { anchors.horizontalCenter: parent.horizontalCenter; text: "Save start address"; enabled: managerSandboxOK && !managerBackend.busy && startUrl.text.trim().length>0; onClicked: { page.active=appRow.ident; page.pending="start"; page.result="Saving start address."; managerBackend.setStartUrl(appRow.ident,startUrl.text) } }
+                                Label { visible: page.active===appRow.ident && page.result.length>0 && page.lastAction==="start"; x: Theme.horizontalPageMargin; width: parent.width-2*x; text: page.result; textFormat: Text.PlainText; wrapMode: Text.WordWrap; color: Theme.highlightColor; font.pixelSize: Theme.fontSizeSmall }
                                 SectionHeader { text: "Appearance" }
                                 TextSwitch { id: notch; text: "Avoid display notch"; description: "Keep web content below the cut-out."; checked: appRow.item.notchCrop !== false; enabled: !managerBackend.busy }
                                 TextSwitch { id: immersive; text: "Auto-hide navigation"; description: "Reveal with an opposite scroll or the floating menu."; checked: appRow.item.immersive === true; enabled: !managerBackend.busy }

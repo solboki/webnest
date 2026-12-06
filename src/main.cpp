@@ -77,6 +77,28 @@ bool safeHttps(const QString &s) {
         u.userInfo().isEmpty() && !u.hasQuery() && !u.hasFragment() &&
         (u.port() == -1 || u.port() == 443);
 }
+// A start address typed in the manager: HTTPS, standard port, no credentials.
+// Its query and fragment are kept out of system metadata (see webnestctl).
+bool startAddressOk(const QString &s) {
+    const QUrl u(s, QUrl::StrictMode);
+    if (s.size() > 2048) return false;
+    for (const QChar c : s) if (c.unicode() < 33 || c.unicode() > 126 || c == QLatin1Char('\\')) return false;
+    return u.isValid() && u.scheme() == QStringLiteral("https") && !u.host().isEmpty() &&
+        u.userInfo().isEmpty() && (u.port() == -1 || u.port() == 443);
+}
+// Full start address stored in this app's private data directory. Used only
+// if it stays on the registered origin; otherwise the registered URL applies.
+QString privateStartUrl(const QString &id, const QString &registered) {
+    const QString path = QDir(dataPath(id)).filePath(QStringLiteral("start-url"));
+    QFileInfo info(path);
+    if (info.isSymLink() || !info.isFile() || info.size() > 2050) return QString();
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) return QString();
+    const QString value = QString::fromLatin1(file.read(2050)).trimmed();
+    const QUrl u(value, QUrl::StrictMode), r(registered, QUrl::StrictMode);
+    if (!startAddressOk(value) || u.host().toLower() != r.host().toLower() || u.port() != r.port()) return QString();
+    return value;
+}
 bool jailSanity() {
     // Necessary checks, not sufficient proof of a correct sandbox.
     return getuid() != 0 && geteuid() != 0 &&
@@ -251,8 +273,8 @@ public:
     Q_INVOKABLE void add(const QString &name, const QString &url, bool javascript, bool autoIcon) {
         const QString u=url.trimmed();
         const QString n=name.trimmed().isEmpty()?QUrl(u).host():name.trimmed();
-        if (n.isEmpty() || n.size()>64 || !safeHttps(u) || u.size()>1024) {
-            emit finished(false,QStringLiteral("Enter a valid name and HTTPS address (no credentials, query or fragment).")); return;
+        if (n.isEmpty() || n.size()>64 || !startAddressOk(u)) {
+            emit finished(false,tr("Enter a valid name and HTTPS address (no credentials).")); return;
         }
         m_autoIcon=autoIcon;
         call(QStringLiteral("Add"),QVariantList()<<n<<u<<javascript);
@@ -264,6 +286,11 @@ public:
     Q_INVOKABLE void configure(const QString &id,const QString &name,bool js,bool blockAll,bool tracking,bool notch,bool immersive,const QString &options) {
         if(!validId(id)||name.trimmed().isEmpty()||name.trimmed().size()>64){emit finished(false,QStringLiteral("Invalid app name or identity."));return;}
         call(QStringLiteral("Configure"),QVariantList()<<id<<name.trimmed()<<js<<blockAll<<tracking<<notch<<immersive<<options);
+    }
+    Q_INVOKABLE void setStartUrl(const QString &id,const QString &url) {
+        const QString u=url.trimmed();
+        if(!validId(id)||!startAddressOk(u)){emit finished(false,tr("Enter a valid HTTPS address (no credentials)."));return;}
+        call(QStringLiteral("SetStartUrl"),QVariantList()<<id<<u);
     }
     Q_INVOKABLE void clearData(const QString &id) { if(validId(id)) call(QStringLiteral("ClearData"),QVariantList()<<id); }
     Q_INVOKABLE void erase(const QString &id) { if(validId(id)) call(QStringLiteral("Erase"),QVariantList()<<id); }
@@ -455,6 +482,7 @@ int main(int argc,char **argv) {
         const bool capture=camera || microphone;
         const bool pickerCompatibility=site.value(QStringLiteral("pickerCompatibility")).toBool(false) && !permittedDirs(site).isEmpty();
         const bool siteOk=site.value(QStringLiteral("id")).toString()==id && !name.isEmpty() && safeHttps(url);
+        const QString startUrl=siteOk ? privateStartUrl(id,url) : QString();
         QStringList peers, dirs;
         const bool peersOk=readManifest(id,&peers,&dirs);
         bool passed=false;
@@ -478,7 +506,7 @@ int main(int argc,char **argv) {
         view->rootContext()->setContextProperty(QStringLiteral("siteCoverMode"),coverMode);
         view->rootContext()->setContextProperty(QStringLiteral("siteCoverIcon"),QUrl::fromLocalFile(QStringLiteral("/usr/share/")+exe+QStringLiteral("/cover-icon.png")));
         view->rootContext()->setContextProperty(QStringLiteral("siteHost"),QUrl(url).host());
-        view->rootContext()->setContextProperty(QStringLiteral("siteUrl"),url);
+        view->rootContext()->setContextProperty(QStringLiteral("siteUrl"),startUrl.isEmpty()?url:startUrl);
         view->rootContext()->setContextProperty(QStringLiteral("siteScripts"),scripts);
         view->rootContext()->setContextProperty(QStringLiteral("siteBlockAll"),blockAll);
         view->rootContext()->setContextProperty(QStringLiteral("siteTracking"),tracking);
