@@ -362,6 +362,7 @@ class Registry:
                     (base / 'qml' / (exe + '.qml'), (self.payload / 'Runtime.qml').read_bytes(), 0o644),
                     (base / 'qml/Browser.qml', (self.payload / 'Browser.qml').read_bytes(), 0o644),
                     (base / 'qml/ExternalLinks.js', (self.payload / 'ExternalLinks.js').read_bytes(), 0o644),
+                    (base / 'qml/InputContext.js', (self.payload / 'InputContext.js').read_bytes(), 0o644),
                     (base / 'site.json', encode(item), 0o644), (record, encode(item), 0o644)]
         png = icon_png(name, url)
         contents.append((icon, png, 0o644))
@@ -398,7 +399,8 @@ class Registry:
                     (profile, self.payload / 'runtime.profile', 0o644),
                     (base / 'qml' / (exe + '.qml'), self.payload / 'Runtime.qml', 0o644),
                     (base / 'qml/Browser.qml', self.payload / 'Browser.qml', 0o644),
-                    (base / 'qml/ExternalLinks.js', self.payload / 'ExternalLinks.js', 0o644)):
+                    (base / 'qml/ExternalLinks.js', self.payload / 'ExternalLinks.js', 0o644),
+                    (base / 'qml/InputContext.js', self.payload / 'InputContext.js', 0o644)):
                 data = self.runtime_profile(item) if target == profile else source.read_bytes()
                 if target.is_symlink() or (target.exists() and not target.is_file()):
                     raise ValueError('Invalid generated runtime file')
@@ -507,10 +509,10 @@ class Registry:
         require_trusted_dir(base / 'qml', self.root)
         if set(x.name for x in base.iterdir()) - {'qml','site.json','cover-icon.png',STOP_FILE}:
             raise ValueError('Unexpected file in generated app directory; nothing removed')
-        if set(x.name for x in (base/'qml').iterdir()) - {exe+'.qml','Browser.qml','ExternalLinks.js','PickerObserver.js'}:
+        if set(x.name for x in (base/'qml').iterdir()) - {exe+'.qml','Browser.qml','ExternalLinks.js','InputContext.js','PickerObserver.js'}:
             raise ValueError('Unexpected QML file; nothing removed')
         for path in (desktop, profile, binary, base/'cover-icon.png', base/'site.json',
-                     base/'qml'/(exe+'.qml'), base/'qml/Browser.qml', base/'qml/ExternalLinks.js', base/'qml/PickerObserver.js',
+                     base/'qml'/(exe+'.qml'), base/'qml/Browser.qml', base/'qml/ExternalLinks.js', base/'qml/InputContext.js', base/'qml/PickerObserver.js',
                      self.reg/icon_filename(item), record):
             if os.path.lexists(path):
                 s = path.lstat()
@@ -527,7 +529,7 @@ class Registry:
         exe, base, binary, profile, desktop, record = self.paths(ident)
         # No recursive root deletion. Leave the close marker until the runtime
         # binary and metadata are gone; any racing new runtime must fail closed.
-        for p in (desktop, profile, binary, base/'cover-icon.png', base/'site.json', base/'qml'/(exe+'.qml'), base/'qml/Browser.qml', base/'qml/ExternalLinks.js', base/'qml/PickerObserver.js', base/STOP_FILE):
+        for p in (desktop, profile, binary, base/'cover-icon.png', base/'site.json', base/'qml'/(exe+'.qml'), base/'qml/Browser.qml', base/'qml/ExternalLinks.js', base/'qml/InputContext.js', base/'qml/PickerObserver.js', base/STOP_FILE):
             p.unlink(missing_ok=True)
         (base/'qml').rmdir()
         base.rmdir()

@@ -26,6 +26,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tests
           node tests/test_external_links.js
+          node tests/test_input_context.js
 
       # Builds outside a tag carry the run number, so that a test package
       # is never mistaken for a release.

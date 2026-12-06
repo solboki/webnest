@@ -16,6 +16,7 @@ This guide describes the 0.3.0 RC1 source, not a proposed redesign. The revised 
 | [`qml/Runtime.qml`](../qml/Runtime.qml) | Per-app `ApplicationWindow`, native covers, page stack and fail-closed initial page. |
 | [`qml/Browser.qml`](../qml/Browser.qml) | Single Gecko `WebView`, viewport, toolbar, link confirmation, native picker/stack integration, sharing, zoom and preferences. |
 | [`qml/ExternalLinks.js`](../qml/ExternalLinks.js) | Top-level frame hook for external link candidates in restricted navigation mode. |
+| [`qml/InputContext.js`](../qml/InputContext.js) | Frame hook that reports the text around the caret of the focused field to the keyboard, for word prediction. |
 | [`tools/webnestctl`](../tools/webnestctl) | Registry operations, input schema, generated files, ownership and locking, private-profile workers, lifecycle CLI. Main entry: `main()`; core: `Registry`. |
 | [`registrar/registrar.py`](../registrar/registrar.py) | On-demand root D-Bus service; `Registrar.authorize`, `perform`, typed management methods. |
 | [`registrar/`](../registrar/) | D-Bus activation, system bus ACL and PolicyKit action. Security-sensitive configuration. |
