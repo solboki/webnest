@@ -22,16 +22,6 @@ assert.equal(messages[0].id, 7);
 assert.equal(messages[0].topic, 'InputMethodHandler:SetInputContext');
 assert.deepEqual(messages[0].data, {surroundingText: 'bonjour le monde', cursorPosition: 8, anchorPosition: 8});
 
-// The word being composed (preedit) is never reported as typed text.
-fire('compositionstart');
-doc.activeElement.value = 'bonjour salle monde';
-fire('input');
-assert.equal(messages.length, 1);
-doc.activeElement.value = 'bonjour salut le monde'; doc.activeElement.selectionStart = doc.activeElement.selectionEnd = 13;
-fire('compositionend');
-assert.equal(messages.length, 2);
-assert.deepEqual(messages[1].data, {surroundingText: 'bonjour salut le monde', cursorPosition: 13, anchorPosition: 13});
-
 // A long text is cut around the caret, with positions moved accordingly.
 const long = 'a'.repeat(5000) + 'b'.repeat(1000);
 doc.activeElement = {localName: 'input', type: 'text', value: long, selectionStart: 5000, selectionEnd: 5000};

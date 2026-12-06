@@ -10,11 +10,6 @@
     var TEXT_TYPES = /^(text|search|url|email|tel|)$/;
     var reported = false;
     var pending = false;
-    // While the keyboard composes a word (preedit), the engine already puts
-    // it in the field. Reporting it would show the keyboard its own unfinished
-    // word as typed text: the keyboard would take it back, lose letters and
-    // stop predicting. Report again once the word is committed.
-    var composing = false;
 
     function post(name, data) {
         var id = Services.embedlite.getIDByWindow(content);
@@ -56,7 +51,6 @@
     }
     function update() {
         pending = false;
-        if (composing) return;
         try {
             var el = focusedField();
             var ctx = el && context(el);
@@ -79,9 +73,7 @@
         pending = true;
         content.setTimeout(update, 0);
     }
-    addEventListener("compositionstart", function () { composing = true; }, true);
-    addEventListener("compositionend", function () { composing = false; schedule(); }, true);
-    addEventListener("focus", function () { composing = false; schedule(); }, true);
+    addEventListener("focus", schedule, true);
     addEventListener("blur", schedule, true);
     addEventListener("input", schedule, true);
     addEventListener("selectionchange", schedule, true);
