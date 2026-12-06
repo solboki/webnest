@@ -13,11 +13,18 @@ WebViewPage {
     property real safeBottom: orientation === Orientation.PortraitInverted ? cutoutHeight : 0
     readonly property string foreignHost: siteAllowExternal && !browserActions.sameSite(String(web.url),siteUrl) ? browserActions.httpsHostLabel(String(web.url)) : ""
     function allowedInside(target) { return browserActions.canNavigateInside(String(target),siteUrl,siteAllowExternal) }
-    property bool autoHide: siteImmersive
+    // "visible": always shown; "auto": hidden while scrolling; "hidden": never
+    // shown, navigation through the pull-down menu only.
+    property string toolbarMode: siteToolbarMode
+    readonly property bool autoHide: toolbarMode === "auto"
     // Reserve actual viewport space whenever navigation is visible. Let the
     // native WebView handle the keyboard inset; do not subtract it twice.
     property bool keyboardOpen: Qt.inputMethod.visible
-    property bool showToolbar: !keyboardOpen && (!autoHide || web.chrome || menuOpen)
+    property bool showToolbar: !keyboardOpen && toolbarMode !== "hidden" && (toolbarMode === "visible" || web.chrome || menuOpen)
+    // Only a permanently visible toolbar takes viewport space. Resizing the
+    // Gecko viewport each time an auto-hiding toolbar appears or disappears
+    // reflows the page and makes scrolling jerky, so that toolbar overlays.
+    readonly property bool reserveToolbar: showToolbar && toolbarMode === "visible"
     onKeyboardOpenChanged: if (keyboardOpen) menuOpen = false
     property string notice: ""
     property bool failed: false
@@ -59,7 +66,7 @@ WebViewPage {
     property bool navigationBlocked: false
     property bool restoreAfterExternal: false
     property string blockedNotice: ""
-    readonly property string initialDocument: "data:text/html;charset=utf-8," + encodeURIComponent("<!doctype html><meta charset='utf-8'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'\"><p>" + qsTr("Opening web app...") + "</p>")
+    readonly property string initialDocument: "data:text/html;charset=utf-8," + encodeURIComponent("<!doctype html><meta charset='utf-8'><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'\"><p>" + qsTranslate("Browser", "Opening web app...") + "</p>")
     function applyPageZoom(percent) {
         pageZoomPercent = Math.max(50,Math.min(200,percent))
         if (basePixelRatio>0) WebEngineSettings.pixelRatio = basePixelRatio*pageZoomPercent/100
@@ -77,8 +84,8 @@ WebViewPage {
         if (!page.settingsReady || !target || (!manual && page.allowedInside(target))) return
         if(page.navigationBlocked) { if(restore) {page.restoreAfterExternal=true; web.stop()} return }
         page.navigationBlocked=true; page.restoreAfterExternal=restore; page.menuOpen=false; page.pendingShare=""
-        if(browserActions.canOpenBrowser(target)) { page.pendingExternal=target; page.blockedNotice=manual ? qsTr("Open this page in the system browser?") : qsTr("This link leaves the app's website.") }
-        else { page.pendingExternal=""; page.blockedNotice=qsTr("Navigation outside the app's HTTPS website was stopped.") }
+        if(browserActions.canOpenBrowser(target)) { page.pendingExternal=target; page.blockedNotice=manual ? qsTranslate("Browser", "Open this page in the system browser?") : qsTranslate("Browser", "This link leaves the app's website.") }
+        else { page.pendingExternal=""; page.blockedNotice=qsTranslate("Browser", "Navigation outside the app's HTTPS website was stopped.") }
         if(restore) web.stop()
     }
     function checkNavigation() {
@@ -101,11 +108,11 @@ WebViewPage {
         var accepted=false
         try { accepted=Qt.openUrlExternally(target) } catch(e) { accepted=false }
         if (accepted) page.returnToSite()
-        else page.blockedNotice=qsTr("System browser could not be opened. You can cancel or copy the link.")
+        else page.blockedNotice=qsTranslate("Browser", "System browser could not be opened. You can cancel or copy the link.")
     }
     function shareCurrent() {
         var target=browserActions.shareUrl(String(web.url))
-        if(!target) { page.notice=qsTr("No HTTPS page to share"); noticeTimer.restart(); return }
+        if(!target) { page.notice=qsTranslate("Browser", "No HTTPS page to share"); noticeTimer.restart(); return }
         page.menuOpen=false; page.pendingShare=target
     }
     function dispatchShare() {
@@ -114,25 +121,24 @@ WebViewPage {
             // Lazy-load the optional native share module so a missing module
             // does not prevent ordinary browsing. No page text becomes code.
             if(!page.shareAction) page.shareAction=Qt.createQmlObject('import QtQuick 2.0; import Sailfish.Share 1.0; ShareAction {}',page,"WebNestShareAction")
-            page.shareAction.title=qsTr("Share page link")
+            page.shareAction.title=qsTranslate("Browser", "Share page link")
             page.shareAction.mimeType="text/x-url"
-            page.shareAction.resources=[{"type":"text/x-url","name":qsTr("Page link"),"data":target,"status":target,"linkTitle":siteTitle}]
+            page.shareAction.resources=[{"type":"text/x-url","name":qsTranslate("Browser", "Page link"),"data":target,"status":target,"linkTitle":siteTitle}]
             page.shareAction.trigger()
-        } catch(e) { page.notice=qsTr("Native sharing unavailable on this device"); noticeTimer.restart() }
+        } catch(e) { page.notice=qsTranslate("Browser", "Native sharing unavailable on this device"); noticeTimer.restart() }
     }
     Timer { id: textZoomTimer; interval: 150; onTriggered: if(web.loaded) page.applyTextZoom(page.textZoomPercent) }
     Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; height: page.safeTop; z: 5; color: "black" }
     Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom; height: page.safeBottom; z: 5; color: "black" }
     Timer { id: noticeTimer; interval: 2000; onTriggered: page.notice = "" }
     Timer { id: failureTimer; interval: 1800; onTriggered: page.failed = page.settingsReady && !web.loading && !web.loaded }
-    function toggleReading() {
-        page.autoHide = !page.autoHide
+    function setToolbarMode(mode) {
+        page.toolbarMode = mode
         web.chrome = true
         page.menuOpen = false
     }
 
-    // Keep one WebView. Resize once per toolbar visibility change, without
-    // animation, nested Flickable, repaint loop or injected page script.
+    // Keep one WebView, without animation, repaint loop or injected page script.
     Item {
         id: toolbar
         z: 3
@@ -146,35 +152,35 @@ WebViewPage {
             IconButton {
                 width: parent.width/5; height: parent.height
                 icon.source: "image://theme/icon-m-left"
-                Accessible.name: qsTr("Back")
+                Accessible.name: qsTranslate("Browser", "Back")
                 enabled: page.settingsReady && web.canGoBack && !web.loading
                 onClicked: web.goBack()
             }
             IconButton {
                 width: parent.width/5; height: parent.height
                 icon.source: "image://theme/icon-m-right"
-                Accessible.name: qsTr("Forward")
+                Accessible.name: qsTranslate("Browser", "Forward")
                 enabled: page.settingsReady && web.canGoForward && !web.loading
                 onClicked: web.goForward()
             }
             IconButton {
                 width: parent.width/5; height: parent.height
                 icon.source: "image://theme/icon-m-home"
-                Accessible.name: qsTr("Home")
+                Accessible.name: qsTranslate("Browser", "Home")
                 enabled: page.settingsReady
                 onClicked: web.url = siteUrl
             }
             IconButton {
                 width: parent.width/5; height: parent.height
                 icon.source: web.loading ? "image://theme/icon-m-stop" : "image://theme/icon-m-refresh"
-                Accessible.name: web.loading ? qsTr("Stop loading") : qsTr("Reload")
+                Accessible.name: web.loading ? qsTranslate("Browser", "Stop loading") : qsTranslate("Browser", "Reload")
                 enabled: page.settingsReady
                 onClicked: { if (web.loading) web.stop(); else web.reload() }
             }
             IconButton {
                 width: parent.width/5; height: parent.height
                 icon.source: "image://theme/icon-m-menu"
-                Accessible.name: qsTr("Menu")
+                Accessible.name: qsTranslate("Browser", "Menu")
                 onClicked: page.menuOpen = !page.menuOpen
             }
         }
@@ -182,18 +188,18 @@ WebViewPage {
     // Optional automatic hiding uses Gecko's own chrome gesture. The small
     // restore button is the only intentional overlay in immersive mode.
     IconButton {
-        z: 4; visible: !page.showToolbar && !page.keyboardOpen; width: Theme.itemSizeSmall; height: width
+        z: 4; visible: page.toolbarMode === "auto" && !page.showToolbar && !page.keyboardOpen; width: Theme.itemSizeSmall; height: width
         anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.bottomMargin: page.safeBottom
-        icon.source: "image://theme/icon-m-menu"; Accessible.name: qsTr("Show navigation")
+        icon.source: "image://theme/icon-m-menu"; Accessible.name: qsTranslate("Browser", "Show navigation")
         Rectangle { z: -1; anchors.fill: parent; radius: width/2; color: "#b024292e" }
         onClicked: { web.chrome = true; page.menuOpen = true }
     }
     Rectangle {
         z: 4; visible: page.failed; anchors.centerIn: viewHost; width: Math.min(web.width-2*Theme.paddingLarge,Theme.itemSizeLarge*4); height: failureCol.height+2*Theme.paddingMedium; radius: Theme.paddingSmall; color: "#24292e"
         Column { id: failureCol; x: Theme.paddingMedium; y: Theme.paddingMedium; width: parent.width-2*x; spacing: Theme.paddingSmall
-            Label { width: parent.width; color: "white"; wrapMode: Text.WordWrap; text: qsTr("Page did not finish loading. Check your connection and retry.") }
-            Button { width: parent.width; text: qsTr("Retry"); onClicked: { page.failed=false; web.reload() } }
-            Button { width: parent.width; text: qsTr("Dismiss"); onClicked: page.failed=false }
+            Label { width: parent.width; color: "white"; wrapMode: Text.WordWrap; text: qsTranslate("Browser", "Page did not finish loading. Check your connection and retry.") }
+            Button { width: parent.width; text: qsTranslate("Browser", "Retry"); onClicked: { page.failed=false; web.reload() } }
+            Button { width: parent.width; text: qsTranslate("Browser", "Dismiss"); onClicked: page.failed=false }
         }
     }
     Rectangle {
@@ -215,12 +221,12 @@ WebViewPage {
             anchors.fill: parent; contentHeight: confirmCol.y + confirmCol.height + Theme.paddingLarge + page.safeBottom; clip: true
             Column {
                 id: confirmCol; x: Theme.horizontalPageMargin; y: Math.max(Theme.paddingLarge,page.safeTop+Theme.paddingMedium); width: parent.width-2*x; spacing: Theme.paddingMedium
-                Label { width: parent.width; color: "white"; wrapMode: Text.WordWrap; text: page.navigationBlocked ? page.blockedNotice : qsTr("Share this page link?"); font.pixelSize: Theme.fontSizeLarge }
+                Label { width: parent.width; color: "white"; wrapMode: Text.WordWrap; text: page.navigationBlocked ? page.blockedNotice : qsTranslate("Browser", "Share this page link?"); font.pixelSize: Theme.fontSizeLarge }
                 Label { width: parent.width; color: "#d9e1e6"; wrapMode: Text.WrapAnywhere; textFormat: Text.PlainText; text: page.navigationBlocked ? page.pendingExternal : page.pendingShare; font.pixelSize: Theme.fontSizeSmall }
-                Label { width: parent.width; color: "#bcc6cd"; wrapMode: Text.WordWrap; text: page.navigationBlocked ? qsTr("The destination will open in your system browser, with its own cookies and permissions.") : qsTr("The full URL may include private query parameters. Only share it with an intended recipient.") }
-                Button { anchors.horizontalCenter: parent.horizontalCenter; visible: !page.navigationBlocked || page.pendingExternal.length>0; text: page.navigationBlocked ? qsTr("Open in browser") : qsTr("Share"); onClicked: { if(page.navigationBlocked) page.dispatchExternal(); else page.dispatchShare() } }
-                Button { anchors.horizontalCenter: parent.horizontalCenter; visible: page.navigationBlocked && page.pendingExternal.indexOf("https://") === 0; text: qsTr("Copy HTTPS link (no query)"); onClicked: { if (browserActions.copyUrl(page.pendingExternal)) page.blockedNotice=qsTr("Link copied without query or fragment. Open it manually in your browser.") } }
-                Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTr("Cancel"); onClicked: { if(page.navigationBlocked) page.returnToSite(); else page.pendingShare="" } }
+                Label { width: parent.width; color: "#bcc6cd"; wrapMode: Text.WordWrap; text: page.navigationBlocked ? qsTranslate("Browser", "The destination will open in your system browser, with its own cookies and permissions.") : qsTranslate("Browser", "The full URL may include private query parameters. Only share it with an intended recipient.") }
+                Button { anchors.horizontalCenter: parent.horizontalCenter; visible: !page.navigationBlocked || page.pendingExternal.length>0; text: page.navigationBlocked ? qsTranslate("Browser", "Open in browser") : qsTranslate("Browser", "Share"); onClicked: { if(page.navigationBlocked) page.dispatchExternal(); else page.dispatchShare() } }
+                Button { anchors.horizontalCenter: parent.horizontalCenter; visible: page.navigationBlocked && page.pendingExternal.indexOf("https://") === 0; text: qsTranslate("Browser", "Copy HTTPS link (no query)"); onClicked: { if (browserActions.copyUrl(page.pendingExternal)) page.blockedNotice=qsTranslate("Browser", "Link copied without query or fragment. Open it manually in your browser.") } }
+                Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTranslate("Browser", "Cancel"); onClicked: { if(page.navigationBlocked) page.returnToSite(); else page.pendingShare="" } }
             }
         }
     }
@@ -228,7 +234,8 @@ WebViewPage {
         id: menuLayer
         z: 4; visible: page.menuOpen
         anchors.left: parent.left; anchors.right: parent.right
-        anchors.top: parent.top; anchors.topMargin: page.safeTop; anchors.bottom: toolbar.top
+        anchors.top: parent.top; anchors.topMargin: page.safeTop
+        anchors.bottom: page.showToolbar ? toolbar.top : parent.bottom; anchors.bottomMargin: page.showToolbar ? 0 : page.safeBottom
         Rectangle { anchors.fill: parent; color: "#66000000" }
         MouseArea { anchors.fill: parent; onClicked: page.menuOpen = false }
         Rectangle {
@@ -246,27 +253,28 @@ WebViewPage {
                     spacing: Theme.paddingSmall
                     Label { width: parent.width; color: "white"; text: siteTitle; textFormat: Text.PlainText; elide: Text.ElideRight; font.pixelSize: Theme.fontSizeMedium }
                     Label { width: parent.width; color: "#bcc6cd"; text: String(web.url).split(/[?#]/)[0]; textFormat: Text.PlainText; elide: Text.ElideRight; font.pixelSize: Theme.fontSizeExtraSmall }
-                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: page.autoHide ? qsTr("Keep toolbar visible") : qsTr("Auto-hide toolbar"); onClicked: page.toggleReading() }
-                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: qsTr("Copy page link"); onClicked: { page.menuOpen=false; page.notice=browserActions.copyUrl(String(web.url)) ? qsTr("Link copied (without query or fragment)") : qsTr("No HTTPS link to copy"); noticeTimer.restart() } }
-                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: web.desktopMode ? qsTr("Request mobile site") : qsTr("Request desktop site"); onClicked: { page.menuOpen=false; web.desktopMode=!web.desktopMode; web.reload() } }
-                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: qsTr("Open current page in browser"); enabled: browserActions.canOpenBrowser(String(web.url)); onClicked: page.confirmExternal(String(web.url),false,true) }
-                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: qsTr("Share page link"); onClicked: page.shareCurrent() }
-                    Label { width: parent.width; color: "#bcc6cd"; wrapMode: Text.WordWrap; font.pixelSize: Theme.fontSizeExtraSmall; text: qsTr("Rendering rate: %1 · Set in WebNest").arg(siteFrameRate<0 ? qsTr("Max (display default)") : qsTr("%1 FPS").arg(siteFrameRate)) }
-                    Label { width: parent.width; color: "#bcc6cd"; text: (page.basePixelRatio<=0 ? qsTr("Page scale: %1% (unavailable)") : qsTr("Page scale: %1%")).arg(page.pageZoomPercent) }
+                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: page.toolbarMode === "visible" ? qsTranslate("Browser", "Auto-hide toolbar") : qsTranslate("Browser", "Keep toolbar visible"); onClicked: page.setToolbarMode(page.toolbarMode === "visible" ? "auto" : "visible") }
+                    Button { visible: page.toolbarMode !== "hidden"; width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: qsTranslate("Browser", "Always hide toolbar (use the pull-down menu)"); onClicked: page.setToolbarMode("hidden") }
+                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: qsTranslate("Browser", "Copy page link"); onClicked: { page.menuOpen=false; page.notice=browserActions.copyUrl(String(web.url)) ? qsTranslate("Browser", "Link copied (without query or fragment)") : qsTranslate("Browser", "No HTTPS link to copy"); noticeTimer.restart() } }
+                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: web.desktopMode ? qsTranslate("Browser", "Request mobile site") : qsTranslate("Browser", "Request desktop site"); onClicked: { page.menuOpen=false; web.desktopMode=!web.desktopMode; web.reload() } }
+                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: qsTranslate("Browser", "Open current page in browser"); enabled: browserActions.canOpenBrowser(String(web.url)); onClicked: page.confirmExternal(String(web.url),false,true) }
+                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: qsTranslate("Browser", "Share page link"); onClicked: page.shareCurrent() }
+                    Label { width: parent.width; color: "#bcc6cd"; wrapMode: Text.WordWrap; font.pixelSize: Theme.fontSizeExtraSmall; text: qsTranslate("Browser", "Rendering rate: %1 · Set in WebNest").arg(siteFrameRate<0 ? qsTranslate("Browser", "Max (display default)") : qsTranslate("Browser", "%1 FPS").arg(siteFrameRate)) }
+                    Label { width: parent.width; color: "#bcc6cd"; text: (page.basePixelRatio<=0 ? qsTranslate("Browser", "Page scale: %1% (unavailable)") : qsTranslate("Browser", "Page scale: %1%")).arg(page.pageZoomPercent) }
                     Row { width: parent.width; spacing: Theme.paddingSmall
                         Button { width: (parent.width-2*parent.spacing)/3; text: "−"; enabled: page.basePixelRatio>0; onClicked: page.applyPageZoom(page.pageZoomPercent-10) }
                         Button { width: (parent.width-2*parent.spacing)/3; text: "100%"; enabled: page.basePixelRatio>0; onClicked: page.applyPageZoom(100) }
                         Button { width: (parent.width-2*parent.spacing)/3; text: "+"; enabled: page.basePixelRatio>0; onClicked: page.applyPageZoom(page.pageZoomPercent+10) }
                     }
-                    Label { width: parent.width; color: "#bcc6cd"; text: qsTr("Text size: %1%").arg(page.textZoomPercent) }
+                    Label { width: parent.width; color: "#bcc6cd"; text: qsTranslate("Browser", "Text size: %1%").arg(page.textZoomPercent) }
                     Row { width: parent.width; spacing: Theme.paddingSmall
                         Button { width: (parent.width-2*parent.spacing)/3; text: "−"; onClicked: page.applyTextZoom(page.textZoomPercent-10) }
                         Button { width: (parent.width-2*parent.spacing)/3; text: "100%"; onClicked: page.applyTextZoom(100) }
                         Button { width: (parent.width-2*parent.spacing)/3; text: "+"; onClicked: page.applyTextZoom(page.textZoomPercent+10) }
                     }
-                    Label { width: parent.width; color: "#bcc6cd"; font.pixelSize: Theme.fontSizeExtraSmall; wrapMode: Text.WordWrap; text: qsTr("Zoom changes here are for this session. Save defaults in WebNest.") }
-                    Label { width: parent.width; color: "#bcc6cd"; font.pixelSize: Theme.fontSizeExtraSmall; wrapMode: Text.WordWrap; text: siteDownloads ? qsTr("Downloads enabled. Use the website's download action or long-press a link/image.") : qsTr("Downloads disabled. Enable in WebNest's app settings.") }
-                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: qsTr("Close menu"); onClicked: page.menuOpen = false }
+                    Label { width: parent.width; color: "#bcc6cd"; font.pixelSize: Theme.fontSizeExtraSmall; wrapMode: Text.WordWrap; text: qsTranslate("Browser", "Zoom changes here are for this session. Save defaults in WebNest.") }
+                    Label { width: parent.width; color: "#bcc6cd"; font.pixelSize: Theme.fontSizeExtraSmall; wrapMode: Text.WordWrap; text: siteDownloads ? qsTranslate("Browser", "Downloads enabled. Use the website's download action or long-press a link/image.") : qsTranslate("Browser", "Downloads disabled. Enable in WebNest's app settings.") }
+                    Button { width: parent.width; color: "white"; backgroundColor: "#434a50"; highlightColor: "white"; highlightBackgroundColor: "#626a72"; text: qsTranslate("Browser", "Close menu"); onClicked: page.menuOpen = false }
                 }
             }
         }
@@ -285,20 +293,36 @@ WebViewPage {
             x: Theme.paddingMedium; width: parent.width-2*x
             color: "white"; textFormat: Text.PlainText
             font.pixelSize: Theme.fontSizeExtraSmall; wrapMode: Text.WrapAnywhere
-            text: qsTr("Other website: %1").arg(page.foreignHost)
+            text: qsTranslate("Browser", "Other website: %1").arg(page.foreignHost)
         }
     }
-    Item {
+    // Same structure as Sailfish's WebViewFlickable: a non-scrolling
+    // SilicaFlickable around the WebView, so that pulling down at the top of
+    // the page opens the native Sailfish pull-down menu.
+    SilicaFlickable {
         id: viewHost
         property var pageStack: page.nativeStack
         anchors.top: parent.top; anchors.topMargin: page.safeTop + (domainStrip.visible ? domainStrip.height : 0)
-        anchors.bottom: parent.bottom; anchors.bottomMargin: page.safeBottom + (page.showToolbar ? toolbar.height : 0)
+        anchors.bottom: parent.bottom; anchors.bottomMargin: page.safeBottom + (page.reserveToolbar ? toolbar.height : 0)
         anchors.left: parent.left; anchors.right: parent.right
+        contentWidth: width; contentHeight: height
+        quickScrollEnabled: false
+        pressDelay: 0
+        interactive: !web.textSelectionActive
+        PullDownMenu {
+            enabled: page.settingsReady && !page.navigationBlocked
+            MenuItem { text: qsTranslate("Browser", "More options"); onClicked: page.menuOpen = true }
+            MenuItem { text: qsTranslate("Browser", "Open current page in browser"); visible: browserActions.canOpenBrowser(String(web.url)); onClicked: page.confirmExternal(String(web.url),false,true) }
+            MenuItem { text: qsTranslate("Browser", "Home"); onClicked: web.url = siteUrl }
+            MenuItem { text: web.loading ? qsTranslate("Browser", "Stop loading") : qsTranslate("Browser", "Reload"); onClicked: { if (web.loading) web.stop(); else web.reload() } }
+            MenuItem { text: qsTranslate("Browser", "Forward"); visible: web.canGoForward; onClicked: web.goForward() }
+            MenuItem { text: qsTranslate("Browser", "Back"); enabled: web.canGoBack; onClicked: web.goBack() }
+        }
         WebView {
             id: web
             webViewPage: page
             focus: true
-            anchors.fill: parent
+            width: viewHost.width; height: viewHost.height
             viewportWidth: width
             viewportHeight: height
             chromeGestureEnabled: page.autoHide

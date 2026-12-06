@@ -111,7 +111,19 @@ ApplicationWindow {
                                 Label { visible: page.active===appRow.ident && page.result.length>0 && page.lastAction==="start"; x: Theme.horizontalPageMargin; width: parent.width-2*x; text: page.result; textFormat: Text.PlainText; wrapMode: Text.WordWrap; color: Theme.highlightColor; font.pixelSize: Theme.fontSizeSmall }
                                 SectionHeader { text: qsTranslate("Manager", "Appearance") }
                                 TextSwitch { id: notch; text: qsTranslate("Manager", "Avoid display notch"); description: qsTranslate("Manager", "Keep web content below the cut-out."); checked: appRow.item.notchCrop !== false; enabled: !managerBackend.busy }
-                                TextSwitch { id: immersive; text: qsTranslate("Manager", "Auto-hide navigation"); description: qsTranslate("Manager", "Reveal with an opposite scroll or the floating menu."); checked: appRow.item.immersive === true; enabled: !managerBackend.busy }
+                                ComboBox {
+                                    id: toolbarMode; width: parent.width; label: qsTranslate("Manager", "Navigation toolbar"); enabled: !managerBackend.busy
+                                    currentIndex: appRow.item.hideToolbar === true ? 2 : appRow.item.immersive === true ? 1 : 0
+                                    description: [qsTranslate("Manager", "Always visible. The pull-down menu at the top of the page is also available."),
+                                                  qsTranslate("Manager", "Hidden while scrolling; reveal it with an opposite scroll or the floating button."),
+                                                  qsTranslate("Manager", "Never shown. Pull down at the top of the page for navigation and options.")][currentIndex]
+                                    menu: ContextMenu {
+                                        MenuItem { text: qsTranslate("Manager", "Always visible") }
+                                        MenuItem { text: qsTranslate("Manager", "Auto-hide") }
+                                        MenuItem { text: qsTranslate("Manager", "Always hidden") }
+                                    }
+                                }
+                                QtObject { id: immersive; readonly property bool checked: toolbarMode.currentIndex === 1 }
                                 Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTranslate("Manager", "Fetch website icon"); enabled: managerSandboxOK && !managerBackend.busy; onClicked: { page.pending="icon"; page.result=qsTranslate("Manager", "Discovering website icons..."); managerBackend.fetchIcon(appRow.ident) } }
                                 Button { anchors.horizontalCenter: parent.horizontalCenter; text: qsTranslate("Manager", "Use letter icon"); enabled: managerSandboxOK && !managerBackend.busy; onClicked: { page.pending="icon"; managerBackend.letterIcon(appRow.ident) } }
                                 ComboBox {
@@ -159,7 +171,7 @@ ApplicationWindow {
                                     anchors.horizontalCenter: parent.horizontalCenter; text: page.confirmAction===appRow.ident+":settings" ? qsTranslate("Manager", "Confirm settings changes") : qsTranslate("Manager", "Save settings")
                                     enabled: managerSandboxOK && !managerBackend.busy && editName.text.trim().length>0 && (maxRate.checked || page.validNumber(customRate.text,15,240)) && page.validNumber(pageZoom.text,50,200) && page.validNumber(textZoom.text,50,200)
                                     onClicked: {
-                                        var options={allowExternalNavigation:externalNavigation.checked,frameRate:maxRate.checked ? -1 : Number(customRate.text),pageZoom:Number(pageZoom.text),textZoom:Number(textZoom.text),allowDownloads:downloads.checked,allowPictures:pictures.checked,allowDocuments:documents.checked,allowVideos:videos.checked,allowMusic:music.checked,allowAudio:audio.checked,allowMicrophone:mic.checked,allowCamera:camera.checked,allowMediaIndex:mediaIndex.checked,pickerCompatibility:pickerCompat.fileAccess && pickerCompat.checked,coverMode:["private","preview","minimal"][coverMode.currentIndex]}
+                                        var options={allowExternalNavigation:externalNavigation.checked,frameRate:maxRate.checked ? -1 : Number(customRate.text),pageZoom:Number(pageZoom.text),textZoom:Number(textZoom.text),allowDownloads:downloads.checked,allowPictures:pictures.checked,allowDocuments:documents.checked,allowVideos:videos.checked,allowMusic:music.checked,allowAudio:audio.checked,allowMicrophone:mic.checked,allowCamera:camera.checked,allowMediaIndex:mediaIndex.checked,pickerCompatibility:pickerCompat.fileAccess && pickerCompat.checked,coverMode:["private","preview","minimal"][coverMode.currentIndex],hideToolbar:toolbarMode.currentIndex===2}
                                         var increases=options.pickerCompatibility && appRow.item.pickerCompatibility!==true
                                         for(var k in options) { if(k.indexOf("allow")===0 && options[k]===true && appRow.item[k]!==true) increases=true }
                                         if (!increases || page.confirm(appRow.ident,"settings",qsTranslate("Manager", "New permissions may grant shared file or hardware access; file picker compatibility weakens a browser safeguard. Allowing other websites inside the app lets them run with its existing permissions. Review your selection and tap again to confirm."))) {
