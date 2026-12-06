@@ -29,9 +29,9 @@ ApplicationWindow {
                 anchors.fill: parent; contentHeight: content.height + Theme.paddingLarge
                 Column {
                     id: content; width: parent.width; spacing: Theme.paddingMedium
-                    PageHeader { title: siteTitle; description: qsTr("WebNest security check") }
+                    PageHeader { title: siteTitle; description: qsTranslate("Runtime", "WebNest security check") }
                     Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; text: siteFailure; textFormat: Text.PlainText; wrapMode: Text.WordWrap }
-                    Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.WordWrap; color: Theme.secondaryColor; text: qsTr("Close this app. Open WebNest and use Repair registrations, then reopen this app. If the same error persists, report it; do not disable the sandbox.") }
+                    Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.WordWrap; color: Theme.secondaryColor; text: qsTranslate("Runtime", "Close this app. Open WebNest and use Repair registrations, then reopen this app. If the same error persists, report it; do not disable the sandbox.") }
                     Repeater {
                         model: siteTests
                         delegate: Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; font.pixelSize: Theme.fontSizeExtraSmall; wrapMode: Text.WordWrap; text: modelData.label + ": " + modelData.status }
