@@ -241,7 +241,7 @@ class RegistryTests(unittest.TestCase):
             self.assertTrue((home/part/'org.webnest/IsolationControl'/w.MARKER_NAME).is_file())
 
     def test_worker_failure_rolls_back_before_publication(self):
-        def failing_worker():
+        def failing_worker(ident):
             self.assertEqual(len(self.reg.records()),1)
             self.assertFalse(list((self.reg.share/'applications').glob('harbour-webnest-w*.desktop')))
             raise ValueError('synthetic fixture worker failure')
@@ -431,16 +431,57 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(self.reg.paths(a['id'])[2].read_bytes(),b'fake binary')
         self.assertEqual(self.reg.paths(b['id'])[2].read_bytes(),b'upgrade')
 
+    def test_start_url_query_stays_private(self):
+        url='https://www.emploi-territorial.fr/emploi-mobilite/?search-cat=A%2B'
+        self.assertEqual(w.split_start_url(url),('https://www.emploi-territorial.fr/emploi-mobilite/',url))
+        self.assertEqual(w.split_start_url('https://claude.ai'),('https://claude.ai','https://claude.ai'))
+        self.assertEqual(w.split_start_url('https://example.org/a#top'),('https://example.org/a','https://example.org/a#top'))
+        for bad in ('http://example.org/?a=1','https://user:pw@example.org/?a','https://example.org:8443/?a','https://example.org/? a','https://example.org/?a\\b','https://example.org/?'+'a'*2100):
+            with self.subTest(bad=bad),self.assertRaises(ValueError): w.split_start_url(bad)
+        stored=[]
+        with patch.object(w,'run_owner_worker',lambda action='_prepare-owner',ident=None,data=None: stored.append((action,ident,data))):
+            item=w.create_with_start(self.reg,'Emploi',url,True)
+        _,base,_,_,desktop,record=self.reg.paths(item['id'])
+        # Neither the system metadata nor the launcher contain the query.
+        for path in (record,base/'site.json',desktop):
+            self.assertNotIn('search-cat',path.read_text())
+        self.assertEqual(item['url'],'https://www.emploi-territorial.fr/emploi-mobilite/')
+        self.assertTrue(item['startQuery'])
+        self.assertEqual(stored,[('_prepare-owner',None,None),('_start-owner',item['id'],url)])
+        home=self.root/'home/defaultuser'
+        w.store_start(home,item['id'],url,item['url'])
+        private=home/'.local/share/org.webnest'/item['id']/w.START_FILE
+        self.assertEqual(private.read_text(),url+'\n')
+        self.assertEqual(private.stat().st_mode & 0o777,0o600)
+        self.assertEqual(private.parent.stat().st_mode & 0o777,0o700)
+        with self.assertRaises(ValueError): w.store_start(home,item['id'],'https://evil.example/?a',item['url'])
+        self.assertEqual(private.read_text(),url+'\n')
+        w.store_start(home,item['id'],item['url'],item['url'])
+        self.assertFalse(private.exists())
+        with patch.object(w,'run_owner_worker',lambda *a,**k: None):
+            self.assertFalse(w.set_start(self.reg,item['id'],item['url']))
+            self.assertNotIn('startQuery',self.reg.lookup(item['id']))
+            self.assertTrue(w.set_start(self.reg,item['id'],'https://emploi-territorial.fr/?x=1'.replace('://','://www.')))
+            self.assertTrue(self.reg.lookup(item['id'])['startQuery'])
+            with self.assertRaises(ValueError): w.set_start(self.reg,item['id'],'https://example.org/?x=1')
+
+    def test_letter_icon_is_launcher_drop(self):
+        self.assertTrue(w.in_drop(1,1,172))          # square top-left corner
+        self.assertFalse(w.in_drop(171,1,172))       # rounded top-right
+        self.assertFalse(w.in_drop(1,171,172))       # rounded bottom-left
+        self.assertFalse(w.in_drop(171,171,172))     # rounded bottom-right
+        self.assertTrue(w.in_drop(86,171,172))
+
     def test_registrar_scope(self):
         import xml.etree.ElementTree as ET
         runtime=(src/'permissions/runtime.profile').read_text()
         manager=(src/'permissions/harbour-webnest.profile').read_text()
         self.assertNotIn('Registrar1',runtime)
         self.assertNotIn('registrar-key',runtime)
-        self.assertEqual(sum('dbus-system.call org.webnest.Registrar1=' in l for l in manager.splitlines()),7)
+        self.assertEqual(sum('dbus-system.call org.webnest.Registrar1=' in l for l in manager.splitlines()),8)
         policy=ET.parse(src/'registrar/org.webnest.Registrar1.conf').getroot()
         methods={e.get('send_member') for e in policy.findall('.//allow') if e.get('send_destination')=='org.webnest.Registrar1'}
-        self.assertEqual(methods,{'Add','Sync','Remove','Configure','SetIcon','ClearData','Erase'})
+        self.assertEqual(methods,{'Add','Sync','Remove','Configure','SetIcon','ClearData','Erase','SetStartUrl'})
         polkit=ET.parse(src/'registrar/org.webnest.manage-webapps.policy').getroot()
         self.assertEqual(polkit.find('.//allow_any').text,'no')
         self.assertEqual(polkit.find('.//allow_inactive').text,'no')

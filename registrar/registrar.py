@@ -149,14 +149,21 @@ class Registrar(dbus.service.Object):
     @dbus.service.method(NAME, in_signature='sssb', out_signature='s', sender_keyword='sender')
     def Add(self, key, name, url, javascript, sender=None):
         def add(reg):
-            item = reg.create(str(name), str(url), bool(javascript), before_publish=w.run_owner_worker)
+            item = w.create_with_start(reg, str(name), str(url), bool(javascript))
             return item['id']
         return self.perform(sender, key, add)
+
+    @dbus.service.method(NAME, in_signature='sss', out_signature='s', sender_keyword='sender')
+    def SetStartUrl(self, key, ident, url, sender=None):
+        def update(reg):
+            custom = w.set_start(reg, str(ident), str(url))
+            return 'Start address saved. It applies the next time the app opens.' if custom else 'Start address reset to the registered address.'
+        return self.perform(sender, key, update)
 
     @dbus.service.method(NAME, in_signature='sssbbbbbs', out_signature='s', sender_keyword='sender')
     def Configure(self, key, ident, name, javascript, block_all, tracking, notch, immersive, options, sender=None):
         def configure(reg):
-            w.ensure_closed(str(ident))
+            reg.lookup(str(ident))
             with w.close_request(reg,str(ident)):
                 w.wait_closed(str(ident))
                 w.run_owner_worker('_check-owner',str(ident))

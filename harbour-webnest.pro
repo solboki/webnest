@@ -5,6 +5,6 @@ CONFIG += c++11 link_pkgconfig
 PKGCONFIG += sailfishapp
 INCLUDEPATH += /usr/include/sailfishapp
 SOURCES += src/main.cpp
-HEADERS += src/icondiscovery.h
+HEADERS += src/icondiscovery.h src/iconshape.h
 target.path = /usr/bin
 INSTALLS += target

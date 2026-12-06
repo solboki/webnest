@@ -17,7 +17,7 @@ import re
 import stat
 import sys
 import tempfile
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 import uuid
 import hashlib
 import colorsys
@@ -34,6 +34,9 @@ STOP_CONTENT = b'WebNest close request\n'
 UNINSTALL_FILE = '.webnest-uninstalling'
 UNINSTALL_CONTENT = b'WebNest package removal\n'
 KEY_PATH = Path('/usr/share/harbour-webnest/registrar-key')
+# Full start address (with query or fragment), kept in the app's private data.
+START_FILE = 'start-url'
+START_MAX = 2048
 ID_RE = re.compile(r'W[0-9a-f]{20}\Z')
 MARKER_NAME = '.webnest-generator-011-probe'
 MARKER = b'WebNest generator 0.1.1 synthetic fixture\n'
@@ -112,6 +115,27 @@ def validate(name, url):
     if not re.fullmatch(r'[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?', u.hostname) or '.' not in u.hostname or u.port not in (None, 443):
         raise ValueError('Use a DNS hostname with the standard HTTPS port')
     return name, url
+
+
+def split_start_url(url):
+    """Split a start address into its public part and the full address.
+
+    The public part (scheme, host, path) is the registered URL, written to
+    world-readable system metadata. The query and fragment may carry personal
+    search terms or tokens: they only ever reach the app's private data
+    directory, which Sailjail hides from every other app, like its cookies.
+    """
+    if not isinstance(url, str) or not 9 <= len(url) <= START_MAX or any(ord(c) < 33 or ord(c) > 126 for c in url) or '\\' in url:
+        raise ValueError('Use an ASCII HTTPS URL without whitespace or backslashes')
+    u = urlsplit(url)
+    base = urlunsplit((u.scheme, u.netloc, u.path, '', ''))
+    validate('x', base)
+    return base, (url if u.query or u.fragment else base)
+
+
+def same_origin(a, b):
+    ua, ub = urlsplit(a), urlsplit(b)
+    return (ua.scheme, (ua.hostname or '').lower(), ua.port) == (ub.scheme, (ub.hostname or '').lower(), ub.port)
 
 
 def make_token(name, url, javascript):
@@ -193,6 +217,13 @@ def monogram(name, url):
     return ''.join(w[0].upper() for w in chosen[:2])
 
 
+def in_drop(x, y, side):
+    # Launcher shape used by Android App Support and Flatpak icons on Sailfish:
+    # a circle whose top-left quarter is a square corner.
+    r = side / 2
+    return (x <= r and y <= r) or (x-r)**2 + (y-r)**2 <= r*r
+
+
 def icon_png(name, url):
     size, scale = 172, 2
     side = size * scale
@@ -200,17 +231,13 @@ def icon_png(name, url):
     hue = int.from_bytes(hashlib.sha256(host.encode('ascii')).digest()[:4], 'big') / (2**32)
     color = tuple(round(c*255) for c in colorsys.hls_to_rgb(hue, 0.30, 0.37))
     rgba = bytearray(side * side * 4)
-    # Rounded square; reserve a narrow transparent border. A gentle vertical
-    # tonal change and white, antialiased lettering are stable across ambiences.
-    pad, radius = 6 * scale, 38 * scale
-    low, high = pad + radius, side - 1 - pad - radius
-    for y in range(pad, side-pad):
+    # Sailfish launcher drop (see in_drop). A gentle vertical tonal change and
+    # white, antialiased lettering are stable across ambiences.
+    for y in range(side):
         tint = int(8 - 16*y/(side-1))
         pixel = bytes([max(0,min(255,c+tint)) for c in color] + [255])
-        dy = max(low-y, y-high, 0)
-        for x in range(pad, side-pad):
-            dx = max(low-x, x-high, 0)
-            if dx*dx+dy*dy <= radius*radius:
+        for x in range(side):
+            if in_drop(x+0.5, y+0.5, side):
                 k = (y*side+x)*4
                 rgba[k:k+4] = pixel
     letters = monogram(name,url)
@@ -306,13 +333,13 @@ class Registry:
             validate(item.get('name'), item.get('url'))
             icon_filename(item)
             validate_options({k:item[k] for k in OPTIONS_DEFAULTS if k in item})
-            for key in ('blockAllCookies','trackingProtection','notchCrop','immersive','websiteIcon'):
+            for key in ('blockAllCookies','trackingProtection','notchCrop','immersive','websiteIcon','startQuery'):
                 if key in item and type(item[key]) is not bool:
                     raise ValueError('Invalid registered option: ' + key)
             out.append(item)
         return out
 
-    def create(self, name, url, javascript=False, before_publish=None):
+    def create(self, name, url, javascript=False, before_publish=None, start_query=False):
         name, url = validate(name, url)
         if len(self.records()) >= 64:
             raise ValueError('Maximum of 64 registered apps')
@@ -322,6 +349,8 @@ class Registry:
         if any(os.path.lexists(p) for p in (base, binary, profile, desktop, record, icon)):
             raise ValueError('Identity collision; retry')
         item = dict(id=ident, name=name, url=url, javascript=bool(javascript), version=VERSION)
+        if start_query:
+            item['startQuery'] = True
         # Payload is installed by RPM in system-owned directories, never supplied
         # from the requesting user's home directory or the website.
         contents = [(binary, (self.bin / 'harbour-webnest').read_bytes(), 0o755),
@@ -342,7 +371,7 @@ class Registry:
                 dirs.append(directory)
             for path, data, mode in contents:
                 if path == desktop and before_publish is not None:
-                    before_publish()
+                    before_publish(ident)
                 atomic_new(path, data, mode)
                 made.append(path)
         except BaseException:
@@ -649,6 +678,32 @@ def erase_private(home, ident, remove_all=False):
         os.close(lock)
 
 
+def store_start_as_owner(ident, full):
+    valid_id(ident)
+    drop_to_owner()
+    store_start(Path.home(), ident, full, Registry().lookup(ident)['url'])
+
+
+def store_start(home, ident, full, registered):
+    # The private address must stay on the registered origin; the runtime
+    # checks this again before using it.
+    valid_id(ident)
+    if full:
+        base, full = split_start_url(full)
+        if not same_origin(base, registered):
+            raise ValueError('The start address must stay on the registered website')
+    data = home/'.local/share/org.webnest'/ident
+    if data.resolve() != data: raise ValueError('Unsafe private data path')
+    data.mkdir(parents=True, exist_ok=True, mode=0o700)
+    path = data/START_FILE
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        raise ValueError('Unexpected private start address file')
+    if not full or full == registered:
+        path.unlink(missing_ok=True)
+    else:
+        atomic_replace(path, full.encode('ascii') + b'\n', 0o600)
+
+
 def ensure_closed(ident):
     exe = '/usr/bin/harbour-webnest-'+valid_id(ident).lower()
     for proc in Path('/proc').iterdir():
@@ -715,6 +770,31 @@ def remove_registered(reg,ident,erase=False,refresh=True):
     if refresh: run_owner_worker()
 
 
+def create_with_start(reg, name, url, javascript):
+    # Register the public part; store the full address privately before the
+    # launcher is published, so the first launch already opens it.
+    base, full = split_start_url(url)
+    def before_publish(ident):
+        run_owner_worker()
+        if full != base: run_owner_worker('_start-owner', ident, full)
+    return reg.create(name, base, javascript, before_publish=before_publish, start_query=full != base)
+
+
+def set_start(reg, ident, url):
+    old = reg.lookup(ident)
+    base, full = split_start_url(url)
+    if not same_origin(base, old['url']):
+        raise ValueError('The start address must stay on the registered website')
+    run_owner_worker('_start-owner', ident, full)
+    custom = full != old['url']
+    if bool(old.get('startQuery', False)) != custom:
+        new = dict(old)
+        if custom: new['startQuery'] = True
+        else: new.pop('startQuery', None)
+        reg.update_record(old, new)
+    return custom
+
+
 def upgrade_installed(reg):
     # Invoked by the already-authorized RPM transaction, or authenticated Sync.
     run_owner_worker()
@@ -757,13 +837,15 @@ def cleanup_generated(reg):
     # Keep flag until RPM removes the ghost file, blocking further requests.
 
 
-def run_owner_worker(action='_prepare-owner', ident=None):
-    if action not in ('_prepare-owner','_clear-owner','_erase-owner','_migrate-owner','_check-owner'): raise ValueError('Invalid worker operation')
+def run_owner_worker(action='_prepare-owner', ident=None, data=None):
+    if action not in ('_prepare-owner','_clear-owner','_erase-owner','_migrate-owner','_check-owner','_start-owner'): raise ValueError('Invalid worker operation')
     args = [action] if ident is None else [action,valid_id(ident)]
+    # Private values travel on stdin: a command line is readable by every process.
+    io = dict(stdin=subprocess.DEVNULL) if data is None else dict(input=data.encode('ascii'))
     proc = subprocess.run(['/usr/bin/python3', '-I', '/usr/bin/webnestctl']+args,
                           cwd='/', env={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8'},
-                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                          stderr=subprocess.PIPE, timeout=30, check=False)
+                          stdout=subprocess.DEVNULL,
+                          stderr=subprocess.PIPE, timeout=30, check=False, **io)
     if proc.returncode != 0:
         message = proc.stderr.decode('utf-8','replace').strip().splitlines()
         raise ValueError('Private-storage worker failed: ' + (message[-1][:400] if message else 'worker failed'))
@@ -848,7 +930,7 @@ def main():
     remove.add_argument('id')
     for cmd in ('list', 'prepare-tests', 'status-tests', 'init-key', '_prepare-owner', 'upgrade-installed', 'cleanup-generated'):
         sp.add_parser(cmd)
-    for cmd in ('_clear-owner','_erase-owner','_migrate-owner','_check-owner'):
+    for cmd in ('_clear-owner','_erase-owner','_migrate-owner','_check-owner','_start-owner'):
         sp.add_parser(cmd).add_argument('id')
     args = parser.parse_args()
     reg = Registry()
@@ -877,6 +959,9 @@ def main():
     if args.action == '_migrate-owner':
         migrate_as_owner(args.id)
         return
+    if args.action == '_start-owner':
+        store_start_as_owner(args.id, sys.stdin.read(START_MAX + 2).strip())
+        return
     if args.action in ('_clear-owner','_erase-owner'):
         erase_as_owner(args.id,args.action=='_erase-owner')
         return
@@ -887,7 +972,7 @@ def main():
         with locked_registry(reg):
             if args.action in ('create', 'register'):
                 req = parse_token(args.token) if args.action == 'register' else dict(name=args.name, url=args.url, javascript=args.javascript)
-                row = reg.create(**req, before_publish=run_owner_worker)
+                row = create_with_start(reg, req['name'], req['url'], req['javascript'])
                 print('Registered:', row['name'], row['id'])
             else:
                 remove_registered(reg,args.id)
