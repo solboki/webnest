@@ -1046,8 +1046,8 @@
         <translation>Osäker systemkatalog: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Gränssnittets språk har sparats. Det gäller nästa gång WebNest och varje webbapp öppnas.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Gränssnittets språk har sparats. Webbapparna använder det nästa gång de öppnas.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

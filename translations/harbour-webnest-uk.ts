@@ -1046,8 +1046,8 @@
         <translation>Небезпечний системний каталог: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Мову інтерфейсу збережено. Вона почне діяти під час наступного відкриття WebNest і кожного вебзастосунку.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Мову інтерфейсу збережено. Вебзастосунки почнуть використовувати її під час наступного відкриття.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

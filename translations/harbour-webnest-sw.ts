@@ -1046,8 +1046,8 @@
         <translation>Folda ya mfumo si salama: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Lugha ya kiolesura imehifadhiwa. Itatumika WebNest na kila programu ya wavuti zitakapofunguliwa tena.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Lugha ya kiolesura imehifadhiwa. Programu za wavuti zitaitumia zitakapofunguliwa tena.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

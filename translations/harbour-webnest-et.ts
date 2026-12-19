@@ -1046,8 +1046,8 @@
         <translation>Ebaturvaline süsteemikaust: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Kasutajaliidese keel on salvestatud. See rakendub, kui WebNest ja iga veebirakendus järgmine kord avatakse.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Kasutajaliidese keel on salvestatud. Veebirakendused kasutavad seda järgmisel avamisel.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

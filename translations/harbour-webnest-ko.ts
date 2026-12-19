@@ -1046,8 +1046,8 @@
         <translation>안전하지 않은 시스템 디렉터리: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>인터페이스 언어를 저장했습니다. WebNest와 각 웹 앱을 다음에 열 때 적용됩니다.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>인터페이스 언어를 저장했습니다. 웹 앱은 다음에 열 때 이 언어를 사용합니다.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

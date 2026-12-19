@@ -1046,8 +1046,8 @@
         <translation>系統目錄唔安全： </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>介面語言已經儲存。下次開 WebNest 同每個網頁 App 嗰陣生效。</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>介面語言已經儲存。啲網頁 App 下次開嗰陣就會用。</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

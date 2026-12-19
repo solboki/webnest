@@ -1046,8 +1046,8 @@
         <translation>Nebezpečná systémová složka: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Jazyk rozhraní byl uložen. Projeví se při příštím otevření WebNest a každé webové aplikace.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Jazyk rozhraní byl uložen. Webové aplikace ho použijí při příštím otevření.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

@@ -1046,8 +1046,8 @@
         <translation>Cartella di sistema non sicura: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Lingua dell&apos;interfaccia salvata. Verrà applicata alla prossima apertura di WebNest e di ogni app web.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Lingua dell&apos;interfaccia salvata. Le app web la useranno alla prossima apertura.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

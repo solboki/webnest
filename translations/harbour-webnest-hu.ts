@@ -1046,8 +1046,8 @@
         <translation>Nem biztonságos rendszermappa: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>A felület nyelve mentve. A WebNest és az egyes webalkalmazások következő megnyitásakor lép életbe.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>A felület nyelve mentve. A webalkalmazások a következő megnyitáskor használják.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

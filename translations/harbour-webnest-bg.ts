@@ -1046,8 +1046,8 @@
         <translation>Опасна системна директория: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Езикът на интерфейса е запазен. Ще важи при следващото отваряне на WebNest и на всяко уеб приложение.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Езикът на интерфейса е запазен. Уеб приложенията ще го използват при следващото отваряне.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

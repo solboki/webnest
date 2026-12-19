@@ -1046,8 +1046,8 @@
         <translation>مجلد نظام غير آمن: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>تم حفظ لغة الواجهة. تُطبَّق عند الفتح التالي لـ WebNest ولكل تطبيق ويب.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>تم حفظ لغة الواجهة. ستستخدمها تطبيقات الويب عند فتحها في المرة التالية.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

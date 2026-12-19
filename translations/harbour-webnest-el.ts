@@ -1046,8 +1046,8 @@
         <translation>Μη ασφαλής φάκελος συστήματος: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Η γλώσσα διεπαφής αποθηκεύτηκε. Θα ισχύσει την επόμενη φορά που θα ανοίξουν το WebNest και κάθε εφαρμογή web.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Η γλώσσα διεπαφής αποθηκεύτηκε. Οι εφαρμογές web θα τη χρησιμοποιήσουν την επόμενη φορά που θα ανοίξουν.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

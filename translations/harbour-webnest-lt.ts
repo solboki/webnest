@@ -1046,8 +1046,8 @@
         <translation>Nesaugus sistemos aplankas: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Sąsajos kalba įrašyta. Ji įsigalios kitą kartą atvėrus WebNest ir kiekvieną žiniatinklio programą.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Sąsajos kalba įrašyta. Žiniatinklio programos ją naudos, kai bus atvertos kitą kartą.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

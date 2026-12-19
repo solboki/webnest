@@ -1,6 +1,6 @@
 # Interface languages
 
-WebNest follows the system language, unless another one is chosen with the **Interface language** button of the manager. The choice applies to the manager and to every web app, the next time each of them is opened. British English is the source language and the fallback; Portuguese (`pt`) is European Portuguese. The 47 locale codes are those of DeejayFish and AtlasFish.
+WebNest follows the system language, unless another one is chosen with the **Interface language** button of the manager. The manager changes language at once; each web app uses the choice the next time it is opened. British English is the source language and the fallback; Portuguese (`pt`) is European Portuguese. The 47 locale codes are those of DeejayFish and AtlasFish.
 
 | Code | Language | Translated texts |
 | --- | --- | ---: |
