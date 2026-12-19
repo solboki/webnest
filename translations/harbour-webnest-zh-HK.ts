@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>100% 為預設值。影格率變更會在下次啟動時生效；實際影格率視乎 Gecko 和螢幕而定。仍可使用兩指縮放。</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>系統語言</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>介面語言</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>WebNest 及其網頁應用程式的語言。網站仍會使用各自的語言。</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>系統目錄不安全： </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>介面語言已儲存。下次開啟 WebNest 和各網頁應用程式時生效。</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>介面語言無效</translation>
     </message>
 </context>
 <context>

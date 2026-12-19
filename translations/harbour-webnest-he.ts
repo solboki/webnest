@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>ברירת המחדל היא 100%. שינוי קצב הפריימים יחול בהפעלה הבאה; הקצב בפועל תלוי ב-Gecko ובמסך. שינוי גודל בשתי אצבעות עדיין זמין.</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>שפת המערכת</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>שפת הממשק</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>השפה של WebNest ושל יישומי האינטרנט שלו. אתרים שומרים על השפה שלהם.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>תיקיית מערכת לא בטוחה: </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>שפת הממשק נשמרה. היא תחול בפתיחה הבאה של WebNest ושל כל יישום אינטרנט.</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>שפת הממשק אינה תקינה</translation>
     </message>
 </context>
 <context>

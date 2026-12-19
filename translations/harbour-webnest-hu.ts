@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>A 100% az alapérték. A képkockasebesség módosítása a következő indításkor lép életbe; a tényleges sebesség a Gecko motortól és a kijelzőtől függ. A kétujjas nagyítás továbbra is használható.</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>A rendszer nyelve</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>A felület nyelve</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>A WebNest és webalkalmazásainak nyelve. A webhelyek megtartják saját nyelvüket.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>Nem biztonságos rendszermappa: </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>A felület nyelve mentve. A WebNest és az egyes webalkalmazások következő megnyitásakor lép életbe.</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>Érvénytelen felületnyelv</translation>
     </message>
 </context>
 <context>

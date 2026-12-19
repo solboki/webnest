@@ -19,7 +19,21 @@ ApplicationWindow {
             property string lastAction: ""
             onPendingChanged: if (pending.length>0) lastAction=pending
             function validNumber(value,lo,hi) { return /^[0-9]+$/.test(value) && Number(value)>=lo && Number(value)<=hi }
-            function refresh() { entries = managerBackend.apps() }
+            // Interface language of WebNest and its web apps: "system", "en"
+            // or a catalogue code, kept by the registrar.
+            property string language: "system"
+            property var languageRows: []
+            function languageName(code) {
+                for (var i=0; i<languageRows.length; i++) if (languageRows[i].code===code) return languageRows[i].name
+                return code
+            }
+            function chooseLanguage(code) {
+                if (code===language) return
+                active=""; confirmAction=""; pending="language"
+                result=qsTranslate("Manager", "Checking owner authorisation for this change.")
+                managerBackend.setLanguage(code)
+            }
+            function refresh() { entries = managerBackend.apps(); language = managerBackend.language() }
             function reloadList() { refresh(); result = qsTranslate("Manager", "App list refreshed. No system changes made.") }
             function repair() { pending = "sync"; result = qsTranslate("Manager", "Checking owner authorisation and repairing registrations."); managerBackend.sync() }
             function confirm(id,action,warning) {
@@ -27,7 +41,36 @@ ApplicationWindow {
                 if (confirmAction!==token) { confirmAction=token; result=warning; return false }
                 confirmAction=""; pending=action; result=qsTranslate("Manager", "Checking owner authorisation for this change."); return true
             }
-            Component.onCompleted: { refresh() }
+            Component.onCompleted: {
+                var rows = managerBackend.languages()
+                rows.sort(function(a,b) { return a.name.localeCompare(b.name) })
+                rows.unshift({code: "system", name: qsTranslate("Manager", "System language")})
+                languageRows = rows
+                refresh()
+            }
+            Component {
+                id: languagePage
+                Page {
+                    SilicaListView {
+                        anchors.fill: parent
+                        header: PageHeader { title: qsTranslate("Manager", "Interface language") }
+                        model: page.languageRows
+                        delegate: BackgroundItem {
+                            id: languageRow
+                            width: ListView.view.width
+                            onClicked: { page.chooseLanguage(modelData.code); pageStack.pop() }
+                            Label {
+                                x: Theme.horizontalPageMargin; width: parent.width-2*x
+                                anchors.verticalCenter: parent.verticalCenter
+                                truncationMode: TruncationMode.Fade; textFormat: Text.PlainText
+                                text: modelData.name
+                                color: languageRow.highlighted || modelData.code===page.language ? Theme.highlightColor : Theme.primaryColor
+                            }
+                        }
+                        VerticalScrollDecorator {}
+                    }
+                }
+            }
             onStatusChanged: if (status === PageStatus.Active && !managerBackend.busy) refresh()
             Connections {
                 target: managerBackend
@@ -72,6 +115,13 @@ ApplicationWindow {
                     Label { visible: page.result.length>0; x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.WordWrap; textFormat: Text.PlainText; text: page.result; font.pixelSize: Theme.fontSizeSmall }
                     Label { visible: !managerSandboxOK; x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.WordWrap; text: qsTranslate("Manager", "Manager sandbox check failed. Changes are disabled.") }
                     Label { x: Theme.horizontalPageMargin; width: parent.width-2*x; wrapMode: Text.WordWrap; color: Theme.secondaryColor; font.pixelSize: Theme.fontSizeExtraSmall; text: qsTranslate("Manager", "Registration changes use the active device owner's authorisation. WebNest does not ask for a separate password. See Security and Privacy in the source documentation.") }
+                    ValueButton {
+                        label: qsTranslate("Manager", "Interface language")
+                        value: page.languageName(page.language)
+                        description: qsTranslate("Manager", "Language of WebNest and its web apps. Websites keep their own language.")
+                        enabled: managerSandboxOK && !managerBackend.busy
+                        onClicked: pageStack.push(languagePage)
+                    }
                     SectionHeader { text: qsTranslate("Manager", "Installed web apps") }
                     Label { visible: page.entries.length===0; x: Theme.horizontalPageMargin; width: parent.width-2*x; color: Theme.secondaryColor; wrapMode: Text.WordWrap; text: qsTranslate("Manager", "No web apps yet. Add a website above.") }
                     Repeater {

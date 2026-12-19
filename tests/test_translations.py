@@ -30,6 +30,12 @@ class TranslationTests(unittest.TestCase):
         self.assertEqual(documented, CODES)
         for code in CODES:
             self.assertIn(f'translations/harbour-webnest-{code}.ts', released)
+        # The selector: one native name per language, and the registrar
+        # accepts the same codes.
+        names = header.split('interfaceLanguageNames[] = {', 1)[1].split('};', 1)[0]
+        self.assertEqual(len(re.findall(r'"[^"]+"', names)), len(CODES))
+        tool = (ROOT / 'tools/webnestctl').read_text().split('LANGUAGES = ', 1)[1].split('.split())', 1)[0]
+        self.assertEqual(' '.join(re.findall(r"'([^']*)'", tool)).split(), ['system', 'en'] + CODES)
 
     def test_catalogues_are_complete(self):
         keys = set(catalogue('fr'))

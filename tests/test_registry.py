@@ -252,6 +252,46 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(self.reg.records(),[])
         self.assertEqual(list(self.reg.bin.glob('harbour-webnest-w*')),[])
 
+    def test_interface_language_reaches_every_app(self):
+        a=self.reg.create('First','https://example.org/')
+        base=self.reg.paths(a['id'])[1]
+        self.assertEqual(self.reg.language(),'system')
+        self.assertEqual((base/'language').read_bytes(),b'system\n')
+        self.reg.set_language('pt')
+        self.assertEqual((self.reg.reg/'language').read_bytes(),b'pt\n')
+        self.assertEqual((base/'language').read_bytes(),b'pt\n')
+        self.assertEqual((base/'language').stat().st_mode & 0o777,0o644)
+        # A later app, and an app whose copy is missing, get the same choice.
+        b=self.reg.create('Second','https://example.com/')
+        other=self.reg.paths(b['id'])[1]
+        self.assertEqual((other/'language').read_bytes(),b'pt\n')
+        (base/'language').unlink()
+        self.reg.refresh()
+        self.assertEqual((base/'language').read_bytes(),b'pt\n')
+        self.reg.set_language('en')
+        self.reg.set_language('zh-Hant')
+        self.assertEqual((other/'language').read_bytes(),b'zh-Hant\n')
+        self.reg.set_language('system')
+        self.assertEqual(self.reg.language(),'system')
+        self.assertEqual(sorted(r['id'] for r in self.reg.records()),sorted([a['id'],b['id']]))
+        self.reg.remove(a['id'])
+        self.assertFalse(base.exists())
+
+    def test_interface_language_rejects_unknown_values(self):
+        a=self.reg.create('First','https://example.org/')
+        base=self.reg.paths(a['id'])[1]
+        self.reg.set_language('fr')
+        for bad in ('', 'xx', 'FR', 'fr\n', '../fr', 'pt_BR', 'fr'*9, None, 3):
+            with self.assertRaises(ValueError): self.reg.set_language(bad)
+        self.assertEqual(self.reg.language(),'fr')
+        # Unreadable or unexpected content means the system language.
+        (self.reg.reg/'language').write_bytes(b'xx\n')
+        self.assertEqual(self.reg.language(),'system')
+        (self.reg.reg/'language').write_bytes(b'x'*40)
+        self.assertEqual(self.reg.language(),'system')
+        (base/'language').unlink(); (base/'language').symlink_to('/etc/passwd')
+        with self.assertRaises(ValueError): self.reg.set_language('de')
+
     def test_refresh_preserves_identity_and_user_profile(self):
         a=self.reg.create('Old','https://example.org/',True)
         exe,base,binary,profile,desktop,record=self.reg.paths(a['id'])
@@ -480,10 +520,10 @@ class RegistryTests(unittest.TestCase):
         manager=(src/'permissions/harbour-webnest.profile').read_text()
         self.assertNotIn('Registrar1',runtime)
         self.assertNotIn('registrar-key',runtime)
-        self.assertEqual(sum('dbus-system.call org.webnest.Registrar1=' in l for l in manager.splitlines()),8)
+        self.assertEqual(sum('dbus-system.call org.webnest.Registrar1=' in l for l in manager.splitlines()),9)
         policy=ET.parse(src/'registrar/org.webnest.Registrar1.conf').getroot()
         methods={e.get('send_member') for e in policy.findall('.//allow') if e.get('send_destination')=='org.webnest.Registrar1'}
-        self.assertEqual(methods,{'Add','Sync','Remove','Configure','SetIcon','ClearData','Erase','SetStartUrl'})
+        self.assertEqual(methods,{'Add','Sync','Remove','Configure','SetIcon','ClearData','Erase','SetStartUrl','SetLanguage'})
         polkit=ET.parse(src/'registrar/org.webnest.manage-webapps.policy').getroot()
         self.assertEqual(polkit.find('.//allow_any').text,'no')
         self.assertEqual(polkit.find('.//allow_inactive').text,'no')

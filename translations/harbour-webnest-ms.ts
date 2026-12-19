@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>100% ialah nilai lalai. Perubahan kadar bingkai berkuat kuasa pada pelancaran seterusnya; FPS sebenar bergantung pada Gecko dan skrin. Zum dengan dua jari masih boleh digunakan.</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>Bahasa sistem</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>Bahasa antara muka</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>Bahasa WebNest dan aplikasi webnya. Laman web mengekalkan bahasanya sendiri.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>Direktori sistem tidak selamat: </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>Bahasa antara muka disimpan. Ia berkuat kuasa apabila WebNest dan setiap aplikasi web dibuka seterusnya.</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>Bahasa antara muka tidak sah</translation>
     </message>
 </context>
 <context>

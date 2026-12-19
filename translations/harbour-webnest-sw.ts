@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>100% ndiyo thamani ya kawaida. Mabadiliko ya kasi ya fremu yataanza programu itakapofunguliwa tena; kasi halisi hutegemea Gecko na skrini. Bado unaweza kukuza kwa vidole viwili.</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>Lugha ya mfumo</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>Lugha ya kiolesura</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>Lugha ya WebNest na programu zake za wavuti. Tovuti hubaki na lugha zake.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>Folda ya mfumo si salama: </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>Lugha ya kiolesura imehifadhiwa. Itatumika WebNest na kila programu ya wavuti zitakapofunguliwa tena.</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>Lugha ya kiolesura si sahihi</translation>
     </message>
 </context>
 <context>

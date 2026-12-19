@@ -89,6 +89,7 @@ fi
 %{_datadir}/webnest-payload
 %dir %{_datadir}/webnest-registry
 %ghost %{_datadir}/webnest-registry/.webnest-uninstalling
+%ghost %{_datadir}/webnest-registry/language
 %{_datadir}/applications/harbour-webnest.desktop
 %{_sysconfdir}/sailjail/permissions/harbour-webnest.profile
 %{_datadir}/icons/hicolor/*/apps/harbour-webnest.png

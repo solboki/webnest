@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>Το 100% είναι η προεπιλογή. Οι αλλαγές στον ρυθμό καρέ ισχύουν από την επόμενη εκκίνηση· ο πραγματικός ρυθμός εξαρτάται από το Gecko και την οθόνη. Το ζουμ με δύο δάχτυλα παραμένει διαθέσιμο.</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>Γλώσσα συστήματος</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>Γλώσσα διεπαφής</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>Γλώσσα του WebNest και των εφαρμογών web του. Οι ιστότοποι διατηρούν τη δική τους γλώσσα.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>Μη ασφαλής φάκελος συστήματος: </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>Η γλώσσα διεπαφής αποθηκεύτηκε. Θα ισχύσει την επόμενη φορά που θα ανοίξουν το WebNest και κάθε εφαρμογή web.</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>Μη έγκυρη γλώσσα διεπαφής</translation>
     </message>
 </context>
 <context>

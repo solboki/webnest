@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>100 % on oletusarvo. Kuvataajuuden muutokset tulevat voimaan seuraavassa käynnistyksessä; todellinen kuvataajuus riippuu Geckosta ja näytöstä. Nipistyszoomaus on edelleen käytettävissä.</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>Järjestelmän kieli</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>Käyttöliittymän kieli</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>WebNestin ja sen verkkosovellusten kieli. Verkkosivustot käyttävät omaa kieltään.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>Järjestelmäkansio ei ole turvallinen: </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>Käyttöliittymän kieli tallennettu. Se tulee voimaan, kun WebNest ja kukin verkkosovellus avataan seuraavan kerran.</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>Virheellinen käyttöliittymän kieli</translation>
     </message>
 </context>
 <context>

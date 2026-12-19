@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>100% হলো ডিফল্ট মান। ফ্রেম রেটের পরিবর্তন পরের বার চালু করলে কার্যকর হবে; প্রকৃত FPS Gecko ও ডিসপ্লের উপর নির্ভর করে। দুই আঙুলে জুম আগের মতোই করা যাবে।</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>সিস্টেমের ভাষা</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>ইন্টারফেসের ভাষা</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>WebNest ও এর ওয়েব অ্যাপগুলোর ভাষা। ওয়েবসাইটগুলো নিজেদের ভাষাই রাখে।</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>অনিরাপদ সিস্টেম ফোল্ডার: </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>ইন্টারফেসের ভাষা সংরক্ষিত হয়েছে। পরের বার WebNest ও প্রতিটি ওয়েব অ্যাপ খুললে এটি কার্যকর হবে।</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>ইন্টারফেসের ভাষা অবৈধ</translation>
     </message>
 </context>
 <context>
