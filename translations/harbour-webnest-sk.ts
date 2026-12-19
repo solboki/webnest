@@ -219,8 +219,8 @@
         <translation>Opraviť registrácie</translation>
     </message>
     <message>
-        <source>Private web applications · 0.3.1</source>
-        <translation>Súkromné webové aplikácie · 0.3.1</translation>
+        <source>Private web applications · 0.3.2</source>
+        <translation>Súkromné webové aplikácie · 0.3.2</translation>
     </message>
     <message>
         <source>Cancel</source>

@@ -219,8 +219,8 @@
         <translation>تعمیر ثبت‌ها</translation>
     </message>
     <message>
-        <source>Private web applications · 0.3.1</source>
-        <translation>برنامه‌های وب خصوصی · 0.3.1</translation>
+        <source>Private web applications · 0.3.2</source>
+        <translation>برنامه‌های وب خصوصی · 0.3.2</translation>
     </message>
     <message>
         <source>Cancel</source>

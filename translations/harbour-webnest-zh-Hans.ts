@@ -219,8 +219,8 @@
         <translation>修复注册</translation>
     </message>
     <message>
-        <source>Private web applications · 0.3.1</source>
-        <translation>私密网页应用 · 0.3.1</translation>
+        <source>Private web applications · 0.3.2</source>
+        <translation>私密网页应用 · 0.3.2</translation>
     </message>
     <message>
         <source>Cancel</source>

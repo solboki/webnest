@@ -219,8 +219,8 @@
         <translation>رجسٹریشنز کی مرمت کریں</translation>
     </message>
     <message>
-        <source>Private web applications · 0.3.1</source>
-        <translation>نجی ویب ایپس · 0.3.1</translation>
+        <source>Private web applications · 0.3.2</source>
+        <translation>نجی ویب ایپس · 0.3.2</translation>
     </message>
     <message>
         <source>Cancel</source>

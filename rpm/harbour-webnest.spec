@@ -1,6 +1,6 @@
 Name: harbour-webnest
 Summary: Native website applications for Sailfish OS
-Version: 0.3.1
+Version: 0.3.2
 Release: 1
 Group: Qt/Qt
 ExclusiveArch: aarch64
@@ -95,6 +95,10 @@ fi
 %{_datadir}/icons/hicolor/*/apps/harbour-webnest.png
 
 %changelog
+* Sat Dec 19 2026 Boris Solodki <solboki@solodki.fr> - 0.3.2-1
+- Interface translated into 46 languages.
+- Interface language button in the manager.
+
 * Sun Dec 06 2026 Boris Solodki <solboki@solodki.fr> - 0.3.1-1
 - Navigation toolbar: always visible, auto-hide or always hidden; the
   auto-hiding toolbar overlays the page instead of resizing it.

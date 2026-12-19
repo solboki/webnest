@@ -1,3 +1,13 @@
+## 0.3.2 — 2026-12-19 (fork solboki/webnest)
+
+- Interface translated into 46 languages, the same as DeejayFish; British
+  English stays the source. The translations are machine-assisted.
+- Interface language button in the manager: system language, English or
+  one of the translations. The manager changes at once; each web app uses
+  the choice the next time it is opened.
+- The keyboard context script of the 0.3.1 test builds is retired from
+  generated apps.
+
 ## 0.3.1 — 2026-12-06 (fork solboki/webnest)
 
 - Start addresses may include a query or fragment, stored only in the app's

@@ -219,8 +219,8 @@
         <translation>등록 복구</translation>
     </message>
     <message>
-        <source>Private web applications · 0.3.1</source>
-        <translation>비공개 웹 애플리케이션 · 0.3.1</translation>
+        <source>Private web applications · 0.3.2</source>
+        <translation>비공개 웹 애플리케이션 · 0.3.2</translation>
     </message>
     <message>
         <source>Cancel</source>

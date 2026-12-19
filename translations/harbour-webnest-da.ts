@@ -219,8 +219,8 @@
         <translation>Reparer registreringer</translation>
     </message>
     <message>
-        <source>Private web applications · 0.3.1</source>
-        <translation>Private webapps · 0.3.1</translation>
+        <source>Private web applications · 0.3.2</source>
+        <translation>Private webapps · 0.3.2</translation>
     </message>
     <message>
         <source>Cancel</source>

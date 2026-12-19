@@ -219,8 +219,8 @@
         <translation>修復登記</translation>
     </message>
     <message>
-        <source>Private web applications · 0.3.1</source>
-        <translation>私人網頁應用程式 · 0.3.1</translation>
+        <source>Private web applications · 0.3.2</source>
+        <translation>私人網頁應用程式 · 0.3.2</translation>
     </message>
     <message>
         <source>Cancel</source>

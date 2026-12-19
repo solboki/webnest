@@ -219,8 +219,8 @@
         <translation>Rekebisha usajili</translation>
     </message>
     <message>
-        <source>Private web applications · 0.3.1</source>
-        <translation>Programu za wavuti za faragha · 0.3.1</translation>
+        <source>Private web applications · 0.3.2</source>
+        <translation>Programu za wavuti za faragha · 0.3.2</translation>
     </message>
     <message>
         <source>Cancel</source>

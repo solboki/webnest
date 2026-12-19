@@ -219,8 +219,8 @@
         <translation>নিবন্ধন মেরামত করুন</translation>
     </message>
     <message>
-        <source>Private web applications · 0.3.1</source>
-        <translation>ব্যক্তিগত ওয়েব অ্যাপ · 0.3.1</translation>
+        <source>Private web applications · 0.3.2</source>
+        <translation>ব্যক্তিগত ওয়েব অ্যাপ · 0.3.2</translation>
     </message>
     <message>
         <source>Cancel</source>
