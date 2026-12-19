@@ -1,5 +1,50 @@
 <RCC>
     <qresource prefix="/translations">
+        <file>harbour-webnest-ar.qm</file>
+        <file>harbour-webnest-eu.qm</file>
+        <file>harbour-webnest-bn.qm</file>
+        <file>harbour-webnest-bg.qm</file>
+        <file>harbour-webnest-ca.qm</file>
+        <file>harbour-webnest-zh-Hans.qm</file>
+        <file>harbour-webnest-zh-Hant.qm</file>
+        <file>harbour-webnest-zh-HK.qm</file>
+        <file>harbour-webnest-yue.qm</file>
+        <file>harbour-webnest-hr.qm</file>
+        <file>harbour-webnest-cs.qm</file>
+        <file>harbour-webnest-da.qm</file>
+        <file>harbour-webnest-nl.qm</file>
+        <file>harbour-webnest-et.qm</file>
+        <file>harbour-webnest-fi.qm</file>
         <file>harbour-webnest-fr.qm</file>
+        <file>harbour-webnest-gl.qm</file>
+        <file>harbour-webnest-de.qm</file>
+        <file>harbour-webnest-el.qm</file>
+        <file>harbour-webnest-he.qm</file>
+        <file>harbour-webnest-hi.qm</file>
+        <file>harbour-webnest-hu.qm</file>
+        <file>harbour-webnest-id.qm</file>
+        <file>harbour-webnest-it.qm</file>
+        <file>harbour-webnest-ja.qm</file>
+        <file>harbour-webnest-ko.qm</file>
+        <file>harbour-webnest-lv.qm</file>
+        <file>harbour-webnest-lt.qm</file>
+        <file>harbour-webnest-ms.qm</file>
+        <file>harbour-webnest-nb.qm</file>
+        <file>harbour-webnest-fa.qm</file>
+        <file>harbour-webnest-pl.qm</file>
+        <file>harbour-webnest-pt.qm</file>
+        <file>harbour-webnest-ro.qm</file>
+        <file>harbour-webnest-ru.qm</file>
+        <file>harbour-webnest-sr.qm</file>
+        <file>harbour-webnest-sk.qm</file>
+        <file>harbour-webnest-sl.qm</file>
+        <file>harbour-webnest-es.qm</file>
+        <file>harbour-webnest-sw.qm</file>
+        <file>harbour-webnest-sv.qm</file>
+        <file>harbour-webnest-th.qm</file>
+        <file>harbour-webnest-tr.qm</file>
+        <file>harbour-webnest-uk.qm</file>
+        <file>harbour-webnest-ur.qm</file>
+        <file>harbour-webnest-vi.qm</file>
     </qresource>
 </RCC>

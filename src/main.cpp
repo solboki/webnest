@@ -37,6 +37,7 @@
 #include <QLocale>
 #include <QTranslator>
 #include "icondiscovery.h"
+#include "language.h"
 #include "registrartext.h"
 
 namespace {
@@ -450,7 +451,8 @@ int main(int argc,char **argv) {
     // Translations are compiled into the executable: each generated app runs
     // a copy of it and its sandbox only sees its own system directory.
     QTranslator translator;
-    if (translator.load(QLocale(),QStringLiteral("harbour-webnest"),QStringLiteral("-"),QStringLiteral(":/translations")))
+    const QString language=interfaceLanguage(systemLocaleName(QLocale().name()));
+    if (!language.isEmpty() && translator.load(QStringLiteral(":/translations/harbour-webnest-")+language+QStringLiteral(".qm")))
         app->installTranslator(&translator);
     const QString exe=QFileInfo(QCoreApplication::applicationFilePath()).fileName();
     const QString id=QCoreApplication::applicationName();
