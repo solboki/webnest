@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>100% on vaikeväärtus. Kaadrisageduse muudatused rakenduvad järgmisel käivitamisel; tegelik sagedus sõltub Geckost ja ekraanist. Kahe sõrmega suumimine on endiselt võimalik.</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>Süsteemi keel</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>Kasutajaliidese keel</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>WebNesti ja selle veebirakenduste keel. Veebisaidid jäävad oma keelde.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>Ebaturvaline süsteemikaust: </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>Kasutajaliidese keel on salvestatud. See rakendub, kui WebNest ja iga veebirakendus järgmine kord avatakse.</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>Vigane kasutajaliidese keel</translation>
     </message>
 </context>
 <context>

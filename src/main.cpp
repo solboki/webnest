@@ -64,6 +64,11 @@ QStringList permittedDirs(const QJsonObject &site) {
 const QStringList protectedDirNames = {QStringLiteral("Documents"),QStringLiteral("Pictures"),QStringLiteral("Downloads"),QStringLiteral("Desktop"),QStringLiteral("Music"),QStringLiteral("Videos"),QStringLiteral(".local/nemo-transferengine"),QString()};
 bool validId(const QString &s) { return QRegularExpression(QStringLiteral("^W[0-9a-f]{20}$")).match(s).hasMatch(); }
 QString exeFor(const QString &s) { return QStringLiteral("harbour-webnest-") + s.toLower(); }
+// The manager reads the registry; a generated app reads its own copy.
+QString languageFileFor(const QString &exe) {
+    return exe==QStringLiteral("harbour-webnest") ? regPath+QStringLiteral("/language")
+                                                  : QStringLiteral("/usr/share/")+exe+QStringLiteral("/language");
+}
 QJsonObject readObject(const QString &path) {
     QFileInfo info(path);
     if (info.isSymLink() || !info.isFile() || info.size() > 8192) return QJsonObject();
@@ -296,6 +301,11 @@ public:
         if(!validId(id)||!startAddressOk(u)){emit finished(false,tr("Enter a valid HTTPS address (no credentials)."));return;}
         call(QStringLiteral("SetStartUrl"),QVariantList()<<id<<u);
     }
+    Q_INVOKABLE QVariantList languages() const { return interfaceLanguageRows(); }
+    Q_INVOKABLE QString language() const { return languagePreference(regPath+QStringLiteral("/language")); }
+    Q_INVOKABLE void setLanguage(const QString &code) {
+        if(code==QStringLiteral("system")||code==QStringLiteral("en")||knownInterfaceLanguage(code)) call(QStringLiteral("SetLanguage"),QVariantList()<<code);
+    }
     Q_INVOKABLE void clearData(const QString &id) { if(validId(id)) call(QStringLiteral("ClearData"),QVariantList()<<id); }
     Q_INVOKABLE void erase(const QString &id) { if(validId(id)) call(QStringLiteral("Erase"),QVariantList()<<id); }
     Q_INVOKABLE void letterIcon(const QString &id) { if(validId(id)) call(QStringLiteral("SetIcon"),QVariantList()<<id<<QByteArray()); }
@@ -450,11 +460,11 @@ int main(int argc,char **argv) {
     QScopedPointer<QGuiApplication> app(SailfishApp::application(argc,argv));
     // Translations are compiled into the executable: each generated app runs
     // a copy of it and its sandbox only sees its own system directory.
+    const QString exe=QFileInfo(QCoreApplication::applicationFilePath()).fileName();
     QTranslator translator;
-    const QString language=interfaceLanguage(systemLocaleName(QLocale().name()));
+    const QString language=chosenInterfaceLanguage(languagePreference(languageFileFor(exe)),QLocale().name());
     if (!language.isEmpty() && translator.load(QStringLiteral(":/translations/harbour-webnest-")+language+QStringLiteral(".qm")))
         app->installTranslator(&translator);
-    const QString exe=QFileInfo(QCoreApplication::applicationFilePath()).fileName();
     const QString id=QCoreApplication::applicationName();
     const bool manager=exe==QStringLiteral("harbour-webnest") && id==QStringLiteral("Manager");
     const bool identityOk=QCoreApplication::organizationName()==org &&

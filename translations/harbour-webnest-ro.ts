@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>100% este valoarea implicită. Modificările ratei de cadre se aplică la următoarea pornire; valoarea reală depinde de Gecko și de ecran. Zoomul cu două degete rămâne disponibil.</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>Limba sistemului</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>Limba interfeței</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>Limba pentru WebNest și aplicațiile sale web. Site-urile își păstrează propria limbă.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>Dosar de sistem nesigur: </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>Limba interfeței a fost salvată. Se aplică la următoarea deschidere a WebNest și a fiecărei aplicații web.</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>Limbă a interfeței nevalidă</translation>
     </message>
 </context>
 <context>

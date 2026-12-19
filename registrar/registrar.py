@@ -160,6 +160,13 @@ class Registrar(dbus.service.Object):
             return 'Start address saved. It applies the next time the app opens.' if custom else 'Start address reset to the registered address.'
         return self.perform(sender, key, update)
 
+    @dbus.service.method(NAME, in_signature='ss', out_signature='s', sender_keyword='sender')
+    def SetLanguage(self, key, code, sender=None):
+        def update(reg):
+            reg.set_language(str(code))
+            return 'Interface language saved. It applies the next time WebNest and each web app are opened.'
+        return self.perform(sender, key, update)
+
     @dbus.service.method(NAME, in_signature='sssbbbbbs', out_signature='s', sender_keyword='sender')
     def Configure(self, key, ident, name, javascript, block_all, tracking, notch, immersive, options, sender=None):
         def configure(reg):

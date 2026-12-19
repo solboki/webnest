@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>100 % je výchozí hodnota. Změny snímkové frekvence se projeví při příštím spuštění; skutečná frekvence závisí na Gecko a displeji. Přiblížení dvěma prsty zůstává k dispozici.</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>Jazyk systému</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>Jazyk rozhraní</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>Jazyk aplikace WebNest a jejích webových aplikací. Weby si ponechávají vlastní jazyk.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>Nebezpečná systémová složka: </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>Jazyk rozhraní byl uložen. Projeví se při příštím otevření WebNest a každé webové aplikace.</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>Neplatný jazyk rozhraní</translation>
     </message>
 </context>
 <context>

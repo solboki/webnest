@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>100%가 기본값입니다. 프레임 속도 변경은 다음 실행 시 적용되며, 실제 FPS는 Gecko와 화면에 따라 달라집니다. 두 손가락 확대/축소는 계속 사용할 수 있습니다.</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>시스템 언어</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>인터페이스 언어</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>WebNest와 웹 앱의 언어입니다. 웹사이트는 자체 언어를 유지합니다.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>안전하지 않은 시스템 디렉터리: </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>인터페이스 언어를 저장했습니다. WebNest와 각 웹 앱을 다음에 열 때 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>잘못된 인터페이스 언어</translation>
     </message>
 </context>
 <context>

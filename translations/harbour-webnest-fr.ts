@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>100 % est la valeur d&apos;origine. La fréquence d&apos;images change au prochain lancement ; la fréquence réelle dépend de Gecko et de l&apos;écran. Le zoom par pincement reste disponible.</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>Langue du système</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>Langue de l&apos;interface</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>Langue de WebNest et de ses applications web. Les sites gardent leur propre langue.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>Dossier système dangereux : </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>Langue de l&apos;interface enregistrée. Elle s&apos;applique à la prochaine ouverture de WebNest et de chaque application web.</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>Langue de l&apos;interface non valide</translation>
     </message>
 </context>
 <context>

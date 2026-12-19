@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>100% là giá trị mặc định. Thay đổi tốc độ khung hình có hiệu lực ở lần mở tiếp theo; tốc độ thực tế phụ thuộc vào Gecko và màn hình. Bạn vẫn có thể thu phóng bằng hai ngón tay.</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>Ngôn ngữ hệ thống</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>Ngôn ngữ giao diện</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>Ngôn ngữ của WebNest và các ứng dụng web của nó. Các trang web vẫn giữ ngôn ngữ riêng.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>Thư mục hệ thống không an toàn: </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>Đã lưu ngôn ngữ giao diện. Ngôn ngữ này được áp dụng ở lần mở WebNest và từng ứng dụng web tiếp theo.</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>Ngôn ngữ giao diện không hợp lệ</translation>
     </message>
 </context>
 <context>

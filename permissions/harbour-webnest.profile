@@ -10,3 +10,4 @@ dbus-system.call org.webnest.Registrar1=org.webnest.Registrar1.SetIcon@/org/webn
 dbus-system.call org.webnest.Registrar1=org.webnest.Registrar1.ClearData@/org/webnest/Registrar1
 dbus-system.call org.webnest.Registrar1=org.webnest.Registrar1.Erase@/org/webnest/Registrar1
 dbus-system.call org.webnest.Registrar1=org.webnest.Registrar1.SetStartUrl@/org/webnest/Registrar1
+dbus-system.call org.webnest.Registrar1=org.webnest.Registrar1.SetLanguage@/org/webnest/Registrar1

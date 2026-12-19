@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>100 % yra numatytoji reikšmė. Kadrų dažnio pakeitimai įsigalios kitą kartą paleidus; tikrasis dažnis priklauso nuo Gecko ir ekrano. Mastelį ir toliau galima keisti dviem pirštais.</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>Sistemos kalba</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>Sąsajos kalba</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>WebNest ir jos žiniatinklio programų kalba. Svetainės išlaiko savo kalbą.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>Nesaugus sistemos aplankas: </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>Sąsajos kalba įrašyta. Ji įsigalios kitą kartą atvėrus WebNest ir kiekvieną žiniatinklio programą.</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>Netinkama sąsajos kalba</translation>
     </message>
 </context>
 <context>

@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>القيمة الافتراضية هي 100%. يسري تغيير معدل الإطارات عند التشغيل التالي، ويعتمد المعدل الفعلي على Gecko والشاشة. يبقى التكبير بإصبعين متاحًا.</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>لغة النظام</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>لغة الواجهة</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>لغة WebNest وتطبيقات الويب التابعة له. تحتفظ المواقع بلغتها الخاصة.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>مجلد نظام غير آمن: </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>تم حفظ لغة الواجهة. تُطبَّق عند الفتح التالي لـ WebNest ولكل تطبيق ويب.</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>لغة الواجهة غير صالحة</translation>
     </message>
 </context>
 <context>

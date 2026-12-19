@@ -710,6 +710,18 @@
         <source>100% is the native default. Frame-rate changes apply at next launch; actual FPS depends on Gecko and the display. Pinch zoom remains available.</source>
         <translation>% 100 da balio lehenetsia. Fotograma-tasaren aldaketak hurrengo abioan aplikatuko dira; benetako FPSak Gecko-ren eta pantailaren araberakoak dira. Bi hatzekin zooma egin daiteke oraindik.</translation>
     </message>
+    <message>
+        <source>System language</source>
+        <translation>Sistemaren hizkuntza</translation>
+    </message>
+    <message>
+        <source>Interface language</source>
+        <translation>Interfazearen hizkuntza</translation>
+    </message>
+    <message>
+        <source>Language of WebNest and its web apps. Websites keep their own language.</source>
+        <translation>WebNest-en eta bere web-aplikazioen hizkuntza. Webguneek beren hizkuntza mantentzen dute.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>
@@ -1032,6 +1044,14 @@
     <message>
         <source>Unsafe system directory: </source>
         <translation>Sistemaren karpeta ez da segurua: </translation>
+    </message>
+    <message>
+        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
+        <translation>Interfazearen hizkuntza gorde da. WebNest eta web-aplikazio bakoitza hurrengoan irekitzean aplikatuko da.</translation>
+    </message>
+    <message>
+        <source>Invalid interface language</source>
+        <translation>Interfazearen hizkuntza baliogabea</translation>
     </message>
 </context>
 <context>
