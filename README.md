@@ -25,7 +25,7 @@ See [the full installation guide](docs/DEPENDENCIES.md) for the six individual p
 
 ## Using WebNest
 
-**Language:** WebNest’s own interface and messages are in English. There is currently no translation framework or language selector. Native Sailfish components, Gecko-generated messages and website content follow their own settings; WebNest does not override the system locale or the engine’s website language preferences.
+**Language:** WebNest’s own interface and messages follow the system language, with translations into 46 languages besides the British English source; see [Interface languages](docs/LANGUAGES.md). There is no separate language selector. Native Sailfish components, Gecko-generated messages and website content follow their own settings; WebNest does not override the system locale or the engine’s website language preferences.
 
 ![Illustrated workflow: add, configure and launch a web app, then remove it from the manager](docs/assets/lifecycle.svg)
 

@@ -11,6 +11,7 @@ This guide describes the 0.3.0 RC1 source, not a proposed redesign. The revised 
 | Path | Responsibility / where to begin |
 | --- | --- |
 | [`src/main.cpp`](../src/main.cpp) | Shared executable entry point, identity and preflight, C++ QML backends, app lifecycle. Start at `main()`, then `Manager`, `BrowserActions`. |
+| [`src/language.h`](../src/language.h), [`translations/`](../translations) | Choice of the interface language and the catalogues; see [Interface languages](LANGUAGES.md). |
 | [`src/icondiscovery.h`](../src/icondiscovery.h) | `IconDiscovery`: bounded HTTPS discovery, manifest/favicon candidates and raster conversion in the unprivileged manager. |
 | [`qml/Manager.qml`](../qml/Manager.qml) | Main form, app list, expandable settings, confirmation flow and status. |
 | [`qml/Runtime.qml`](../qml/Runtime.qml) | Per-app `ApplicationWindow`, native covers, page stack and fail-closed initial page. |
