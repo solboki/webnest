@@ -1046,8 +1046,8 @@
         <translation>Nedroša sistēmas mape: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Saskarnes valoda saglabāta. Tā stāsies spēkā, kad WebNest un katra tīmekļa lietotne tiks atvērta nākamreiz.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Saskarnes valoda saglabāta. Tīmekļa lietotnes to izmantos nākamajā atvēršanas reizē.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

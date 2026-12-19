@@ -1046,8 +1046,8 @@
         <translation>Pasta do sistema não segura: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Idioma da interface guardado. Aplica-se na próxima vez que o WebNest e cada aplicação web forem abertos.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Idioma da interface guardado. As aplicações web irão usá-lo na próxima vez que forem abertas.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

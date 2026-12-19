@@ -1046,8 +1046,8 @@
         <translation>Sistemaren karpeta ez da segurua: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Interfazearen hizkuntza gorde da. WebNest eta web-aplikazio bakoitza hurrengoan irekitzean aplikatuko da.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Interfazearen hizkuntza gorde da. Web-aplikazioek hurrengoan irekitzean erabiliko dute.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

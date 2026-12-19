@@ -1046,8 +1046,8 @@
         <translation>系统目录不安全： </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>界面语言已保存。下次打开 WebNest 和各网页应用时生效。</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>界面语言已保存。网页应用将在下次打开时使用。</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

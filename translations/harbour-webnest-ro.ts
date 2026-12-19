@@ -1046,8 +1046,8 @@
         <translation>Dosar de sistem nesigur: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Limba interfeței a fost salvată. Se aplică la următoarea deschidere a WebNest și a fiecărei aplicații web.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Limba interfeței a fost salvată. Aplicațiile web o vor folosi la următoarea deschidere.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

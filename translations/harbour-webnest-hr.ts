@@ -1046,8 +1046,8 @@
         <translation>Nesigurna mapa sustava: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Jezik sučelja je spremljen. Primjenjuje se pri sljedećem otvaranju aplikacije WebNest i svake web-aplikacije.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Jezik sučelja je spremljen. Web-aplikacije koristit će ga pri sljedećem otvaranju.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

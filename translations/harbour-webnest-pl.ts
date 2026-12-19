@@ -1046,8 +1046,8 @@
         <translation>Niebezpieczny folder systemowy: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Zapisano język interfejsu. Zacznie obowiązywać przy następnym otwarciu WebNest i każdej aplikacji internetowej.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Zapisano język interfejsu. Aplikacje internetowe użyją go przy następnym otwarciu.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

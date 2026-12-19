@@ -31,7 +31,7 @@ const char *const registrarMessages[] = {
     QT_TRANSLATE_NOOP("Registrar", "Invalid generated runtime file"),
     QT_TRANSLATE_NOOP("Registrar", "Invalid icon dimensions"),
     QT_TRANSLATE_NOOP("Registrar", "Invalid icon revision"),
-    QT_TRANSLATE_NOOP("Registrar", "Interface language saved. It applies the next time WebNest and each web app are opened."),
+    QT_TRANSLATE_NOOP("Registrar", "Interface language saved. Web apps use it the next time they are opened."),
     QT_TRANSLATE_NOOP("Registrar", "Invalid installed metadata"),
     QT_TRANSLATE_NOOP("Registrar", "Invalid interface language"),
     QT_TRANSLATE_NOOP("Registrar", "Invalid options payload"),

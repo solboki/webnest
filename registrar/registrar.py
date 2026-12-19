@@ -164,7 +164,7 @@ class Registrar(dbus.service.Object):
     def SetLanguage(self, key, code, sender=None):
         def update(reg):
             reg.set_language(str(code))
-            return 'Interface language saved. It applies the next time WebNest and each web app are opened.'
+            return 'Interface language saved. Web apps use it the next time they are opened.'
         return self.perform(sender, key, update)
 
     @dbus.service.method(NAME, in_signature='sssbbbbbs', out_signature='s', sender_keyword='sender')

@@ -1046,8 +1046,8 @@
         <translation>असुरक्षित सिस्टम डायरेक्टरी: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>इंटरफ़ेस की भाषा सहेजी गई। WebNest और हर वेब ऐप को अगली बार खोलने पर यह लागू होगी।</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>इंटरफ़ेस की भाषा सहेजी गई। वेब ऐप अगली बार खुलने पर इसका उपयोग करेंगे।</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

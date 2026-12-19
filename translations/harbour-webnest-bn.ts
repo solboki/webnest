@@ -1046,8 +1046,8 @@
         <translation>অনিরাপদ সিস্টেম ফোল্ডার: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>ইন্টারফেসের ভাষা সংরক্ষিত হয়েছে। পরের বার WebNest ও প্রতিটি ওয়েব অ্যাপ খুললে এটি কার্যকর হবে।</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>ইন্টারফেসের ভাষা সংরক্ষিত হয়েছে। ওয়েব অ্যাপগুলো পরের বার খোলার সময় এটি ব্যবহার করবে।</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

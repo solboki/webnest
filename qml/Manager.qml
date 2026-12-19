@@ -2,6 +2,17 @@ import QtQuick 2.0
 import Sailfish.Silica 1.0
 
 ApplicationWindow {
+    id: window
+    // Qt 5.6 cannot retranslate live bindings: after a language change the
+    // manager page is built again, keeping the result message.
+    property string reloadMessage: ""
+    property bool reloadWanted: false
+    function reloadPages() {
+        if (!reloadWanted || pageStack.busy) return
+        reloadWanted = false
+        pageStack.replaceAbove(null, initialPage, {result: reloadMessage}, PageStackAction.Immediate)
+    }
+    Connections { target: pageStack; onBusyChanged: window.reloadPages() }
     allowedOrientations: defaultAllowedOrientations
     cover: Component { CoverBackground { Label { anchors.centerIn: parent; text: "WebNest" } } }
     initialPage: Component {
@@ -48,6 +59,8 @@ ApplicationWindow {
                 languageRows = rows
                 refresh()
             }
+            // Leaves this signal handler before the page that owns it is replaced.
+            Timer { id: reloadTimer; interval: 1; onTriggered: window.reloadPages() }
             Component {
                 id: languagePage
                 Page {
@@ -76,6 +89,7 @@ ApplicationWindow {
                 target: managerBackend
                 onFinished: {
                     page.result = message
+                    if (success && page.pending === "language") { page.pending=""; window.reloadMessage=message; window.reloadWanted=true; reloadTimer.start(); return }
                     if (success && page.pending === "add") { nameField.text=""; urlField.text=""; scripts.checked=false; page.adding=false }
                     if(success && (page.pending === "erase" || page.pending === "remove")) page.expanded=""
                     page.pending=""; page.confirmAction=""; page.refresh()

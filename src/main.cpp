@@ -69,6 +69,17 @@ QString languageFileFor(const QString &exe) {
     return exe==QStringLiteral("harbour-webnest") ? regPath+QStringLiteral("/language")
                                                   : QStringLiteral("/usr/share/")+exe+QStringLiteral("/language");
 }
+// Loads the catalogue for the current choice; called again by the manager
+// when the choice changes, so that its own page can be rebuilt at once.
+void applyInterfaceLanguage(const QString &exe) {
+    static QTranslator *translator=nullptr;
+    if (translator) { QCoreApplication::removeTranslator(translator); delete translator; translator=nullptr; }
+    const QString language=chosenInterfaceLanguage(languagePreference(languageFileFor(exe)),QLocale().name());
+    if (language.isEmpty()) return;
+    translator=new QTranslator(QCoreApplication::instance());
+    if (translator->load(QStringLiteral(":/translations/harbour-webnest-")+language+QStringLiteral(".qm")))
+        QCoreApplication::installTranslator(translator);
+}
 QJsonObject readObject(const QString &path) {
     QFileInfo info(path);
     if (info.isSymLink() || !info.isFile() || info.size() > 8192) return QJsonObject();
@@ -369,7 +380,11 @@ private:
                 else emit finished(true,tr("App added. Open it from the app grid."));
             } else if(method==QStringLiteral("SetIcon") && m_addingIcon) {
                 m_addingIcon=false; emit finished(true,tr("App added with website icon."));
-            } else emit finished(true,registrarText(reply.value()));
+            } else {
+                // Reply in the new language; the page rebuilds itself on it.
+                if(method==QStringLiteral("SetLanguage")) applyInterfaceLanguage(QStringLiteral("harbour-webnest"));
+                emit finished(true,registrarText(reply.value()));
+            }
             w->deleteLater();
         });
     }
@@ -461,10 +476,7 @@ int main(int argc,char **argv) {
     // Translations are compiled into the executable: each generated app runs
     // a copy of it and its sandbox only sees its own system directory.
     const QString exe=QFileInfo(QCoreApplication::applicationFilePath()).fileName();
-    QTranslator translator;
-    const QString language=chosenInterfaceLanguage(languagePreference(languageFileFor(exe)),QLocale().name());
-    if (!language.isEmpty() && translator.load(QStringLiteral(":/translations/harbour-webnest-")+language+QStringLiteral(".qm")))
-        app->installTranslator(&translator);
+    applyInterfaceLanguage(exe);
     const QString id=QCoreApplication::applicationName();
     const bool manager=exe==QStringLiteral("harbour-webnest") && id==QStringLiteral("Manager");
     const bool identityOk=QCoreApplication::organizationName()==org &&

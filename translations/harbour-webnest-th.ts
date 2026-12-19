@@ -1046,8 +1046,8 @@
         <translation>ไดเรกทอรีระบบไม่ปลอดภัย: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>บันทึกภาษาของอินเทอร์เฟซแล้ว จะมีผลเมื่อเปิด WebNest และเว็บแอปแต่ละตัวครั้งถัดไป</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>บันทึกภาษาของอินเทอร์เฟซแล้ว เว็บแอปจะใช้ภาษานี้เมื่อเปิดครั้งถัดไป</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

@@ -1046,8 +1046,8 @@
         <translation>Cartafol do sistema non seguro: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Idioma da interface gardado. Aplicarase a próxima vez que se abran WebNest e cada aplicación web.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Idioma da interface gardado. As aplicacións web usarano a próxima vez que se abran.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

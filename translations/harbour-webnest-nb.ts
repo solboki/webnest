@@ -1046,8 +1046,8 @@
         <translation>Usikker systemmappe: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Språket i grensesnittet er lagret. Det gjelder neste gang WebNest og hver nettapp åpnes.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Språket i grensesnittet er lagret. Nettappene bruker det neste gang de åpnes.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

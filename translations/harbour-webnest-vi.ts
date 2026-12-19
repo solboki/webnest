@@ -1046,8 +1046,8 @@
         <translation>Thư mục hệ thống không an toàn: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Đã lưu ngôn ngữ giao diện. Ngôn ngữ này được áp dụng ở lần mở WebNest và từng ứng dụng web tiếp theo.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Đã lưu ngôn ngữ giao diện. Các ứng dụng web sẽ dùng ngôn ngữ này ở lần mở tiếp theo.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

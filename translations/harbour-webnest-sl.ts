@@ -1046,8 +1046,8 @@
         <translation>Nevarna sistemska mapa: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Jezik vmesnika je shranjen. Veljati začne, ko se WebNest in posamezna spletna aplikacija naslednjič odpreta.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Jezik vmesnika je shranjen. Spletne aplikacije ga bodo uporabile ob naslednjem odprtju.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

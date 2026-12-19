@@ -1046,8 +1046,8 @@
         <translation>Güvenli olmayan sistem klasörü: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Arayüz dili kaydedildi. WebNest ve her web uygulaması bir sonraki açılışta bu dili kullanır.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Arayüz dili kaydedildi. Web uygulamaları bir sonraki açılışta bu dili kullanır.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

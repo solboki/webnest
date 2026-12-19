@@ -1046,8 +1046,8 @@
         <translation>غیر محفوظ سسٹم فولڈر: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>انٹرفیس کی زبان محفوظ ہو گئی۔ اگلی بار WebNest اور ہر ویب ایپ کھولنے پر لاگو ہوگی۔</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>انٹرفیس کی زبان محفوظ ہو گئی۔ ویب ایپس اگلی بار کھلنے پر اسے استعمال کریں گی۔</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

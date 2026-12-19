@@ -1046,8 +1046,8 @@
         <translation>Direktori sistem tidak selamat: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Bahasa antara muka disimpan. Ia berkuat kuasa apabila WebNest dan setiap aplikasi web dibuka seterusnya.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Bahasa antara muka disimpan. Aplikasi web akan menggunakannya apabila dibuka seterusnya.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

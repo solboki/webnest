@@ -1046,8 +1046,8 @@
         <translation>システムディレクトリが安全ではありません： </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>インターフェースの言語を保存しました。WebNestと各ウェブアプリを次に開いたときに適用されます。</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>インターフェースの言語を保存しました。ウェブアプリには次に開いたときに適用されます。</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

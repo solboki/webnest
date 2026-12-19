@@ -1046,8 +1046,8 @@
         <translation>Unsicheres Systemverzeichnis: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Sprache der Oberfläche gespeichert. Sie gilt, sobald WebNest und die einzelnen Web-Apps das nächste Mal geöffnet werden.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Sprache der Oberfläche gespeichert. Web-Apps verwenden sie ab dem nächsten Öffnen.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

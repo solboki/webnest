@@ -1046,8 +1046,8 @@
         <translation>Небезбедан системски директоријум: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Језик интерфејса је сачуван. Примењује се при следећем отварању апликације WebNest и сваке веб-апликације.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Језик интерфејса је сачуван. Веб-апликације ће га користити при следећем отварању.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

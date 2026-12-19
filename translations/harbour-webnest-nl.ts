@@ -1046,8 +1046,8 @@
         <translation>Onveilige systeemmap: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Taal van de interface opgeslagen. Deze geldt zodra WebNest en elke webapp opnieuw worden geopend.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Taal van de interface opgeslagen. Webapps gebruiken deze zodra ze opnieuw worden geopend.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

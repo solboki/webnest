@@ -1046,8 +1046,8 @@
         <translation>Järjestelmäkansio ei ole turvallinen: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Käyttöliittymän kieli tallennettu. Se tulee voimaan, kun WebNest ja kukin verkkosovellus avataan seuraavan kerran.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Käyttöliittymän kieli tallennettu. Verkkosovellukset käyttävät sitä, kun ne avataan seuraavan kerran.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

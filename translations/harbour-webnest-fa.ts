@@ -1046,8 +1046,8 @@
         <translation>پوشه سیستمی ناامن: </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>زبان رابط کاربری ذخیره شد. دفعهٔ بعد که WebNest و هر برنامهٔ وب باز شوند اعمال می‌شود.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>زبان رابط کاربری ذخیره شد. برنامه‌های وب دفعهٔ بعد که باز شوند از آن استفاده می‌کنند.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>

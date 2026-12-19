@@ -1046,8 +1046,8 @@
         <translation>Dossier système dangereux : </translation>
     </message>
     <message>
-        <source>Interface language saved. It applies the next time WebNest and each web app are opened.</source>
-        <translation>Langue de l&apos;interface enregistrée. Elle s&apos;applique à la prochaine ouverture de WebNest et de chaque application web.</translation>
+        <source>Interface language saved. Web apps use it the next time they are opened.</source>
+        <translation>Langue de l&apos;interface enregistrée. Les applications web l&apos;utiliseront à leur prochaine ouverture.</translation>
     </message>
     <message>
         <source>Invalid interface language</source>
