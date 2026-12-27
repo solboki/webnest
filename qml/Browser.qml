@@ -211,7 +211,7 @@ WebViewPage {
         z: 2; anchors.bottom: page.showToolbar ? toolbar.top : parent.bottom; anchors.bottomMargin: page.showToolbar ? 0 : page.safeBottom; anchors.left: parent.left
         width: parent.width * Math.max(0, Math.min(100, web.loadProgress))/100
         height: Math.max(2, Theme.paddingSmall/4)
-        color: Theme.highlightColor; visible: web.loading && page.settingsReady
+        color: Theme.highlightColor; visible: web.loading && web.loadProgress<100 && page.settingsReady
     }
     Rectangle {
         z: 20; anchors.fill: parent; visible: page.navigationBlocked || page.pendingShare.length>0
@@ -347,7 +347,18 @@ WebViewPage {
             downloadsEnabled: siteDownloads
             url: page.initialDocument
             onVisibleChanged: if (page.settingsReady) page.syncForeground()
+            // Sailfish's WebView spins a large indicator over the page for as
+            // long as it loads, and some sites never stop loading (adverts,
+            // trackers). Keep it only until the page shows something.
+            function quietenBusyIndicator() {
+                for (var i=0; i<web.children.length; i++) {
+                    var item=web.children[i]
+                    if (item.hasOwnProperty("running") && item.hasOwnProperty("size"))
+                        item.visible=Qt.binding(function() { return web.loading && !web.painted && web.loadProgress<100 })
+                }
+            }
             Component.onCompleted: {
+                quietenBusyIndicator()
                 WebEngineSettings.setPreference("gfx.webrender.compositor", false, WebEngineSettings.BoolPref)
                 WebEngineSettings.setPreference("gfx.webrender.compositor.force-enabled", false, WebEngineSettings.BoolPref)
                 WebEngineSettings.setPreference("layers.acceleration.disabled", false, WebEngineSettings.BoolPref)
