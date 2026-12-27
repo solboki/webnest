@@ -722,6 +722,14 @@
         <source>Language of WebNest and its web apps. Websites keep their own language.</source>
         <translation>Γλώσσα του WebNest και των εφαρμογών web του. Οι ιστότοποι διατηρούν τη δική τους γλώσσα.</translation>
     </message>
+    <message>
+        <source>Block adverts</source>
+        <translation>Αποκλεισμός διαφημίσεων</translation>
+    </message>
+    <message>
+        <source>Stop requests to well-known advertising servers and hide the spaces they leave. Some sites may object.</source>
+        <translation>Σταματά τα αιτήματα προς γνωστούς διακομιστές διαφημίσεων και κρύβει τα κενά που αφήνουν. Ορισμένοι ιστότοποι ίσως αντιδράσουν.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>

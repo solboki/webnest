@@ -57,7 +57,7 @@ OPTIONAL_PERMISSIONS = {
 }
 OPTIONS_DEFAULTS = dict.fromkeys(OPTIONAL_PERMISSIONS, False)
 FILE_GRANTS = ('allowDownloads', 'allowPictures', 'allowDocuments', 'allowMusic', 'allowVideos')
-OPTIONS_DEFAULTS.update(frameRate=-1, pageZoom=100, textZoom=100, coverMode="private", pickerCompatibility=False, allowExternalNavigation=False, hideToolbar=False, colorScheme="auto")
+OPTIONS_DEFAULTS.update(frameRate=-1, pageZoom=100, textZoom=100, coverMode="private", pickerCompatibility=False, allowExternalNavigation=False, hideToolbar=False, colorScheme="auto", blockAds=False)
 
 
 def validate_options(options, require_all=False):
@@ -69,6 +69,8 @@ def validate_options(options, require_all=False):
         raise ValueError('Invalid external navigation option')
     if 'hideToolbar' in options and type(options['hideToolbar']) is not bool:
         raise ValueError('Invalid toolbar option')
+    if 'blockAds' in options and type(options['blockAds']) is not bool:
+        raise ValueError('Invalid advert blocking option')
     if 'pickerCompatibility' in options:
         if type(options['pickerCompatibility']) is not bool:
             raise ValueError('Invalid picker compatibility option')
@@ -394,6 +396,7 @@ class Registry:
                     (base / 'qml' / (exe + '.qml'), (self.payload / 'Runtime.qml').read_bytes(), 0o644),
                     (base / 'qml/Browser.qml', (self.payload / 'Browser.qml').read_bytes(), 0o644),
                     (base / 'qml/ExternalLinks.js', (self.payload / 'ExternalLinks.js').read_bytes(), 0o644),
+                    (base / 'qml/AdBlock.js', (self.payload / 'AdBlock.js').read_bytes(), 0o644),
                     (base / LANGUAGE_FILE, (self.language() + '\n').encode('ascii'), 0o644),
                     (base / 'site.json', encode(item), 0o644), (record, encode(item), 0o644)]
         png = icon_png(name, url)
@@ -431,7 +434,8 @@ class Registry:
                     (profile, self.payload / 'runtime.profile', 0o644),
                     (base / 'qml' / (exe + '.qml'), self.payload / 'Runtime.qml', 0o644),
                     (base / 'qml/Browser.qml', self.payload / 'Browser.qml', 0o644),
-                    (base / 'qml/ExternalLinks.js', self.payload / 'ExternalLinks.js', 0o644)):
+                    (base / 'qml/ExternalLinks.js', self.payload / 'ExternalLinks.js', 0o644),
+                    (base / 'qml/AdBlock.js', self.payload / 'AdBlock.js', 0o644)):
                 data = self.runtime_profile(item) if target == profile else source.read_bytes()
                 if target.is_symlink() or (target.exists() and not target.is_file()):
                     raise ValueError('Invalid generated runtime file')
@@ -543,10 +547,10 @@ class Registry:
         require_trusted_dir(base / 'qml', self.root)
         if set(x.name for x in base.iterdir()) - {'qml','site.json','cover-icon.png',LANGUAGE_FILE,STOP_FILE}:
             raise ValueError('Unexpected file in generated app directory; nothing removed')
-        if set(x.name for x in (base/'qml').iterdir()) - {exe+'.qml','Browser.qml','ExternalLinks.js',*RETIRED_SCRIPTS}:
+        if set(x.name for x in (base/'qml').iterdir()) - {exe+'.qml','Browser.qml','ExternalLinks.js','AdBlock.js',*RETIRED_SCRIPTS}:
             raise ValueError('Unexpected QML file; nothing removed')
         for path in (desktop, profile, binary, base/'cover-icon.png', base/'site.json', base/LANGUAGE_FILE,
-                     base/'qml'/(exe+'.qml'), base/'qml/Browser.qml', base/'qml/ExternalLinks.js', *(base/'qml'/n for n in RETIRED_SCRIPTS),
+                     base/'qml'/(exe+'.qml'), base/'qml/Browser.qml', base/'qml/ExternalLinks.js', base/'qml/AdBlock.js', *(base/'qml'/n for n in RETIRED_SCRIPTS),
                      self.reg/icon_filename(item), record):
             if os.path.lexists(path):
                 s = path.lstat()
@@ -563,7 +567,7 @@ class Registry:
         exe, base, binary, profile, desktop, record = self.paths(ident)
         # No recursive root deletion. Leave the close marker until the runtime
         # binary and metadata are gone; any racing new runtime must fail closed.
-        for p in (desktop, profile, binary, base/'cover-icon.png', base/'site.json', base/LANGUAGE_FILE, base/'qml'/(exe+'.qml'), base/'qml/Browser.qml', base/'qml/ExternalLinks.js', *(base/'qml'/n for n in RETIRED_SCRIPTS), base/STOP_FILE):
+        for p in (desktop, profile, binary, base/'cover-icon.png', base/'site.json', base/LANGUAGE_FILE, base/'qml'/(exe+'.qml'), base/'qml/Browser.qml', base/'qml/ExternalLinks.js', base/'qml/AdBlock.js', *(base/'qml'/n for n in RETIRED_SCRIPTS), base/STOP_FILE):
             p.unlink(missing_ok=True)
         (base/'qml').rmdir()
         base.rmdir()

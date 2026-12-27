@@ -722,6 +722,14 @@
         <source>Language of WebNest and its web apps. Websites keep their own language.</source>
         <translation>Lugha ya WebNest na programu zake za wavuti. Tovuti hubaki na lugha zake.</translation>
     </message>
+    <message>
+        <source>Block adverts</source>
+        <translation>Zuia matangazo</translation>
+    </message>
+    <message>
+        <source>Stop requests to well-known advertising servers and hide the spaces they leave. Some sites may object.</source>
+        <translation>Husimamisha maombi kwa seva za matangazo zinazojulikana na huficha nafasi zinazobaki. Baadhi ya tovuti zinaweza kupinga.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>

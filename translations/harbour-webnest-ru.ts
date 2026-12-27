@@ -722,6 +722,14 @@
         <source>Language of WebNest and its web apps. Websites keep their own language.</source>
         <translation>Язык WebNest и его веб-приложений. Сайты сохраняют свой язык.</translation>
     </message>
+    <message>
+        <source>Block adverts</source>
+        <translation>Блокировать рекламу</translation>
+    </message>
+    <message>
+        <source>Stop requests to well-known advertising servers and hide the spaces they leave. Some sites may object.</source>
+        <translation>Останавливает запросы к известным рекламным серверам и скрывает оставшиеся пустые места. Некоторые сайты могут возражать.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>

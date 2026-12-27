@@ -16,6 +16,7 @@ This guide describes the 0.3.0 RC1 source, not a proposed redesign. The revised 
 | [`qml/Manager.qml`](../qml/Manager.qml) | Main form, app list, expandable settings, confirmation flow and status. |
 | [`qml/Runtime.qml`](../qml/Runtime.qml) | Per-app `ApplicationWindow`, native covers, page stack and fail-closed initial page. |
 | [`qml/Browser.qml`](../qml/Browser.qml) | Single Gecko `WebView`, viewport, toolbar, link confirmation, native picker/stack integration, sharing, zoom and preferences. |
+| [`qml/AdBlock.js`](../qml/AdBlock.js) | Frame script of the optional advert blocking: cancels requests to listed advertising hosts and hides the emptied spaces. |
 | [`qml/ExternalLinks.js`](../qml/ExternalLinks.js) | Top-level frame hook for external link candidates in restricted navigation mode. |
 | [`tools/webnestctl`](../tools/webnestctl) | Registry operations, input schema, generated files, ownership and locking, private-profile workers, lifecycle CLI. Main entry: `main()`; core: `Registry`. |
 | [`registrar/registrar.py`](../registrar/registrar.py) | On-demand root D-Bus service; `Registrar.authorize`, `perform`, typed management methods. |

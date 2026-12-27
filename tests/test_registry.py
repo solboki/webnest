@@ -23,7 +23,7 @@ class RegistryTests(unittest.TestCase):
         for p in (self.reg.bin, self.reg.reg, self.reg.payload, self.reg.profiles, self.reg.share / 'applications'):
             p.mkdir(parents=True, exist_ok=True)
         (self.reg.bin/'harbour-webnest').write_bytes(b'fake binary')
-        for fname, source in [('runtime.profile','permissions/runtime.profile'),('Runtime.qml','qml/Runtime.qml'),('Browser.qml','qml/Browser.qml'),('ExternalLinks.js','qml/ExternalLinks.js')]:
+        for fname, source in [('runtime.profile','permissions/runtime.profile'),('Runtime.qml','qml/Runtime.qml'),('Browser.qml','qml/Browser.qml'),('ExternalLinks.js','qml/ExternalLinks.js'),('AdBlock.js','qml/AdBlock.js')]:
             (self.reg.payload/fname).write_bytes((src/source).read_bytes())
 
     def test_two_unique_identities_and_exact_permissions(self):
@@ -291,6 +291,22 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(self.reg.language(),'system')
         (base/'language').unlink(); (base/'language').symlink_to('/etc/passwd')
         with self.assertRaises(ValueError): self.reg.set_language('de')
+
+    def test_advert_blocking_option_and_script(self):
+        self.assertFalse(w.OPTIONS_DEFAULTS['blockAds'])
+        a=self.reg.create('First','https://example.org/')
+        script=self.reg.paths(a['id'])[1]/'qml/AdBlock.js'
+        self.assertEqual(script.read_bytes(),(src/'qml/AdBlock.js').read_bytes())
+        updated=self.reg.configure(a['id'],a['name'],True,False,False,True,False,dict(w.OPTIONS_DEFAULTS,blockAds=True))
+        self.assertTrue(updated['blockAds'])
+        for bad in ('true',1,None):
+            with self.assertRaises(ValueError): w.validate_options({'blockAds':bad})
+        # An app made by an earlier version gets the script at the next repair.
+        script.unlink()
+        self.reg.refresh()
+        self.assertEqual(script.read_bytes(),(src/'qml/AdBlock.js').read_bytes())
+        self.reg.remove(a['id'])
+        self.assertFalse(script.parent.exists())
 
     def test_refresh_preserves_identity_and_user_profile(self):
         a=self.reg.create('Old','https://example.org/',True)

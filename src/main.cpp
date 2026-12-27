@@ -546,6 +546,7 @@ int main(int argc,char **argv) {
         view->rootContext()->setContextProperty(QStringLiteral("siteScripts"),scripts);
         view->rootContext()->setContextProperty(QStringLiteral("siteBlockAll"),blockAll);
         view->rootContext()->setContextProperty(QStringLiteral("siteTracking"),tracking);
+        view->rootContext()->setContextProperty(QStringLiteral("siteBlockAds"),site.value(QStringLiteral("blockAds")).toBool(false));
         view->rootContext()->setContextProperty(QStringLiteral("siteFrameRate"),frameRate);
         view->rootContext()->setContextProperty(QStringLiteral("sitePageZoom"),pageZoom);
         view->rootContext()->setContextProperty(QStringLiteral("siteTextZoom"),textZoom);

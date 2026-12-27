@@ -722,6 +722,14 @@
         <source>Language of WebNest and its web apps. Websites keep their own language.</source>
         <translation>WebNest 及其網頁應用程式的語言。網站仍會使用各自的語言。</translation>
     </message>
+    <message>
+        <source>Block adverts</source>
+        <translation>封鎖廣告</translation>
+    </message>
+    <message>
+        <source>Stop requests to well-known advertising servers and hide the spaces they leave. Some sites may object.</source>
+        <translation>阻止向已知廣告伺服器發出的請求，並隱藏留下的空白。部分網站可能會提出異議。</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>

@@ -722,6 +722,14 @@
         <source>Language of WebNest and its web apps. Websites keep their own language.</source>
         <translation>Ngôn ngữ của WebNest và các ứng dụng web của nó. Các trang web vẫn giữ ngôn ngữ riêng.</translation>
     </message>
+    <message>
+        <source>Block adverts</source>
+        <translation>Chặn quảng cáo</translation>
+    </message>
+    <message>
+        <source>Stop requests to well-known advertising servers and hide the spaces they leave. Some sites may object.</source>
+        <translation>Dừng các yêu cầu tới máy chủ quảng cáo đã biết và ẩn các khoảng trống còn lại. Một số trang web có thể phản đối.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>

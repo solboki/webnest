@@ -722,6 +722,14 @@
         <source>Language of WebNest and its web apps. Websites keep their own language.</source>
         <translation>WebNestin ja sen verkkosovellusten kieli. Verkkosivustot käyttävät omaa kieltään.</translation>
     </message>
+    <message>
+        <source>Block adverts</source>
+        <translation>Estä mainokset</translation>
+    </message>
+    <message>
+        <source>Stop requests to well-known advertising servers and hide the spaces they leave. Some sites may object.</source>
+        <translation>Pysäyttää pyynnöt tunnetuille mainospalvelimille ja piilottaa tyhjiksi jäävät alueet. Jotkin sivustot voivat vastustaa tätä.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>

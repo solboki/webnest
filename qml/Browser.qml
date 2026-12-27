@@ -389,6 +389,11 @@ WebViewPage {
                         web.loadFrameScript(Qt.resolvedUrl("ExternalLinks.js"))
                     } catch(e) { console.warn("WebNest: link hook unavailable; native navigation guard retained") }
                 }
+                // Optional and independent of the link hook above.
+                if (siteBlockAds) {
+                    try { web.loadFrameScript(Qt.resolvedUrl("AdBlock.js")) }
+                    catch(e) { console.warn("WebNest: advert blocking unavailable") }
+                }
                 WebEngineSettings.setPreference("signon.rememberSignons", false, WebEngineSettings.BoolPref)
                 WebEngineSettings.setPreference("dom.security.https_only_mode", true, WebEngineSettings.BoolPref)
                 page.settingsReady = true

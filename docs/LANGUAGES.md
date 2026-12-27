@@ -5,52 +5,52 @@ WebNest follows the system language, unless another one is chosen with the **Int
 | Code | Language | Translated texts |
 | --- | --- | ---: |
 | en | English | Source language |
-| ar | العربية | 274 |
-| eu | Euskara | 274 |
-| bn | বাংলা | 274 |
-| bg | Български | 274 |
-| ca | Català | 274 |
-| zh-Hans | 普通话（简体） | 274 |
-| zh-Hant | 國語（繁體・台灣） | 274 |
-| zh-HK | 中文（繁體・香港） | 274 |
-| yue | 粵語 | 274 |
-| hr | Hrvatski | 274 |
-| cs | Čeština | 274 |
-| da | Dansk | 274 |
-| nl | Nederlands | 274 |
-| et | Eesti | 274 |
-| fi | Suomi | 274 |
-| fr | Français | 274 |
-| gl | Galego | 274 |
-| de | Deutsch | 274 |
-| el | Ελληνικά | 274 |
-| he | עברית | 274 |
-| hi | हिन्दी | 274 |
-| hu | Magyar | 274 |
-| id | Bahasa Indonesia | 274 |
-| it | Italiano | 274 |
-| ja | 日本語 | 274 |
-| ko | 한국어 | 274 |
-| lv | Latviešu | 274 |
-| lt | Lietuvių | 274 |
-| ms | Bahasa Melayu | 274 |
-| nb | Norsk bokmål | 274 |
-| fa | فارسی | 274 |
-| pl | Polski | 274 |
-| pt | Português | 274 |
-| ro | Română | 274 |
-| ru | Русский | 274 |
-| sr | Српски | 274 |
-| sk | Slovenčina | 274 |
-| sl | Slovenščina | 274 |
-| es | Español | 274 |
-| sw | Kiswahili | 274 |
-| sv | Svenska | 274 |
-| th | ไทย | 274 |
-| tr | Türkçe | 274 |
-| uk | Українська | 274 |
-| ur | اردو | 274 |
-| vi | Tiếng Việt | 274 |
+| ar | العربية | 276 |
+| eu | Euskara | 276 |
+| bn | বাংলা | 276 |
+| bg | Български | 276 |
+| ca | Català | 276 |
+| zh-Hans | 普通话（简体） | 276 |
+| zh-Hant | 國語（繁體・台灣） | 276 |
+| zh-HK | 中文（繁體・香港） | 276 |
+| yue | 粵語 | 276 |
+| hr | Hrvatski | 276 |
+| cs | Čeština | 276 |
+| da | Dansk | 276 |
+| nl | Nederlands | 276 |
+| et | Eesti | 276 |
+| fi | Suomi | 276 |
+| fr | Français | 276 |
+| gl | Galego | 276 |
+| de | Deutsch | 276 |
+| el | Ελληνικά | 276 |
+| he | עברית | 276 |
+| hi | हिन्दी | 276 |
+| hu | Magyar | 276 |
+| id | Bahasa Indonesia | 276 |
+| it | Italiano | 276 |
+| ja | 日本語 | 276 |
+| ko | 한국어 | 276 |
+| lv | Latviešu | 276 |
+| lt | Lietuvių | 276 |
+| ms | Bahasa Melayu | 276 |
+| nb | Norsk bokmål | 276 |
+| fa | فارسی | 276 |
+| pl | Polski | 276 |
+| pt | Português | 276 |
+| ro | Română | 276 |
+| ru | Русский | 276 |
+| sr | Српски | 276 |
+| sk | Slovenčina | 276 |
+| sl | Slovenščina | 276 |
+| es | Español | 276 |
+| sw | Kiswahili | 276 |
+| sv | Svenska | 276 |
+| th | ไทย | 276 |
+| tr | Türkçe | 276 |
+| uk | Українська | 276 |
+| ur | اردو | 276 |
+| vi | Tiếng Việt | 276 |
 
 ## How it works
 

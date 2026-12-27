@@ -722,6 +722,14 @@
         <source>Language of WebNest and its web apps. Websites keep their own language.</source>
         <translation>WebNest와 웹 앱의 언어입니다. 웹사이트는 자체 언어를 유지합니다.</translation>
     </message>
+    <message>
+        <source>Block adverts</source>
+        <translation>광고 차단</translation>
+    </message>
+    <message>
+        <source>Stop requests to well-known advertising servers and hide the spaces they leave. Some sites may object.</source>
+        <translation>알려진 광고 서버로 보내는 요청을 막고 남은 빈 공간을 숨깁니다. 일부 사이트에서는 이를 거부할 수 있습니다.</translation>
+    </message>
 </context>
 <context>
     <name>Registrar</name>

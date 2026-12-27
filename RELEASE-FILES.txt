@@ -29,6 +29,7 @@ icons/172x172/harbour-webnest.png
 icons/86x86/harbour-webnest.png
 permissions/harbour-webnest.profile
 permissions/runtime.profile
+qml/AdBlock.js
 qml/Browser.qml
 qml/ExternalLinks.js
 qml/Manager.qml
