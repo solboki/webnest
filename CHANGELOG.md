@@ -1,3 +1,11 @@
+## 0.3.3 — 2026-12-27 (fork solboki/webnest)
+
+- Optional advert blocking per app ("Block adverts" in the privacy
+  settings): requests to well-known advertising servers are cancelled and
+  the spaces they leave are hidden. The list is built in.
+- The loading indicator no longer stays over pages that never finish
+  loading; it stops as soon as the page is shown.
+
 ## 0.3.2 — 2026-12-19 (fork solboki/webnest)
 
 - Interface translated into 46 languages, the same as DeejayFish; British

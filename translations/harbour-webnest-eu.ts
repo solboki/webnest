@@ -219,8 +219,8 @@
         <translation>Konpondu erregistroak</translation>
     </message>
     <message>
-        <source>Private web applications · 0.3.2</source>
-        <translation>Web-aplikazio pribatuak · 0.3.2</translation>
+        <source>Private web applications · 0.3.3</source>
+        <translation>Web-aplikazio pribatuak · 0.3.3</translation>
     </message>
     <message>
         <source>Cancel</source>
